@@ -1,3 +1,6 @@
+// Deprecated since Flutter 3.50 in favor of material_ui, which requires
+// Flutter 3.47+. Kept while this package still supports older releases.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
