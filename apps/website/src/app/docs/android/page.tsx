@@ -29,7 +29,7 @@ export default function AndroidDocsPage() {
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           <code className="font-mono text-primary">dev.slatico:slatico-android</code> packages all{" "}
-          <strong>{SITE_CONFIG.metrics.totalVariants} native Android VectorDrawable XML resources</strong> ({SITE_CONFIG.metrics.totalFamilies} families across all {SITE_CONFIG.metrics.totalStyles} styles) along with a Jetpack Compose{" "}
+          <strong>{SITE_CONFIG.metrics.totalVariantsLabel} native Android VectorDrawable XML resources</strong> ({SITE_CONFIG.metrics.totalFamiliesLabel} families across all {SITE_CONFIG.metrics.totalStyles} styles) along with a Jetpack Compose{" "}
           <code className="font-mono text-primary">SlaticoIcon</code> composable supporting runtime Duotone and dual-color <code className="font-mono text-primary">COLOR</code> path customization.
         </p>
       </div>

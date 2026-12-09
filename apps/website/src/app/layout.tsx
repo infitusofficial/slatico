@@ -10,6 +10,7 @@ import {
 } from "../lib/structured-data";
 import { SiteHeader } from "../components/site-header";
 import { SiteFooter } from "../components/site-footer";
+import { ToastProvider } from "../components/toast/toast-provider";
 
 const generalSans = localFont({
   src: [
@@ -32,10 +33,11 @@ const generalSans = localFont({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#010520" }
-  ]
+  // Draw under the notch / home indicator; the layout pads with env(safe-area-inset-*).
+  viewportFit: "cover",
+  // Browser UI (Android address bar, iOS Safari tint, installed PWA title bar) in the brand colour.
+  themeColor: SITE_CONFIG.colors.primary,
+  colorScheme: "light dark"
 };
 
 // Site-wide defaults come from the homepage metadata, except its canonical URL and robots
@@ -51,6 +53,8 @@ export const metadata: Metadata = {
   ...siteDefaultMetadata,
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   applicationName: SITE_CONFIG.brandName,
+  appleWebApp: { capable: true, title: SITE_CONFIG.brandName, statusBarStyle: "default" },
+  formatDetection: { telephone: false },
   authors: [{ name: SITE_CONFIG.publisher.name, url: SITE_CONFIG.publisher.url }],
   creator: SITE_CONFIG.publisher.name,
   publisher: SITE_CONFIG.publisher.name,
@@ -109,11 +113,13 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <SiteHeader />
-        <main id="main-content" className="w-full flex-1">
-          {children}
-        </main>
-        <SiteFooter />
+        <ToastProvider>
+          <SiteHeader />
+          <main id="main-content" className="w-full flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+        </ToastProvider>
       </body>
     </html>
   );

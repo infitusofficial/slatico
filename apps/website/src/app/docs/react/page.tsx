@@ -29,8 +29,8 @@ export default function ReactDocsPage() {
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           <code className="font-mono text-primary">@slatico/react</code> provides tree-shakeable, SSR-safe React 18 &amp; 19 SVG components for all{" "}
-          <strong>{SITE_CONFIG.metrics.totalFamilies} Slatico icon families</strong> across all{" "}
-          <strong>{SITE_CONFIG.metrics.totalStyles} official styles</strong> ({SITE_CONFIG.metrics.totalVariants} total variants).
+          <strong>{SITE_CONFIG.metrics.totalFamiliesLabel} Slatico icon families</strong> across all{" "}
+          <strong>{SITE_CONFIG.metrics.totalStyles} official styles</strong> ({SITE_CONFIG.metrics.totalVariantsLabel} total variants).
         </p>
       </div>
 

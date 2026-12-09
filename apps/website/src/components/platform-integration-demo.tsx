@@ -1,6 +1,7 @@
 "use client";
 
 import { createElement, useEffect, useState } from "react";
+import { SlidingTabs } from "./ui/sliding-tabs";
 import { defineSlaticoIconElement, registerSlaticoIcons } from "@slatico/web";
 import { bellIconDef } from "@slatico/web/icons/bell";
 import { shieldIconDef } from "@slatico/web/icons/shield";
@@ -97,7 +98,7 @@ export function PlatformIntegrationDemo({
   }, []);
 
   return (
-    <div className="min-w-0 max-w-full rounded-[32px] squircle border border-border bg-surface p-4 shadow-xs sm:p-6">
+    <div className="min-w-0 max-w-full rounded-[32px] squircle border border-border bg-surface p-4 sm:p-6">
       <div className="flex flex-col justify-between gap-4 border-b border-border pb-5 lg:flex-row lg:items-center">
         <div className="min-w-0">
           <span className="inline-block rounded-md bg-primary-soft px-2.5 py-1 font-mono text-xs font-semibold text-primary">
@@ -111,7 +112,11 @@ export function PlatformIntegrationDemo({
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <SlidingTabs
+          activeId={activeTab}
+          indicatorClassName="rounded-[20px] squircle bg-primary"
+          className="flex flex-wrap gap-1.5"
+        >
           {(
             [
               ["react", "@slatico/react"],
@@ -125,16 +130,17 @@ export function PlatformIntegrationDemo({
               key={key}
               type="button"
               onClick={() => setActiveTab(key)}
-              className={`rounded-[20px] squircle px-3 py-1.5 font-mono text-xs font-semibold transition ${
+              data-tab-active={activeTab === key}
+              className={`relative z-10 rounded-[20px] squircle border px-3 py-1.5 font-mono text-xs font-semibold transition-colors duration-300 ${
                 activeTab === key
-                  ? "bg-primary text-primary-foreground"
-                  : "border border-border bg-surface-subtle text-muted-foreground hover:bg-surface-muted hover:text-foreground"
+                  ? "border-transparent text-primary-foreground"
+                  : "border-border bg-surface-subtle text-muted-foreground hover:bg-surface-muted hover:text-foreground"
               }`}
             >
               {label}
             </button>
           ))}
-        </div>
+        </SlidingTabs>
       </div>
 
       <div className="mt-6 grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-2">
@@ -176,10 +182,10 @@ export function PlatformIntegrationDemo({
                     })
                   : null}
               </div>
-              <span className="mt-2 max-w-full truncate font-mono text-[11px] font-medium text-foreground">
+              <span className="mt-2 max-w-full truncate font-mono text-xs font-medium text-foreground">
                 &lt;slatico-icon&gt;
               </span>
-              <span className="text-[10px] text-muted-foreground">Shadow DOM Element</span>
+              <span className="text-xs text-muted-foreground">Shadow DOM Element</span>
             </div>
 
             <div className="flex min-w-0 flex-col items-center justify-center rounded-[20px] squircle border border-border bg-surface p-4">
@@ -202,10 +208,10 @@ export function PlatformIntegrationDemo({
                   <use href={`#${bellSymbolId}`} />
                 </svg>
               </div>
-              <span className="mt-2 max-w-full truncate font-mono text-[11px] font-medium text-foreground">
+              <span className="mt-2 max-w-full truncate font-mono text-xs font-medium text-foreground">
                 &lt;use href=&quot;#{bellSymbolId}&quot;&gt;
               </span>
-              <span className="text-[10px] text-muted-foreground">@slatico/svg Sprite</span>
+              <span className="text-xs text-muted-foreground">@slatico/svg Sprite</span>
             </div>
 
             <div className="flex min-w-0 flex-col items-center justify-center rounded-[20px] squircle border border-border bg-surface p-4">
@@ -213,10 +219,10 @@ export function PlatformIntegrationDemo({
                 className="flex h-10 items-center justify-center"
                 dangerouslySetInnerHTML={{ __html: programmaticSvg }}
               />
-              <span className="mt-2 max-w-full truncate font-mono text-[11px] font-medium text-foreground">
+              <span className="mt-2 max-w-full truncate font-mono text-xs font-medium text-foreground">
                 renderSvgMarkup()
               </span>
-              <span className="text-[10px] text-muted-foreground">@slatico/svg Inline</span>
+              <span className="text-xs text-muted-foreground">@slatico/svg Inline</span>
             </div>
           </div>
         </div>

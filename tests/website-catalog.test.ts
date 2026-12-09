@@ -122,6 +122,50 @@ describe("Icon Explorer chunked catalog", () => {
     }
   });
 
+  async function collectRanked(query: string, category: IconCategoryId = "all") {
+    const cursor = client.createCursor({ query, category, sort: "relevance" });
+    const ids: number[] = [];
+    while (!cursor.done) ids.push(...(await cursor.next(5)));
+    const names = await Promise.all(ids.map(async (id) => (await client.getFamily(id)).name));
+    return { names, total: cursor.knownTotal };
+  }
+
+  it("ranks exact name, then name prefix, then name substring, then keyword matches", async () => {
+    for (const query of ["home", "lock", "mail", "user", "bell", "cloud", "shield"]) {
+      const { names } = await collectRanked(query);
+      expect(names[0], `query=${query}`).toBe(query);
+      // Prefix matches come before every non-prefix name match.
+      const lastPrefix = names.map((n) => n.startsWith(query)).lastIndexOf(true);
+      const firstNonPrefixName = names.findIndex((n) => !n.startsWith(query) && n.includes(query));
+      if (firstNonPrefixName >= 0) expect(lastPrefix).toBeLessThan(firstNonPrefixName);
+      // Name matches (prefix or substring) come before keyword/category-only matches.
+      const lastNameMatch = names.map((n) => n.includes(query)).lastIndexOf(true);
+      const firstKeywordOnly = names.findIndex((n) => !n.includes(query));
+      if (firstKeywordOnly >= 0) expect(lastNameMatch).toBeLessThan(firstKeywordOnly);
+    }
+  });
+
+  it("prefers whole-word prefixes over lookalikes and keeps A–Z order inside equal ranks", async () => {
+    const { names } = await collectRanked("home");
+    expect(names.indexOf("home-loan")).toBeLessThan(names.indexOf("homework"));
+    const { names: az } = await collectAll(client, "home", "all");
+    const { names: ranked } = await collectRanked("home");
+    expect([...ranked].sort()).toEqual([...az].sort());
+  });
+
+  it("ranked search returns the same set and total as A–Z search, and stays A–Z without a query", async () => {
+    for (const query of ["", "arrow", "sec", "cloud check", "zzzz"]) {
+      const ranked = await collectRanked(query);
+      const plain = await collectAll(client, query, "all");
+      expect([...ranked.names].sort(), `query=${JSON.stringify(query)}`).toEqual([...plain.names].sort());
+      expect(ranked.total).toBe(plain.total);
+      if (query === "") expect(ranked.names).toEqual(plain.names);
+    }
+    const inCategory = await collectRanked("lock", "security-identity");
+    const plainCategory = await collectAll(client, "lock", "security-identity");
+    expect([...inCategory.names].sort()).toEqual([...plainCategory.names].sort());
+  });
+
   it("returns exactly the original search + category results, in order", async () => {
     for (const category of ICON_CATEGORIES.map((c) => c.id)) {
       for (const query of QUERIES) {

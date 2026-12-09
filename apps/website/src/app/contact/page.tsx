@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SITE_CONFIG } from "../../config/site";
 import { contactMetadata } from "../../config/metadata";
 import { buildBreadcrumbJsonLd } from "../../lib/structured-data";
+import { SiteIcon } from "../../components/site-icon";
 
 export const metadata: Metadata = contactMetadata;
 
@@ -12,7 +13,7 @@ export default function ContactPage() {
   ]);
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-6 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -46,11 +47,12 @@ export default function ContactPage() {
                 Request Icons &amp; Report Bugs
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                Open an issue in <code className="font-mono">infitusofficial/slatico</code> to propose new Tier 2/3 icon families or report platform SDK bugs.
+                Open an issue in <code className="font-mono">infitusofficial/slatico</code> to propose new icon families or report platform SDK bugs.
               </p>
             </div>
-            <span className="mt-4 text-xs font-semibold text-primary">
-              Open GitHub Issues →
+            <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+              Open GitHub Issues
+              <SiteIcon icon="arrow-up-right:regular" size={18} className="shrink-0" />
             </span>
           </a>
 
@@ -71,8 +73,9 @@ export default function ContactPage() {
                 Inspect the master 24×24 SVG artwork, automated compiler scripts, and CI workflows across Node.js, Flutter, Android, and Swift.
               </p>
             </div>
-            <span className="mt-4 text-xs font-semibold text-primary">
-              Visit github.com/infitusofficial/slatico →
+            <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+              Visit github.com/infitusofficial/slatico
+              <SiteIcon icon="arrow-up-right:regular" size={18} className="shrink-0" />
             </span>
           </a>
         </div>
@@ -83,7 +86,7 @@ export default function ContactPage() {
             href={SITE_CONFIG.publisher.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-primary underline underline-offset-4"
+            className="font-medium text-primary"
           >
             {SITE_CONFIG.publisher.name} ({SITE_CONFIG.publisher.url})
           </a>

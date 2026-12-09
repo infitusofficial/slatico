@@ -1,6 +1,7 @@
 {
-  "name": "Slatico by Infitus Creative Studio",
+  "name": "Slatico",
   "short_name": "Slatico",
+  "id": "/",
   "description": "Modern, original, open-source multi-platform SVG icon library across 7 architectural styles.",
   "start_url": "/",
   "display": "standalone",

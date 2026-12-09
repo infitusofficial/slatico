@@ -1,5 +1,6 @@
 import { SLATICO_STYLES, SLATICO_STYLE_SPECS } from "@slatico/core";
 import { CATALOG_SUMMARY } from "../generated/catalog-summary";
+import { formatNumber } from "../lib/format-number";
 
 export interface SiteNavigationItem {
   readonly label: string;
@@ -76,7 +77,7 @@ export const DOCS_GUIDES: readonly DocsGuideNavItem[] = [
     packageName: "dev.slatico:slatico-android",
     ecosystem: "Jetpack Compose & Android View XML",
     summary:
-      `${CATALOG_SUMMARY.totalVariants} native Android VectorDrawable resources and Jetpack Compose SlaticoIcon composables with runtime tinting.`
+      `${formatNumber(CATALOG_SUMMARY.totalVariants)} native Android VectorDrawable resources and Jetpack Compose SlaticoIcon composables with runtime tinting.`
   },
   {
     slug: "swift",
@@ -109,13 +110,15 @@ export const SITE_CONFIG = {
   tagline: "Precision-crafted multi-platform icon system across 7 architectural styles.",
   title: "Slatico — Multi-Platform Open-Source Icon System by Infitus Creative Studio",
   description:
-    `Explore ${CATALOG_SUMMARY.totalFamilies} original icon families and ${CATALOG_SUMMARY.totalVariants} production vector variants across Thin, Light, Regular, Bold, Fill, Duotone, and Color styles for React, Vue, Web Components, React Native, Flutter, Android, and Apple Swift.`,
+    `Explore ${formatNumber(CATALOG_SUMMARY.totalFamilies)} original icon families and ${formatNumber(CATALOG_SUMMARY.totalVariants)} production vector variants across Thin, Light, Regular, Bold, Fill, Duotone, and Color styles for React, Vue, Web Components, React Native, Flutter, Android, and Apple Swift.`,
   siteUrl: RESOLVED_SITE_URL,
   locale: "en_US",
   language: "en",
   license: "MIT",
   version: CATALOG_SUMMARY.version,
   npmScope: "@slatico",
+  /** First year of the copyright range shown in the footer. */
+  launchYear: 2026,
   releaseStatus: {
     isPublishedToRegistries: true,
     badgeLabel: `v${CATALOG_SUMMARY.version} · Public Release`,
@@ -162,8 +165,13 @@ export const SITE_CONFIG = {
   metrics: {
     totalFamilies: CATALOG_SUMMARY.totalFamilies,
     totalVariants: CATALOG_SUMMARY.totalVariants,
+    /** Thousands-separated forms ("1,798", "12,586") for every piece of visible copy. */
+    totalFamiliesLabel: formatNumber(CATALOG_SUMMARY.totalFamilies),
+    totalVariantsLabel: formatNumber(CATALOG_SUMMARY.totalVariants),
     totalStyles: SLATICO_STYLES.length,
-    masterGrid: CATALOG_SUMMARY.masterViewBox
+    masterGrid: CATALOG_SUMMARY.masterViewBox,
+    /** "24×24", derived from the master viewBox ("0 0 24 24"). */
+    masterGridLabel: CATALOG_SUMMARY.masterViewBox.split(" ").slice(2).join("×")
   },
   styles: SLATICO_STYLES.map((styleId) => SLATICO_STYLE_SPECS[styleId]),
   mainNav: [

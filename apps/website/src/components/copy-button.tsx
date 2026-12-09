@@ -13,6 +13,7 @@ import {
   type CopyFeedbackController,
   type CopyState
 } from "../lib/copy-feedback";
+import { useOptionalToast } from "./toast/toast-provider";
 
 /** React binding for the copy state machine (one controller per mounted button). */
 export function useCopyFeedback(): {
@@ -74,6 +75,10 @@ export interface CopyButtonProps {
   readonly failedLabel?: string;
   /** Screen-reader announcement on success, e.g. "SVG copied to clipboard". */
   readonly announcement?: string;
+  /** Toast headline on success (default "Copied to clipboard"). */
+  readonly toastTitle?: string;
+  /** Toast detail line on success, e.g. the copied icon name. */
+  readonly toastDescription?: string;
   readonly className?: string;
   /** Extra classes while in the copied state (subtle success tint). */
   readonly copiedClassName?: string;
@@ -83,6 +88,8 @@ export interface CopyButtonProps {
   readonly disabled?: boolean;
   readonly ariaLabel?: string;
   readonly stopPropagation?: boolean;
+  /** Default true: all labels share one cell so the button never changes width. Set false for compact inline buttons. */
+  readonly reserveLabelWidth?: boolean;
 }
 
 /**
@@ -96,6 +103,8 @@ export function CopyButton({
   copiedLabel = "Copied!",
   failedLabel = "Copy failed",
   announcement,
+  toastTitle = "Copied to clipboard",
+  toastDescription,
   className,
   copiedClassName = "",
   failedClassName = "",
@@ -103,12 +112,32 @@ export function CopyButton({
   showIcon = true,
   disabled,
   ariaLabel,
-  stopPropagation
+  stopPropagation,
+  reserveLabelWidth = true
 }: CopyButtonProps) {
   const { state, copy } = useCopyFeedback();
+  const toaster = useOptionalToast();
   const onClick = (event: MouseEvent<HTMLButtonElement>) => {
     if (stopPropagation) event.stopPropagation();
-    void copy(text);
+    void copy(text).then((ok) => {
+      if (!toaster) return;
+      if (ok) {
+        // One shared id: repeated copies refresh the toast instead of stacking new ones.
+        toaster.toast({
+          id: "clipboard",
+          variant: "copy",
+          title: toastTitle,
+          ...(toastDescription ? { description: toastDescription } : {})
+        });
+      } else {
+        toaster.toast({
+          id: "clipboard",
+          variant: "error",
+          title: "Copy failed",
+          description: "Your browser blocked clipboard access."
+        });
+      }
+    });
   };
   const stateClass =
     state === "copied" ? copiedClassName : state === "failed" ? failedClassName : "";
@@ -130,7 +159,9 @@ export function CopyButton({
       >
         {showIcon && <CopyGlyph state={state} size={iconSize} />}
         <span className="inline-grid">
-          {labels.map(([key, text]) => (
+          {labels
+            .filter(([key]) => reserveLabelWidth || key === state)
+            .map(([key, text]) => (
             <span
               key={key}
               className={`col-start-1 row-start-1 text-center ${key === state ? "" : "invisible"}`}

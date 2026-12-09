@@ -301,3 +301,63 @@ export function matchesIconQuery(
   }
   return query.tokens.every((token) => family.searchableText.includes(token));
 }
+
+/** Result ordering of the Icon Explorer search box. */
+export type IconSortMode = "relevance" | "name";
+
+/**
+ * Relevance of a family that already satisfies `matchesIconQuery`; lower sorts first.
+ *
+ * Tiers (the integer part of the score):
+ * 0. the name is exactly the query
+ * 1. the name starts with the query (whole-word starts such as `home-loan` before `homework`)
+ * 2. the query appears inside the name (a later hyphenated word ranks after an earlier one)
+ * 3. a keyword or the category matches (keyword equal to the query, then keyword prefix, then
+ *    any other keyword / category / summary-text match)
+ *
+ * The fractional part orders families inside a tier: shorter names first (closest to the query).
+ */
+export function rankIconMatch(
+  family: {
+    readonly name: string;
+    readonly keywords: readonly string[];
+    readonly categoryLabel: string;
+  },
+  query: ParsedIconQuery
+): number {
+  if (!query.raw) {
+    return 0;
+  }
+  const name = family.name;
+  const needle = query.kebab;
+  const lengthPenalty = Math.min(name.length, 99) / 100;
+  if (needle) {
+    if (name === needle) {
+      return 0;
+    }
+    if (name.startsWith(needle)) {
+      // `home-loan` and the plural `users` read as the same word; `homework` is only a lookalike.
+      const rest = name.slice(needle.length);
+      const sameWord = rest === "" || rest === "s" || rest.startsWith("-") || rest.startsWith("s-");
+      return 1 + (sameWord ? 0 : 0.5) + lengthPenalty;
+    }
+    const at = name.indexOf(needle);
+    if (at >= 0) {
+      // Word-boundary hits (`smart-home`) beat mid-word hits (`chome`).
+      const boundary = at === 0 || name[at - 1] === "-" ? 0 : 0.5;
+      return 2 + boundary + lengthPenalty;
+    }
+    // Every query word occurs somewhere in the name ("cloud check" → cloud-check).
+    if (query.tokens.length > 1 && query.tokens.every((token) => name.includes(token))) {
+      return 2.75 + lengthPenalty;
+    }
+  }
+  const keywords = family.keywords.map((keyword) => keyword.toLowerCase());
+  if (keywords.includes(query.raw) || keywords.includes(needle)) {
+    return 3 + lengthPenalty;
+  }
+  if (keywords.some((keyword) => keyword.startsWith(query.raw))) {
+    return 3.4 + lengthPenalty;
+  }
+  return 3.8 + lengthPenalty;
+}

@@ -29,8 +29,8 @@ export default function FlutterDocsPage() {
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           <code className="font-mono text-primary">slatico_icons</code> delivers all{" "}
-          <strong>{SITE_CONFIG.metrics.totalFamilies} Slatico icon families</strong> across all{" "}
-          <strong>{SITE_CONFIG.metrics.totalStyles} official styles</strong> ({SITE_CONFIG.metrics.totalVariants} total variants):{" "}
+          <strong>{SITE_CONFIG.metrics.totalFamiliesLabel} Slatico icon families</strong> across all{" "}
+          <strong>{SITE_CONFIG.metrics.totalStyles} official styles</strong> ({SITE_CONFIG.metrics.totalVariantsLabel} total variants):{" "}
           <strong>135 native TTF <code className="font-mono">IconData</code> glyphs</strong> for the 5 monochrome styles (<code className="font-mono">thin</code>, <code className="font-mono">light</code>, <code className="font-mono">regular</code>, <code className="font-mono">bold</code>, <code className="font-mono">fill</code>) and{" "}
           <strong>54 vector SVG templates</strong> for <code className="font-mono">duotone</code> and <code className="font-mono">color</code> via <code className="font-mono">flutter_svg</code>.
         </p>

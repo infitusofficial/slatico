@@ -3,6 +3,7 @@
 import { useState, type ComponentType } from "react";
 import { SLATICO_STYLES, SLATICO_STYLE_SPECS, type SlaticoStyle } from "@slatico/core";
 import { CATALOG_SUMMARY } from "../generated/catalog-summary";
+import { formatNumber } from "../lib/format-number";
 import {
   BellIcon,
   CloudCheckIcon,
@@ -28,14 +29,14 @@ import {
 } from "@slatico/react";
 import { WalletIcon } from "@slatico/react/icons/wallet";
 
-interface Tier1ShowcaseItem {
+interface ShowcaseItem {
   readonly name: string;
   readonly label: string;
   readonly importPath: string;
   readonly Component: ComponentType<SlaticoIconProps>;
 }
 
-const TIER1_ICONS: readonly Tier1ShowcaseItem[] = [
+const SHOWCASE_ICONS: readonly ShowcaseItem[] = [
   { name: "bell", label: "Bell", importPath: "@slatico/react", Component: BellIcon },
   { name: "cloud", label: "Cloud", importPath: "@slatico/react", Component: CloudIcon },
   { name: "cloud-check", label: "Cloud Check", importPath: "@slatico/react", Component: CloudCheckIcon },
@@ -76,12 +77,12 @@ export function StyleShowcase() {
   const activeColorPreset = COLOR_PRESETS[colorPresetIndex] ?? COLOR_PRESETS[0];
 
   return (
-    <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/70">
+    <div className="rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/70">
       <div className="flex flex-col justify-between gap-4 border-b border-zinc-200 pb-6 lg:flex-row lg:items-center dark:border-zinc-800">
         <div>
           <div className="flex items-center gap-2">
             <span className="rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
-              Featured Icons ({TIER1_ICONS.length} of {CATALOG_SUMMARY.totalFamilies} Families)
+              Featured Icons ({SHOWCASE_ICONS.length} of {formatNumber(CATALOG_SUMMARY.totalFamilies)} Families)
             </span>
             <span className="text-xs text-zinc-500 dark:text-zinc-400">
               Rendered via <code className="font-mono">@slatico/react</code> &amp; subpath imports
@@ -181,7 +182,7 @@ export function StyleShowcase() {
       </div>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {TIER1_ICONS.map(({ name, label, importPath, Component }) => (
+        {SHOWCASE_ICONS.map(({ name, label, importPath, Component }) => (
           <div
             key={name}
             className="flex flex-col justify-between rounded-xl border border-zinc-200/80 bg-zinc-50/50 p-4 dark:border-zinc-800/80 dark:bg-zinc-950/60"
@@ -191,11 +192,11 @@ export function StyleShowcase() {
                 <span className="block truncate font-mono text-xs font-medium text-zinc-900 dark:text-zinc-100">
                   {name}
                 </span>
-                <p className="truncate text-[11px] text-zinc-500 dark:text-zinc-400">
-                  {label} (<code className="font-mono text-[10px]">{importPath}</code>)
+                <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+                  {label} (<code className="font-mono text-xs">{importPath}</code>)
                 </p>
               </div>
-              <span className="shrink-0 rounded bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
+              <span className="shrink-0 rounded bg-emerald-500/10 px-2 py-0.5 font-mono text-xs font-medium text-emerald-700 dark:text-emerald-300">
                 featured
               </span>
             </div>

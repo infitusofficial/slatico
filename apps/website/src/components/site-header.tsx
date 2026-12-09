@@ -6,7 +6,8 @@ import { useEffect, useState } from "react";
 import { SITE_CONFIG } from "../config/site";
 import { BrandLogo } from "./brand-logo";
 import { ThemeToggle } from "./theme-toggle";
-import { SiteIcon } from "./site-icon";
+import { SlidingTabs } from "./ui/sliding-tabs";
+import { Sheet, useSheet } from "./ui/sheet";
 
 export function SiteHeader() {
   const pathname = usePathname() || "/";
@@ -16,25 +17,14 @@ export function SiteHeader() {
     setMobileMenuOpen(false);
   }, [pathname]);
 
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMobileMenuOpen(false);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [mobileMenuOpen]);
-
   const isActiveRoute = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/85 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+      <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         {/* Brand Logo referencing centralized SITE_CONFIG.assets.logo & logoDark */}
         <div className="flex min-w-0 items-center gap-3">
           <Link
@@ -44,14 +34,17 @@ export function SiteHeader() {
           >
             <BrandLogo className="h-7 w-auto" />
           </Link>
-          <span className="hidden rounded-full border border-primary-border bg-primary-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-primary xl:inline-flex">
+          <span className="hidden rounded-full border border-primary-border bg-primary-soft px-2.5 py-0.5 font-mono text-xs font-semibold text-primary xl:inline-flex">
             v{SITE_CONFIG.version}
           </span>
         </div>
 
         {/* Desktop Primary Navigation */}
-        <nav
+        <SlidingTabs
+          as="nav"
           aria-label="Primary navigation"
+          activeId={SITE_CONFIG.mainNav.find((item) => isActiveRoute(item.href))?.href ?? ""}
+          indicatorClassName="rounded-[20px] squircle bg-primary-soft"
           className="hidden items-center gap-0.5 md:flex lg:gap-1"
         >
           {SITE_CONFIG.mainNav.map((item) => {
@@ -61,9 +54,10 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-[20px] squircle px-2.5 py-1.5 text-xs font-medium transition-colors lg:px-3 lg:text-sm ${
+                data-tab-active={active}
+                className={`relative z-10 rounded-[20px] squircle px-2.5 py-1.5 text-xs font-medium transition-colors duration-300 lg:px-3 lg:text-sm ${
                   active
-                    ? "bg-primary-soft text-primary font-semibold"
+                    ? "text-primary font-semibold"
                     : "text-muted-foreground hover:bg-surface-muted hover:text-foreground"
                 }`}
               >
@@ -71,22 +65,10 @@ export function SiteHeader() {
               </Link>
             );
           })}
-        </nav>
+        </SlidingTabs>
 
-        {/* Actions: Quick Search Link, Theme Toggle, GitHub, Mobile Menu Button */}
+        {/* Actions: Theme Toggle, GitHub, Mobile Menu Button */}
         <div className="flex shrink-0 items-center gap-2">
-          <Link
-            href="/icons"
-            aria-label={`Search ${SITE_CONFIG.metrics.totalVariants} icons in Icon Explorer`}
-            className="hidden items-center gap-2 rounded-[20px] squircle border border-border bg-surface px-3 py-1.5 text-xs font-medium text-muted-foreground shadow-2xs transition-colors hover:border-border-strong hover:text-foreground lg:inline-flex"
-          >
-            <SiteIcon icon="search:regular" size={14} />
-            <span>Search {SITE_CONFIG.metrics.totalVariants} icons...</span>
-            <kbd className="rounded border border-border bg-surface-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-              /
-            </kbd>
-          </Link>
-
           <ThemeToggle />
 
           <a
@@ -109,13 +91,13 @@ export function SiteHeader() {
 
           <button
             type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            onClick={() => setMobileMenuOpen(true)}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-primary-nav"
             aria-label={
               mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
             }
-            className="inline-flex h-9 w-9 items-center justify-center rounded-[20px] squircle border border-border bg-surface text-foreground md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[20px] squircle border border-border bg-surface text-foreground md:hidden"
           >
             {mobileMenuOpen ? (
               <svg
@@ -146,42 +128,73 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile navigation: bottom sheet (slides up, drag down or tap outside to close) */}
       {mobileMenuOpen && (
-        <nav
-          id="mobile-primary-nav"
-          aria-label="Mobile navigation"
-          className="border-t border-border bg-surface px-4 py-4 shadow-lg md:hidden"
+        <Sheet
+          desktop="bottom"
+          ariaLabel="Navigation menu"
+          onClose={() => setMobileMenuOpen(false)}
         >
-          <div className="flex flex-col gap-1">
-            {SITE_CONFIG.mainNav.map((item) => {
-              const active = isActiveRoute(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`rounded-xl px-3.5 py-2.5 text-sm font-medium ${
-                    active
-                      ? "bg-primary-soft text-primary font-semibold"
-                      : "text-foreground hover:bg-surface-muted"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-            <a
-              href={SITE_CONFIG.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-surface-muted px-4 py-2.5 text-sm font-semibold text-foreground"
-            >
-              <span>View on GitHub</span>
-            </a>
-          </div>
-        </nav>
+          <MobileMenu isActiveRoute={isActiveRoute} />
+        </Sheet>
       )}
     </header>
+  );
+}
+
+function MobileMenu({ isActiveRoute }: { readonly isActiveRoute: (href: string) => boolean }) {
+  const { requestClose, dragProps } = useSheet();
+  return (
+    <nav id="mobile-primary-nav" aria-label="Mobile navigation" className="px-4 pb-6">
+      <div {...dragProps} className="flex items-center justify-between gap-3 pb-3">
+        <span className="text-base font-bold text-foreground">Menu</span>
+        <button
+          type="button"
+          data-sheet-autofocus
+          onClick={requestClose}
+          aria-label="Close navigation menu"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-[20px] squircle border border-border bg-surface text-foreground"
+        >
+          <svg
+            className="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div className="flex flex-col gap-1">
+        {SITE_CONFIG.mainNav.map((item) => {
+          const active = isActiveRoute(item.href);
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={`flex min-h-12 items-center rounded-[20px] squircle px-4 text-base font-medium ${
+                active
+                  ? "bg-primary-soft font-semibold text-primary"
+                  : "text-foreground hover:bg-surface-muted"
+              }`}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+        <a
+          href={SITE_CONFIG.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-flex min-h-12 items-center justify-center gap-2 rounded-[20px] squircle border border-border bg-surface-muted px-4 text-base font-semibold text-foreground"
+        >
+          <span>View on GitHub</span>
+        </a>
+      </div>
+    </nav>
   );
 }

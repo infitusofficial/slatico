@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SlidingTabs } from "./ui/sliding-tabs";
 
 export type ThemeMode = "light" | "dark" | "system";
 
@@ -133,11 +134,34 @@ export function ThemeToggle() {
     }
   ];
 
+  // Phones: one button that cycles Dark -> Light -> System (the icon shows the active mode).
+  const CYCLE: readonly ThemeMode[] = ["dark", "light", "system"];
+  const cycleMode = () => {
+    const next = CYCLE[(CYCLE.indexOf(mode) + 1) % CYCLE.length] ?? "dark";
+    selectMode(next);
+  };
+  const active = options.find((opt) => opt.id === mode) ?? options[2]!;
+  const nextLabel = options.find((opt) => opt.id === (CYCLE[(CYCLE.indexOf(mode) + 1) % CYCLE.length] ?? "dark"))?.label;
+
   return (
-    <div
+    <>
+    <button
+      type="button"
+      onClick={cycleMode}
+      aria-label={`Theme: ${active.label}. Switch to ${nextLabel ?? "dark mode"}`}
+      title={`${active.label} (tap to change)`}
+      className="inline-flex h-11 w-11 items-center justify-center rounded-[20px] squircle border border-border bg-surface text-foreground transition-colors hover:bg-surface-muted md:hidden"
+    >
+      <span key={mode} className="slatico-theme-icon inline-flex [&>svg]:h-[18px] [&>svg]:w-[18px]">
+        {active.icon}
+      </span>
+    </button>
+    <SlidingTabs
       role="group"
       aria-label="Color theme selector"
-      className="inline-flex items-center rounded-[20px] squircle border border-border bg-surface-muted p-0.5"
+      activeId={mode}
+      indicatorClassName="rounded-[16px] squircle bg-surface"
+      className="hidden items-center rounded-[20px] squircle border border-border bg-surface-muted p-0.5 md:inline-flex"
     >
       {options.map((opt) => {
         const active = mode === opt.id;
@@ -147,11 +171,12 @@ export function ThemeToggle() {
             type="button"
             onClick={() => selectMode(opt.id)}
             aria-pressed={active}
+            data-tab-active={active}
             aria-label={opt.label}
             title={opt.label}
-            className={`inline-flex items-center gap-1 rounded-[16px] squircle px-2 py-1 text-xs font-medium transition-colors ${
+            className={`relative z-10 inline-flex items-center gap-1 rounded-[16px] squircle px-2 py-1 text-xs font-medium transition-colors duration-300 ${
               active
-                ? "bg-surface text-foreground shadow-xs"
+                ? "text-foreground"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -160,6 +185,7 @@ export function ThemeToggle() {
           </button>
         );
       })}
-    </div>
+    </SlidingTabs>
+    </>
   );
 }

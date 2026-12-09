@@ -29,8 +29,8 @@ export default function VueDocsPage() {
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           <code className="font-mono text-primary">@slatico/vue</code> provides first-class Vue 3 Composition API render-function components for all{" "}
-          <strong>{SITE_CONFIG.metrics.totalFamilies} Slatico icon families</strong> across all{" "}
-          <strong>{SITE_CONFIG.metrics.totalStyles} official styles</strong> ({SITE_CONFIG.metrics.totalVariants} total variants), with SSR-safe ID scoping via Vue&apos;s <code className="font-mono text-primary">useId()</code>.
+          <strong>{SITE_CONFIG.metrics.totalFamiliesLabel} Slatico icon families</strong> across all{" "}
+          <strong>{SITE_CONFIG.metrics.totalStyles} official styles</strong> ({SITE_CONFIG.metrics.totalVariantsLabel} total variants), with SSR-safe ID scoping via Vue&apos;s <code className="font-mono text-primary">useId()</code>.
         </p>
       </div>
 

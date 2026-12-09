@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SiteIcon } from "../../components/site-icon";
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "../../config/site";
 import { docsOverviewMetadata } from "../../config/metadata";
@@ -30,8 +31,8 @@ export default function DocsOverviewPage() {
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
           Slatico is a deterministic, open-source icon system created by{" "}
           <strong>{SITE_CONFIG.publisher.name}</strong>. From a single canonical set of{" "}
-          <strong>{SITE_CONFIG.metrics.totalVariants} hand-crafted 24×24 SVG master files</strong>{" "}
-          ({SITE_CONFIG.metrics.totalFamilies} families across 7 architectural styles), our automated compiler pipeline generates type-safe, zero-bloat packages for Web, Cross-Platform Mobile, Android Native, and Apple Native applications.
+          <strong>{SITE_CONFIG.metrics.totalVariantsLabel} hand-crafted 24×24 SVG master files</strong>{" "}
+          ({SITE_CONFIG.metrics.totalFamiliesLabel} families across 7 architectural styles), our automated compiler pipeline generates type-safe, zero-bloat packages for Web, Cross-Platform Mobile, Android Native, and Apple Native applications.
         </p>
       </div>
 
@@ -308,7 +309,7 @@ import { WalletColorIcon } from "@slatico/react-native/icons/wallet";`}
         </h2>
         <p className="text-sm text-muted-foreground">
           Applications should install the published packages listed in{" "}
-          <a href="#installation" className="font-semibold text-primary underline underline-offset-4">Installation</a>. To contribute icons or work on the SDKs, clone the monorepo:
+          <a href="#installation" className="font-semibold text-primary">Installation</a>. To contribute icons or work on the SDKs, clone the monorepo:
         </p>
         <DocsCodeBlock
           title="Terminal (pnpm workspace)"
@@ -317,7 +318,7 @@ import { WalletColorIcon } from "@slatico/react-native/icons/wallet";`}
 cd slatico
 pnpm install
 
-# Validate ${SITE_CONFIG.metrics.totalVariants} master SVGs, generate all platform packages, and build:
+# Validate ${SITE_CONFIG.metrics.totalVariantsLabel} master SVGs, generate all platform packages, and build:
 pnpm icons:validate
 pnpm icons:generate
 pnpm build:packages`}
@@ -386,7 +387,7 @@ pnpm build:packages`}
                 href={SITE_CONFIG.links.githubIssues}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-primary underline underline-offset-4"
+                className="font-semibold text-primary"
               >
                 github.com/infitusofficial/slatico/issues
               </a>{" "}
@@ -406,10 +407,10 @@ pnpm build:packages`}
           8. Open-Source License ({SITE_CONFIG.license})
         </h2>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          All {SITE_CONFIG.metrics.totalVariants} Slatico icons and every Slatico package are released under the permissive{" "}
+          All {SITE_CONFIG.metrics.totalVariantsLabel} Slatico icons and every Slatico package are released under the permissive{" "}
           <Link
             href="/license"
-            className="font-semibold text-primary underline underline-offset-4"
+            className="font-semibold text-primary"
           >
             MIT License
           </Link>{" "}
@@ -447,8 +448,9 @@ pnpm build:packages`}
                   {guide.summary}
                 </p>
               </div>
-              <span className="mt-4 text-xs font-semibold text-primary">
-                Read {guide.shortTitle} guide →
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                Read {guide.shortTitle} guide
+                <SiteIcon icon="arrow-up-right:regular" size={18} className="shrink-0" />
               </span>
             </Link>
           ))}

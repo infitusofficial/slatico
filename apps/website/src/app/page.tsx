@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { SiteIcon } from "../components/site-icon";
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "../config/site";
 import { homeMetadata } from "../config/metadata";
 import { DynamicSlaticoIcon } from "../components/dynamic-slatico-icon";
-import { IconExplorer } from "../components/explorer/icon-explorer";
-import { getExplorerSeed, preloadExplorerCatalog } from "../lib/catalog-seed";
+import { FeaturedIcons } from "../components/featured-icons";
+import { QuickstartSection } from "../components/quickstart-section";
 import { IconFontDemo } from "../components/icon-font-demo";
 import { PlatformIntegrationDemo } from "../components/platform-integration-demo";
 import { getSpriteSymbolId, getSvgSprite, renderSvgMarkup } from "@slatico/svg";
@@ -31,18 +32,17 @@ function getPlatformDemoMarkup() {
 }
 
 export default function HomePage() {
-  preloadExplorerCatalog();
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-6 lg:px-8">
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-[52px] squircle border border-border bg-surface p-6 shadow-xs sm:p-10 lg:p-14">
+      <section className="relative overflow-hidden rounded-[52px] squircle border border-border bg-surface p-6 sm:p-10 lg:p-14">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-primary-border bg-primary-soft px-3 py-1 font-mono text-xs font-semibold text-primary">
             <span>{SITE_CONFIG.releaseStatus.badgeLabel}</span>
           </span>
           <span className="rounded-full border border-border bg-surface-muted px-3 py-1 font-mono text-xs text-muted-foreground">
-            {SITE_CONFIG.metrics.totalFamilies} Families ·{" "}
-            {SITE_CONFIG.metrics.totalVariants} Production Variants
+            {SITE_CONFIG.metrics.totalFamiliesLabel} Families ·{" "}
+            {SITE_CONFIG.metrics.totalVariantsLabel} Production Variants
           </span>
           <span className="rounded-full border border-border bg-surface-muted px-3 py-1 font-mono text-xs text-muted-foreground">
             {SITE_CONFIG.license} Licensed
@@ -63,14 +63,14 @@ export default function HomePage() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 href="/icons"
-                className="inline-flex items-center gap-2 rounded-[32px] squircle bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-xs transition-colors hover:bg-primary-hover"
+                className="inline-flex items-center gap-2 rounded-[32px] squircle bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
               >
                 <DynamicSlaticoIcon
                   name="search"
                   style="bold"
-                  size={16}
+                  size={18}
                 />
-                <span>Explore All {SITE_CONFIG.metrics.totalVariants} Icons</span>
+                <span>Explore All {SITE_CONFIG.metrics.totalFamiliesLabel} Icons</span>
               </Link>
               <Link
                 href="/docs"
@@ -84,7 +84,8 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-[32px] squircle border border-border bg-surface px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
-                <span>GitHub Monorepo →</span>
+                <span>GitHub Monorepo</span>
+                <SiteIcon icon="arrow-up-right:regular" size={18} className="shrink-0" />
               </a>
             </div>
           </div>
@@ -93,13 +94,13 @@ export default function HomePage() {
           <div className="grid min-w-0 grid-cols-2 gap-3 lg:col-span-4">
             <div className="rounded-[24px] squircle border border-border bg-surface-subtle p-4">
               <span className="font-mono text-2xl font-bold text-primary sm:text-3xl">
-                {SITE_CONFIG.metrics.totalVariants}
+                {SITE_CONFIG.metrics.totalFamiliesLabel}
               </span>
               <p className="mt-1 text-xs font-semibold text-foreground">
-                Production Vectors
+                Icon Families
               </p>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">
-                Zero demo placeholders
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                {SITE_CONFIG.metrics.totalVariantsLabel} variants in total
               </p>
             </div>
             <div className="rounded-[24px] squircle border border-border bg-surface-subtle p-4">
@@ -109,8 +110,8 @@ export default function HomePage() {
               <p className="mt-1 text-xs font-semibold text-foreground">
                 Architectural Styles
               </p>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">
-                Thin to Multicolor
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                Thin, Light, Regular, Bold, Fill, Duotone &amp; Color
               </p>
             </div>
             <div className="rounded-[24px] squircle border border-border bg-surface-subtle p-4">
@@ -120,29 +121,27 @@ export default function HomePage() {
               <p className="mt-1 text-xs font-semibold text-foreground">
                 Code Targets
               </p>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 Web, Mobile &amp; Native
               </p>
             </div>
             <div className="rounded-[24px] squircle border border-border bg-surface-subtle p-4">
               <span className="font-mono text-2xl font-bold text-foreground sm:text-3xl">
-                24×24
+                {SITE_CONFIG.metrics.masterGridLabel}
               </span>
               <p className="mt-1 text-xs font-semibold text-foreground">
                 Optical Grid
               </p>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">
-                Pixel-aligned geometry
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                One master grid across every style
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Main Interactive Icon Explorer Section */}
-      <div className="mt-10">
-        <IconExplorer routing="none" seed={getExplorerSeed()} />
-      </div>
+      {/* Curated showcase; the full searchable catalog lives at /icons */}
+      <FeaturedIcons />
 
       {/* 7 Official Architectural Styles Matrix */}
       <section aria-labelledby="styles-heading" className="mt-16">
@@ -160,9 +159,10 @@ export default function HomePage() {
           </div>
           <Link
             href="/icons"
-            className="text-xs font-semibold text-primary hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-opacity hover:opacity-75"
           >
-            Compare all styles in full explorer →
+            Compare all styles in full explorer
+            <SiteIcon icon="arrow-up-right:regular" size={18} className="shrink-0" />
           </Link>
         </div>
 
@@ -170,14 +170,14 @@ export default function HomePage() {
           {SITE_CONFIG.styles.map((styleSpec) => (
             <div
               key={styleSpec.id}
-              className="flex min-w-0 flex-col justify-between rounded-[24px] squircle border border-border bg-surface p-4 shadow-2xs"
+              className="flex min-w-0 flex-col justify-between rounded-[24px] squircle border border-border bg-surface p-4"
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-foreground">
+                  <span className="text-sm font-semibold text-foreground">
                     {styleSpec.label}
                   </span>
-                  <span className="rounded bg-surface-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                  <span className="rounded bg-surface-muted px-1.5 py-0.5 font-mono text-xs text-muted-foreground">
                     {styleSpec.strokeWidth
                       ? `${styleSpec.strokeWidth}px`
                       : "Layered"}
@@ -202,13 +202,16 @@ export default function HomePage() {
                   />
                 </div>
               </div>
-              <p className="text-[11px] leading-relaxed text-muted-foreground">
+              <p className="text-xs leading-relaxed text-muted-foreground">
                 {styleSpec.description}
               </p>
             </div>
           ))}
         </div>
       </section>
+
+      {/* Install + first icon per platform */}
+      <QuickstartSection />
 
       {/* Platform Documentation Guides Grid */}
       <section aria-labelledby="platforms-heading" className="mt-16">
@@ -226,9 +229,10 @@ export default function HomePage() {
           </div>
           <Link
             href="/docs"
-            className="text-xs font-semibold text-primary hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-opacity hover:opacity-75"
           >
-            View all documentation guides →
+            View all documentation guides
+            <SiteIcon icon="arrow-up-right:regular" size={18} className="shrink-0" />
           </Link>
         </div>
 
@@ -237,15 +241,16 @@ export default function HomePage() {
             <Link
               key={guide.slug}
               href={guide.href}
-              className="group flex min-w-0 flex-col justify-between rounded-[28px] squircle border border-border bg-surface p-5 transition-all hover:border-primary/60 hover:shadow-sm"
+              className="group flex min-w-0 flex-col justify-between rounded-[28px] squircle border border-border bg-surface p-5 transition-all hover:border-primary/60"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs font-semibold text-primary">
                     {guide.packageName}
                   </span>
-                  <span className="text-xs text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary">
-                    Guide →
+                  <span className="inline-flex items-center gap-1 text-xs text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary">
+                    Guide
+                    <SiteIcon icon="arrow-up-right:regular" size={16} className="shrink-0" />
                   </span>
                 </div>
                 <h3 className="mt-2 text-base font-semibold text-foreground">
@@ -255,7 +260,7 @@ export default function HomePage() {
                   {guide.summary}
                 </p>
               </div>
-              <div className="mt-4 border-t border-border pt-3 font-mono text-[11px] text-muted-foreground">
+              <div className="mt-4 border-t border-border pt-3 font-mono text-xs text-muted-foreground">
                 {guide.ecosystem}
               </div>
             </Link>

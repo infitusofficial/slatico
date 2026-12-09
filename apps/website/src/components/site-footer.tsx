@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { SITE_CONFIG } from "../config/site";
 import { BrandLogo } from "./brand-logo";
+import { CopyrightYears } from "./copyright-years";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-surface-subtle">
-      <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <footer className="border-t border-border bg-surface-subtle pb-[env(safe-area-inset-bottom)]">
+      <div className="mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand Column */}
           <div className="md:col-span-5">
@@ -16,18 +17,18 @@ export function SiteFooter() {
             >
               <BrandLogo className="h-7 w-auto" />
             </Link>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
               {SITE_CONFIG.description}
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              <span className="rounded-md border border-border bg-surface px-2 py-1 font-mono font-semibold text-foreground">
+            <div className="mt-5 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+              <span className="rounded-[12px] squircle border border-border bg-surface px-2.5 py-1.5 font-mono font-semibold text-foreground">
                 {SITE_CONFIG.license} License
               </span>
-              <span className="rounded-md border border-border bg-surface px-2 py-1 font-mono">
-                {SITE_CONFIG.metrics.totalFamilies} Families · {SITE_CONFIG.metrics.totalVariants} Variants
+              <span className="rounded-[12px] squircle border border-border bg-surface px-2.5 py-1.5 font-mono">
+                {SITE_CONFIG.metrics.totalFamiliesLabel} Families · {SITE_CONFIG.metrics.totalVariantsLabel} Variants
               </span>
-              <span className="rounded-md border border-border bg-surface px-2 py-1 font-mono">
-                24×24 Master Grid
+              <span className="rounded-[12px] squircle border border-border bg-surface px-2.5 py-1.5 font-mono">
+                {SITE_CONFIG.metrics.masterGridLabel} Master Grid
               </span>
             </div>
           </div>
@@ -35,10 +36,10 @@ export function SiteFooter() {
           {/* Navigation Columns */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
             <div>
-              <h2 className="text-xs font-semibold text-foreground uppercase">
+              <h2 className="text-sm font-semibold tracking-wide text-foreground uppercase">
                 Explore
               </h2>
-              <ul className="mt-3 space-y-2.5 text-sm">
+              <ul className="mt-4 space-y-3 text-base">
                 <li>
                   <Link
                     href="/icons"
@@ -83,10 +84,10 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <h2 className="text-xs font-semibold text-foreground uppercase">
+              <h2 className="text-sm font-semibold tracking-wide text-foreground uppercase">
                 Platform SDKs
               </h2>
-              <ul className="mt-3 space-y-2.5 text-sm">
+              <ul className="mt-4 space-y-3 text-base">
                 {SITE_CONFIG.docsGuides.map((guide) => (
                   <li key={guide.slug}>
                     <Link
@@ -101,10 +102,10 @@ export function SiteFooter() {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <h2 className="text-xs font-semibold text-foreground uppercase">
+              <h2 className="text-sm font-semibold tracking-wide text-foreground uppercase">
                 Open Source
               </h2>
-              <ul className="mt-3 space-y-2.5 text-sm">
+              <ul className="mt-4 space-y-3 text-base">
                 <li>
                   <a
                     href={SITE_CONFIG.links.github}
@@ -148,16 +149,18 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
-          <p>
-            © {new Date().getFullYear()} {SITE_CONFIG.publisher.name}. Released under the{" "}
-            <Link href="/license" className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center">
+          <p className="leading-relaxed">
+            © <CopyrightYears startYear={SITE_CONFIG.launchYear} /> {SITE_CONFIG.publisher.name}.{" "}
+            {SITE_CONFIG.brandName} is open-source software released under the{" "}
+            <Link href="/license" className="font-medium text-foreground hover:text-primary">
               {SITE_CONFIG.license} License
             </Link>
             .
           </p>
-          <p className="max-w-xl text-[11px] text-muted-foreground">
-            {SITE_CONFIG.releaseStatus.notice}
+          <p className="leading-relaxed sm:text-right">
+            v{SITE_CONFIG.version} · Available on{" "}
+            {SITE_CONFIG.registries.map((registry) => registry.label).join(" · ")}
           </p>
         </div>
       </div>

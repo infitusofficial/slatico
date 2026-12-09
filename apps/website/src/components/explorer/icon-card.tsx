@@ -31,7 +31,7 @@ export interface IconCardProps {
 }
 
 const cardShellClass =
-  "group relative flex min-w-0 flex-col items-center justify-between rounded-[24px] squircle border p-4 transition-all";
+  "group relative flex min-w-0 flex-col items-center justify-between rounded-[24px] squircle border p-3 transition-all sm:p-4";
 
 function isPlainLeftClick(event: MouseEvent): boolean {
   return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
@@ -62,7 +62,7 @@ export const IconCard = memo(function IconCard({
       className={`${cardShellClass} ${
         selected
           ? "border-primary bg-primary-soft/60 ring-2 ring-ring"
-          : "border-border bg-surface hover:border-primary/60 hover:bg-surface-elevated hover:shadow-sm"
+          : "border-border bg-surface hover:border-primary/60 hover:bg-surface-elevated"
       }`}
     >
       <button
@@ -99,21 +99,25 @@ export const IconCard = memo(function IconCard({
         <span className="mt-2.5 max-w-full truncate font-mono text-xs font-medium text-foreground">
           {name ?? <span className="inline-block h-3 w-20 animate-pulse rounded bg-surface-muted align-middle" />}
         </span>
-        <span className="mt-0.5 text-[10px] text-muted-foreground">
+        <span className="mt-0.5 max-w-full truncate text-xs text-muted-foreground">
           {categoryLabel ?? <span className="inline-block h-2.5 w-16 animate-pulse rounded bg-surface-muted align-middle" />}
         </span>
       </button>
 
       {/* Quick Card Actions */}
-      <div className="mt-2 flex w-full items-center justify-between border-t border-border/70 pt-2 text-[11px]">
+      <div className="mt-2 grid w-full grid-cols-2 items-center border-t border-border/70 pt-1 text-xs">
         <CopyButton
           text={name ?? ""}
           disabled={!name}
-          label="Copy name"
+          label="Copy"
+          ariaLabel={name ? `Copy icon name ${name}` : "Copy icon name"}
           announcement={`Icon name ${name ?? ""} copied to clipboard`}
-          showIcon={false}
+          toastTitle="Icon name copied"
+          {...(name ? { toastDescription: name } : {})}
+          iconSize={14}
           stopPropagation
-          className="font-medium text-muted-foreground transition-colors hover:text-primary"
+          reserveLabelWidth={false}
+          className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-[14px] squircle px-2 font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-primary sm:min-h-9"
           copiedClassName="!text-primary"
         />
         {name ? (
@@ -125,12 +129,14 @@ export const IconCard = memo(function IconCard({
                 onOpen(family, event.currentTarget);
               }
             }}
-            className="font-medium text-muted-foreground transition-colors hover:text-primary"
+            className="inline-flex min-h-10 items-center justify-center rounded-[14px] squircle px-2 font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-primary sm:min-h-9"
           >
-            Details →
+            Details
           </a>
         ) : (
-          <span className="font-medium text-muted-foreground">Details →</span>
+          <span className="inline-flex min-h-10 items-center justify-center px-2 font-medium whitespace-nowrap text-muted-foreground sm:min-h-9">
+            Details
+          </span>
         )}
       </div>
     </div>
@@ -148,7 +154,7 @@ export function IconCardPlaceholder() {
         <span className="mt-2.5 inline-block h-4 w-20 animate-pulse rounded bg-surface-muted" />
         <span className="mt-0.5 inline-block h-3 w-16 animate-pulse rounded bg-surface-muted" />
       </div>
-      <div className="mt-2 flex w-full items-center justify-between border-t border-border/70 pt-2 text-[11px]">
+      <div className="mt-2 flex min-h-10 w-full items-center justify-between border-t border-border/70 px-2 pt-1 text-xs sm:min-h-9">
         <span className="inline-block h-3.5 w-14 animate-pulse rounded bg-surface-muted" />
         <span className="inline-block h-3.5 w-12 animate-pulse rounded bg-surface-muted" />
       </div>

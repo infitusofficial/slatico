@@ -11,7 +11,7 @@ const ROW_GAP_PX = 12;
 const OVERSCAN_ROWS = 3;
 /** Start loading the next page this far before the end of the loaded results. */
 const LOAD_AHEAD_PX = 900;
-const DEFAULT_ROW_HEIGHT_PX = 186;
+const DEFAULT_ROW_HEIGHT_PX = 206;
 
 /** Mirrors the Tailwind breakpoints of ICON_GRID_ROW_CLASS. */
 function columnsForWidth(width: number): number {
@@ -194,7 +194,7 @@ export function VirtualIconGrid({
             type="button"
             onClick={onLoadMore}
             disabled={loading}
-            className="rounded-[20px] squircle border border-border bg-surface px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-surface-muted disabled:opacity-60"
+            className="min-h-10 rounded-[20px] squircle border border-border bg-surface px-5 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-surface-muted disabled:opacity-60"
           >
             {loading ? "Loading more icons…" : loadMoreLabel}
           </button>

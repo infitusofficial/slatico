@@ -49,10 +49,13 @@ const BLOCK_SIZE = 128;
 const CATEGORY_PAGE_SIZE = 4096;
 const GRAM_LENGTH = 3;
 
-/** Icons used by client-side site chrome (header search, explorer search, empty state). */
+/** Icons used by client-side site chrome (explorer search, empty state, card actions). */
 const SITE_ICON_VARIANTS: ReadonlyArray<readonly [string, SlaticoStyle]> = [
   ["search", "regular"],
-  ["search", "duotone"]
+  ["search", "duotone"],
+  ["arrow-right", "regular"],
+  ["copy", "regular"],
+  ["arrow-up-right", "regular"]
 ];
 
 /**

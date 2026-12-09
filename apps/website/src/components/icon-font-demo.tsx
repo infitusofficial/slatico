@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { SlidingTabs } from "./ui/sliding-tabs";
 import { CATALOG_SUMMARY } from "../generated/catalog-summary";
+import { formatNumber } from "../lib/format-number";
 // Only the featured glyphs: importing @slatico/font here would bundle the whole glyph table.
 import { FONT_DEMO } from "../generated/font-demo";
 import "../generated/font-demo.css";
@@ -55,16 +57,16 @@ ${glyphSnippet(selectedIcon, selectedStyle)}
 }`;
 
   return (
-    <div className="min-w-0 max-w-full rounded-[32px] squircle border border-border bg-surface p-4 shadow-xs sm:p-6">
+    <div className="min-w-0 max-w-full rounded-[32px] squircle border border-border bg-surface p-4 sm:p-6">
       <div className="flex flex-col justify-between gap-4 border-b border-border pb-5 lg:flex-row lg:items-center">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md bg-primary-soft px-2 py-0.5 font-mono text-[11px] font-semibold text-primary">
+            <span className="rounded-md bg-primary-soft px-2 py-0.5 font-mono text-xs font-semibold text-primary">
               @slatico/font
             </span>
             <span className="min-w-0 break-words font-mono text-xs text-muted-foreground">
-              WOFF2 • WOFF • TTF • CSS • 5 Monochrome Styles × {CATALOG_SUMMARY.totalFamilies} Icons ={" "}
-              {CATALOG_SUMMARY.totalFamilies * FONT_DEMO.styles.length} Glyphs
+              WOFF2 • WOFF • TTF • CSS • 5 Monochrome Styles × {formatNumber(CATALOG_SUMMARY.totalFamilies)} Icons ={" "}
+              {formatNumber(CATALOG_SUMMARY.totalFamilies * FONT_DEMO.styles.length)} Glyphs
             </span>
           </div>
           <h3 className="mt-1.5 text-base font-bold text-foreground sm:text-lg">
@@ -80,10 +82,12 @@ ${glyphSnippet(selectedIcon, selectedStyle)}
         </div>
 
         {/* Style selector for the 5 monochrome font styles */}
-        <div
+        <SlidingTabs
           className="flex flex-wrap gap-1.5"
           role="group"
           aria-label="Select Icon Font Style"
+          activeId={selectedStyle}
+          indicatorClassName="rounded-[20px] squircle bg-primary"
         >
           {FONT_DEMO.styles.map((style) => {
             const isSelected = selectedStyle === style;
@@ -92,17 +96,18 @@ ${glyphSnippet(selectedIcon, selectedStyle)}
                 key={style}
                 type="button"
                 onClick={() => setSelectedStyle(style)}
-                className={`rounded-[20px] squircle px-3 py-1.5 text-xs font-semibold capitalize transition ${
+                data-tab-active={isSelected}
+                className={`relative z-10 rounded-[20px] squircle border px-3 py-1.5 text-xs font-semibold capitalize transition-colors duration-300 ${
                   isSelected
-                    ? "bg-primary text-primary-foreground"
-                    : "border border-border bg-surface-subtle text-muted-foreground hover:bg-surface-muted hover:text-foreground"
+                    ? "border-transparent text-primary-foreground"
+                    : "border-border bg-surface-subtle text-muted-foreground hover:bg-surface-muted hover:text-foreground"
                 }`}
               >
                 {style}
               </button>
             );
           })}
-        </div>
+        </SlidingTabs>
       </div>
 
       {/* Controls: CSS Font Size & CSS Color + Five-Style Live Strip */}
@@ -165,7 +170,7 @@ ${glyphSnippet(selectedIcon, selectedStyle)}
                 </code>{" "}
                 ({activeGlyph.codepointHex})
               </span>
-              <span className="font-mono text-[11px] text-muted-foreground">
+              <span className="font-mono text-xs text-muted-foreground">
                 {FONT_DEMO.familyNames[selectedStyle]}
               </span>
             </div>
@@ -194,7 +199,7 @@ ${glyphSnippet(selectedIcon, selectedStyle)}
                     >
                       <i className={`slatico ${glyph.className}`} aria-hidden="true" />
                     </div>
-                    <span className="mt-1.5 max-w-full truncate font-mono text-[11px] font-medium capitalize">
+                    <span className="mt-1.5 max-w-full truncate font-mono text-xs font-medium capitalize">
                       {style}
                     </span>
                   </button>
@@ -209,7 +214,7 @@ ${glyphSnippet(selectedIcon, selectedStyle)}
               <span className="text-xs font-medium text-muted-foreground">
                 Click any glyph below to inspect its CSS class &amp; Unicode PUA assignment:
               </span>
-              <span className="max-w-full truncate font-mono text-[11px] text-muted-foreground">
+              <span className="max-w-full truncate font-mono text-xs text-muted-foreground">
                 .{activeGlyph.className}
               </span>
             </div>
@@ -237,7 +242,7 @@ ${glyphSnippet(selectedIcon, selectedStyle)}
                     >
                       <i className={`slatico ${glyph.className}`} aria-hidden="true" />
                     </div>
-                    <span className="mt-1 max-w-full truncate font-mono text-[10px] text-muted-foreground">
+                    <span className="mt-1 max-w-full truncate font-mono text-xs text-muted-foreground">
                       {iconName}
                     </span>
                   </button>
@@ -250,7 +255,7 @@ ${glyphSnippet(selectedIcon, selectedStyle)}
         {/* Code Snippets & Architectural Explanation for Duotone / Color */}
         <div className="flex min-w-0 flex-col justify-between space-y-4 lg:col-span-5">
           <div className="min-w-0 max-w-full overflow-hidden rounded-[24px] squircle border border-code-border bg-code-bg p-4 text-code-fg">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-code-border pb-2 font-mono text-[11px] text-code-fg/75">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-code-border pb-2 font-mono text-xs text-code-fg/75">
               <span>HTML &amp; CSS Icon Font Usage</span>
               <span>{activeGlyph.codepointHex}</span>
             </div>

@@ -29,7 +29,7 @@ export default function ReactNativeDocsPage() {
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           <code className="font-mono text-primary">@slatico/react-native</code> renders all{" "}
-          <strong>{SITE_CONFIG.metrics.totalVariants} Slatico vector variants</strong> ({SITE_CONFIG.metrics.totalFamilies} families × {SITE_CONFIG.metrics.totalStyles} styles) natively on iOS and Android via{" "}
+          <strong>{SITE_CONFIG.metrics.totalVariantsLabel} Slatico vector variants</strong> ({SITE_CONFIG.metrics.totalFamiliesLabel} families × {SITE_CONFIG.metrics.totalStyles} styles) natively on iOS and Android via{" "}
           <code className="font-mono text-primary">react-native-svg</code>, resolving Duotone and Color layers directly in JavaScript without web-only CSS custom properties.
         </p>
       </div>

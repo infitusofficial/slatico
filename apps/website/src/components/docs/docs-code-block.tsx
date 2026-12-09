@@ -21,8 +21,10 @@ export function DocsCodeBlock({
           text={code}
           label="Copy snippet"
           announcement={`${title ?? language.toUpperCase()} snippet copied to clipboard`}
+          toastTitle="Snippet copied"
+          toastDescription={title ?? language.toUpperCase()}
           iconSize={12}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-code-border bg-white/5 px-2.5 py-1 font-mono text-[11px] font-semibold text-code-fg transition-colors hover:bg-primary hover:text-primary-foreground"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-code-border bg-white/5 px-2.5 py-1 font-mono text-xs font-semibold text-code-fg transition-colors hover:bg-primary hover:text-primary-foreground"
           copiedClassName="border-primary text-primary"
         />
       </div>

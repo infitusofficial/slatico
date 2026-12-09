@@ -1,7 +1,11 @@
 "use client";
 
+import { Sheet, useSheet } from "../ui/sheet";
+import { useOptionalToast, type ToastVariant } from "../toast/toast-provider";
 import { CopyButton } from "../copy-button";
-import { useEffect, useRef, useState } from "react";
+import { Select } from "../ui/select";
+import { SlidingTabs } from "../ui/sliding-tabs";
+import { useEffect, useState } from "react";
 import {
   SLATICO_STYLES,
   SLATICO_STYLE_SPECS,
@@ -101,9 +105,8 @@ export function IconDetailPanel({
     "transparent"
   );
   const [webpSupported, setWebpSupported] = useState(true);
-  const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
   const [isExporting, setIsExporting] = useState(false);
-  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const toaster = useOptionalToast();
   const isDarkTheme = useResolvedDarkTheme();
   const defaultColorSecondary = getColorVariantDefaultSecondaryHex(isDarkTheme);
   const effectiveSecondaryColor = resolveEffectiveSecondaryColor(
@@ -116,24 +119,8 @@ export function IconDetailPanel({
     setWebpSupported(isCanvasWebpSupported());
   }, []);
 
-  useEffect(() => {
-    if (mode !== "drawer") return;
-    closeButtonRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose?.();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [mode, onClose, icon.name]);
-
-  const showToast = (msg: string) => {
-    setFeedbackMessage(msg);
-    setTimeout(() => {
-      setFeedbackMessage((prev) => (prev === msg ? null : prev));
-    }, 2400);
+  const showToast = (msg: string, variant: ToastVariant = "success") => {
+    toaster?.toast({ variant, title: msg });
   };
 
   const resolvedRasterBg =
@@ -177,7 +164,7 @@ export function IconDetailPanel({
       });
       showToast(`Downloaded ${res.fileName}`);
     } catch (err) {
-      showToast(err instanceof Error ? err.message : "PNG export failed");
+      showToast(err instanceof Error ? err.message : "PNG export failed", "error");
     } finally {
       setIsExporting(false);
     }
@@ -196,7 +183,7 @@ export function IconDetailPanel({
       });
       showToast(`Downloaded ${res.fileName}`);
     } catch (err) {
-      showToast(err instanceof Error ? err.message : "WebP export failed");
+      showToast(err instanceof Error ? err.message : "WebP export failed", "error");
     } finally {
       setIsExporting(false);
     }
@@ -215,7 +202,7 @@ export function IconDetailPanel({
       });
       showToast(`Downloaded vector PDF slatico-${icon.name}-${customizer.style}.pdf`);
     } catch (err) {
-      showToast(err instanceof Error ? err.message : "PDF export failed");
+      showToast(err instanceof Error ? err.message : "PDF export failed", "error");
     } finally {
       setIsExporting(false);
     }
@@ -246,13 +233,13 @@ export function IconDetailPanel({
   const content = (
     <div className="flex flex-col gap-6">
       {/* Header */}
-      <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
-        <div>
+      <HeaderFrame drawer={mode === "drawer"}>
+        <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md bg-primary-soft px-2 py-0.5 font-mono text-[11px] font-semibold text-primary">
+            <span className="rounded-md bg-primary-soft px-2 py-0.5 font-mono text-xs font-semibold text-primary">
               {icon.categoryLabel}
             </span>
-            <span className="rounded-md border border-border bg-surface-muted px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+            <span className="rounded-md border border-border bg-surface-muted px-2 py-0.5 font-mono text-xs text-muted-foreground">
               24×24 Master Grid
             </span>
           </div>
@@ -270,14 +257,17 @@ export function IconDetailPanel({
               text={icon.name}
               label="Copy slug"
               announcement={`Icon slug ${icon.name} copied to clipboard`}
-              iconSize={12}
-              className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+              toastTitle="Slug copied"
+              toastDescription={icon.name}
+              iconSize={16}
+              reserveLabelWidth={false}
+              className="inline-flex items-center gap-1.5 font-medium text-primary"
             />
-            <span>·</span>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
             {linkMode === "open-in-explorer" ? (
               <a
                 href={iconDetailPath(icon.name)}
-                className="font-medium text-primary hover:underline"
+                className="font-medium text-primary"
               >
                 Open in Explorer
               </a>
@@ -287,103 +277,89 @@ export function IconDetailPanel({
                 label="Copy link"
                 copiedLabel="Link copied!"
                 announcement={`Link to ${icon.name} copied to clipboard`}
-                iconSize={12}
-                className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                toastTitle="Link copied"
+                toastDescription={`${window.location.origin}${iconDetailPath(icon.name)}`}
+                iconSize={16}
+                reserveLabelWidth={false}
+                className="inline-flex items-center gap-1.5 font-medium text-primary"
               />
             )}
           </div>
         </div>
 
-        {mode === "drawer" && onClose && (
-          <button
-            ref={closeButtonRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Close icon inspector"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground"
-          >
-            <svg
-              className="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <path d="M18 6 6 18M6 6l12 12" />
-            </svg>
-          </button>
-        )}
-      </div>
-
-      {/* Feedback Toast Banner */}
-      {feedbackMessage && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="rounded-xl border border-primary-border bg-primary-soft px-3.5 py-2 text-xs font-semibold text-primary"
-        >
-          {feedbackMessage}
-        </div>
-      )}
+        {mode === "drawer" && onClose && <DrawerCloseButton />}
+      </HeaderFrame>
 
       {/* Live Preview Stage & All-7-Styles Comparison Strip */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4">
         <div
-          className={`relative flex min-h-44 min-w-0 flex-col items-center justify-center rounded-[24px] squircle border border-border p-6 sm:col-span-5 ${previewSurfaceClass}`}
+          className={`relative flex min-h-44 min-w-0 flex-col rounded-[24px] squircle border border-border p-2.5 ${previewSurfaceClass}`}
         >
-          <div className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-lg border border-border bg-surface/90 p-0.5 text-[10px] backdrop-blur-xs">
+          {/* Toolbar row: background switch on the left, style + size on the right, icon stays clear */}
+          <div className="flex items-start justify-between gap-2">
+          <SlidingTabs
+            activeId={customizer.previewBg}
+            indicatorClassName="rounded bg-primary"
+            className="flex items-center gap-1 rounded-lg border border-border bg-surface/90 p-0.5 text-xs backdrop-blur-xs"
+          >
             {(["checkerboard", "light", "dark"] as const).map((bg) => (
               <button
                 key={bg}
                 type="button"
                 onClick={() => onCustomizerChange({ previewBg: bg })}
                 aria-pressed={customizer.previewBg === bg}
-                className={`rounded px-1.5 py-0.5 font-medium capitalize ${
+                data-tab-active={customizer.previewBg === bg}
+                className={`relative z-10 rounded px-1.5 py-0.5 font-medium capitalize transition-colors duration-300 ${
                   customizer.previewBg === bg
-                    ? "bg-primary text-primary-foreground"
+                    ? "text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {bg === "checkerboard" ? "Grid" : bg}
               </button>
             ))}
-          </div>
+          </SlidingTabs>
 
-          <VariantOrPlaceholder
-            asset={activeAsset}
-            style={customizer.style}
-            size={customizer.size}
-            color={customizer.primaryColor}
-            secondaryColor={customizer.secondaryColor}
-            secondaryOpacity={customizer.secondaryOpacity}
-            idScope={`detail-stage-${icon.name}`}
-          />
-
-          <div className="mt-4 flex items-center gap-2 font-mono text-[11px] opacity-75">
+          <div className="flex flex-wrap items-center justify-end gap-x-2 rounded-lg bg-surface/60 px-2 py-1 font-mono text-xs text-foreground backdrop-blur-xs">
             <span>{SLATICO_STYLE_SPECS[customizer.style].label}</span>
-            <span>·</span>
+            <span aria-hidden="true">·</span>
             <span>
               {customizer.size}×{customizer.size}px
             </span>
           </div>
+          </div>
+
+          <div className="flex flex-1 items-center justify-center px-4 py-6">
+            <VariantOrPlaceholder
+              asset={activeAsset}
+              style={customizer.style}
+              size={customizer.size}
+              color={customizer.primaryColor}
+              secondaryColor={customizer.secondaryColor}
+              secondaryOpacity={customizer.secondaryOpacity}
+              idScope={`detail-stage-${icon.name}`}
+            />
+          </div>
         </div>
 
         {/* 7 Style Strip */}
-        <div className="flex min-w-0 flex-col justify-between rounded-[24px] squircle border border-border bg-surface-subtle p-4 sm:col-span-7">
+        <div className="flex min-w-0 flex-col justify-between rounded-[24px] squircle border border-border bg-surface-subtle p-4">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-foreground">
               7 Architectural Styles
             </span>
-            <span className="font-mono text-[11px] text-muted-foreground">
+            <span className="font-mono text-xs text-muted-foreground">
               {SLATICO_STYLE_SPECS[customizer.style].strokeWidth
                 ? `${SLATICO_STYLE_SPECS[customizer.style].strokeWidth}px stroke`
                 : "Solid / Layered"}
             </span>
           </div>
 
-          <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7">
+          <SlidingTabs
+            activeId={customizer.style}
+            indicatorClassName="rounded-[16px] squircle border border-primary bg-primary-soft"
+            className="mt-3 grid grid-cols-4 gap-2 min-[560px]:grid-cols-7"
+          >
             {SLATICO_STYLES.map((st) => {
               const active = customizer.style === st;
               return (
@@ -392,9 +368,10 @@ export function IconDetailPanel({
                   type="button"
                   onClick={() => onCustomizerChange({ style: st })}
                   aria-pressed={active}
-                  className={`flex flex-col items-center justify-center gap-1.5 rounded-[16px] squircle border p-2 text-center transition-all ${
+                  data-tab-active={active}
+                  className={`relative z-10 flex min-h-16 min-w-0 flex-col items-center justify-center gap-1.5 rounded-[16px] squircle border px-1 py-2.5 text-center transition-colors duration-300 ${
                     active
-                      ? "border-primary bg-primary-soft text-primary shadow-2xs"
+                      ? "border-transparent bg-transparent text-primary"
                       : "border-border bg-surface text-foreground hover:border-border-strong"
                   }`}
                 >
@@ -407,15 +384,15 @@ export function IconDetailPanel({
                     secondaryOpacity={customizer.secondaryOpacity}
                     idScope={`strip-${icon.name}-${st}`}
                   />
-                  <span className="text-[10px] font-medium capitalize">
+                  <span className="text-xs font-medium capitalize">
                     {st}
                   </span>
                 </button>
               );
             })}
-          </div>
+          </SlidingTabs>
 
-          <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
+          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
             {SLATICO_STYLE_SPECS[customizer.style].description}
           </p>
         </div>
@@ -455,7 +432,7 @@ export function IconDetailPanel({
                   key={sz}
                   type="button"
                   onClick={() => onCustomizerChange({ size: sz })}
-                  className={`rounded-lg border px-2 py-0.5 font-mono text-[11px] font-medium ${
+                  className={`rounded-lg border px-2 py-0.5 font-mono text-xs font-medium ${
                     customizer.size === sz
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-surface-muted text-muted-foreground hover:text-foreground"
@@ -498,7 +475,7 @@ export function IconDetailPanel({
                   }
                   className="h-6 w-8 cursor-pointer rounded border border-border bg-surface"
                 />
-                <code className="font-mono text-[11px] text-muted-foreground">
+                <code className="font-mono text-xs text-muted-foreground">
                   {/^#[0-9A-Fa-f]{6}$/.test(customizer.primaryColor)
                     ? customizer.primaryColor.toUpperCase()
                     : customizer.style === "color"
@@ -515,14 +492,14 @@ export function IconDetailPanel({
                   onClick={() =>
                     onCustomizerChange({ primaryColor: preset.value })
                   }
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] font-medium ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs font-medium ${
                     customizer.primaryColor === preset.value
                       ? "border-primary bg-primary-soft text-primary"
                       : "border-border bg-surface-muted text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   <span
-                    className="h-2.5 w-2.5 rounded-full border border-border"
+                    className="h-3 w-3 rounded-full ring-1 ring-foreground/40 ring-inset"
                     style={{
                       backgroundColor:
                         preset.value === "currentColor"
@@ -574,7 +551,7 @@ export function IconDetailPanel({
                     onClick={() =>
                       onCustomizerChange({ secondaryColor: "var(--primary)" })
                     }
-                    className="text-[11px] font-medium text-primary hover:underline"
+                    className="text-xs font-medium text-primary"
                   >
                     Reset default
                   </button>
@@ -588,14 +565,14 @@ export function IconDetailPanel({
                     onClick={() =>
                       onCustomizerChange({ secondaryColor: preset.value })
                     }
-                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] font-medium ${
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs font-medium ${
                       customizer.secondaryColor === preset.value
                         ? "border-primary bg-primary-soft text-primary"
                         : "border-border bg-surface-muted text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     <span
-                      className="h-2.5 w-2.5 rounded-full border border-border"
+                      className="h-3 w-3 rounded-full ring-1 ring-foreground/40 ring-inset"
                       style={{
                         backgroundColor:
                           preset.value === "var(--primary)"
@@ -609,7 +586,7 @@ export function IconDetailPanel({
                   </button>
                 ))}
               </div>
-              <p className="mt-2 text-[11px] text-muted-foreground">
+              <p className="mt-2 text-xs text-muted-foreground">
                 Controls <code className="font-mono">--slatico-secondary-color</code>{" "}
                 in Web/SVG and <code className="font-mono">secondaryColor</code> in native SDKs.
               </p>
@@ -664,52 +641,43 @@ export function IconDetailPanel({
             Instant Asset Export (SVG · PNG · WebP · Vector PDF)
           </h3>
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <label htmlFor="raster-dimension-select" className="text-muted-foreground">
+            <span id="raster-dimension-label" className="text-muted-foreground">
               Raster size:
-            </label>
-            <select
-              id="raster-dimension-select"
+            </span>
+            <Select
+              mono
+              labelledBy="raster-dimension-label"
               value={rasterSize}
-              onChange={(e) =>
-                setRasterSize(Number(e.target.value) as RasterExportSize)
-              }
-              className="rounded-lg border border-border bg-surface-muted px-2 py-1 font-mono text-xs text-foreground"
-            >
-              {RASTER_EXPORT_SIZES.map((dim) => (
-                <option key={dim} value={dim}>
-                  {dim}×{dim}px
-                </option>
-              ))}
-            </select>
+              onChange={(next) => setRasterSize(next as RasterExportSize)}
+              options={RASTER_EXPORT_SIZES.map((dim) => ({ value: dim, label: `${dim}×${dim}px` }))}
+            />
 
-            <label htmlFor="raster-bg-select" className="text-muted-foreground">
+            <span id="raster-bg-label" className="text-muted-foreground">
               Background:
-            </label>
-            <select
-              id="raster-bg-select"
+            </span>
+            <Select
+              labelledBy="raster-bg-label"
               value={rasterBgMode}
-              onChange={(e) =>
-                setRasterBgMode(
-                  e.target.value as "transparent" | "white" | "dark"
-                )
-              }
-              className="rounded-lg border border-border bg-surface-muted px-2 py-1 text-xs text-foreground"
-            >
-              <option value="transparent">Transparent</option>
-              <option value="white">Light (#FFFFFF)</option>
-              <option value="dark">Dark Surface</option>
-            </select>
+              onChange={(next) => setRasterBgMode(next)}
+              options={[
+                { value: "transparent", label: "Transparent" },
+                { value: "white", label: "Light (#FFFFFF)" },
+                { value: "dark", label: "Dark Surface" }
+              ] as const}
+            />
           </div>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
           <CopyButton
             text={buildCopySvg}
             disabled={!activeAsset}
             label="Copy SVG"
             copiedLabel="SVG Copied!"
             announcement={`${icon.name} ${customizer.style} SVG copied to clipboard`}
-            className="inline-flex items-center justify-center gap-1.5 rounded-[20px] squircle bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+            toastTitle="SVG copied"
+            toastDescription={`${icon.name} · ${customizer.style} · ${customizer.size}px`}
+            className="col-span-2 inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[20px] squircle bg-primary px-3 py-2 text-sm font-semibold whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary-hover sm:col-span-1"
             copiedClassName="!bg-primary-active"
           />
 
@@ -717,7 +685,7 @@ export function IconDetailPanel({
             type="button"
             disabled={!activeAsset}
             onClick={handleDownloadSvg}
-            className="inline-flex items-center justify-center gap-1.5 rounded-[20px] squircle border border-border bg-surface-muted px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:border-border-strong"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[20px] squircle border border-border bg-surface-muted px-3 py-2 text-sm font-semibold whitespace-nowrap text-foreground transition-colors hover:border-border-strong"
           >
             <span>Download SVG</span>
           </button>
@@ -726,7 +694,7 @@ export function IconDetailPanel({
             type="button"
             disabled={isExporting || !activeAsset}
             onClick={handleExportPng}
-            className="inline-flex items-center justify-center gap-1.5 rounded-[20px] squircle border border-border bg-surface-muted px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:border-border-strong disabled:opacity-50"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[20px] squircle border border-border bg-surface-muted px-3 py-2 text-sm font-semibold whitespace-nowrap text-foreground transition-colors hover:border-border-strong disabled:opacity-50"
           >
             <span>PNG ({rasterSize}px)</span>
           </button>
@@ -740,7 +708,7 @@ export function IconDetailPanel({
                 ? `Export ${rasterSize}x${rasterSize}px WebP`
                 : "WebP canvas encoding is not supported in this browser"
             }
-            className="inline-flex items-center justify-center gap-1.5 rounded-[20px] squircle border border-border bg-surface-muted px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:border-border-strong disabled:opacity-50"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[20px] squircle border border-border bg-surface-muted px-3 py-2 text-sm font-semibold whitespace-nowrap text-foreground transition-colors hover:border-border-strong disabled:opacity-50"
           >
             <span>WebP ({rasterSize}px)</span>
           </button>
@@ -749,7 +717,7 @@ export function IconDetailPanel({
             type="button"
             disabled={isExporting || !activeAsset}
             onClick={handleExportPdf}
-            className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-[20px] squircle border border-primary-border bg-primary-soft px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground sm:col-span-1"
+            className="col-span-2 inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[20px] squircle border border-primary-border bg-primary-soft px-3 py-2 text-sm font-semibold whitespace-nowrap text-primary transition-colors hover:bg-primary hover:text-primary-foreground sm:col-span-1"
           >
             <span>Vector PDF</span>
           </button>
@@ -763,7 +731,7 @@ export function IconDetailPanel({
             <h3 className="text-xs font-semibold text-foreground uppercase">
               Multi-Platform Code Generator (11 Targets)
             </h3>
-            <p className="mt-0.5 text-[11px] text-muted-foreground">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               Package: <code className="font-mono text-foreground">{activePlatformMeta.packageName}</code>
             </p>
           </div>
@@ -774,15 +742,19 @@ export function IconDetailPanel({
             label={`Copy ${activePlatformMeta.shortLabel} Code`}
             copiedLabel="Code Copied!"
             announcement={`${activePlatformMeta.label} code copied to clipboard`}
-            className="inline-flex items-center gap-1.5 rounded-[20px] squircle bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+            toastTitle="Code copied"
+            toastDescription={`${activePlatformMeta.label} · ${icon.name}`}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-[20px] squircle bg-primary px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary-hover"
             copiedClassName="!bg-primary-active"
           />
         </div>
 
         {/* Platform Tabs */}
-        <div
+        <SlidingTabs
           role="tablist"
           aria-label="Platform code target"
+          activeId={activePlatform}
+          indicatorClassName="rounded-[14px] squircle bg-primary"
           className="mt-3 flex flex-wrap gap-1.5 border-b border-border pb-3"
         >
           {CODE_SNIPPET_PLATFORMS.map((platId) => {
@@ -794,10 +766,11 @@ export function IconDetailPanel({
                 role="tab"
                 type="button"
                 aria-selected={active}
+                data-tab-active={active}
                 onClick={() => setActivePlatform(platId)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`relative z-10 min-h-9 rounded-[14px] squircle px-3 text-xs font-medium transition-colors duration-300 ${
                   active
-                    ? "bg-primary text-primary-foreground"
+                    ? "bg-transparent text-primary-foreground"
                     : "bg-surface-muted text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -805,7 +778,7 @@ export function IconDetailPanel({
               </button>
             );
           })}
-        </div>
+        </SlidingTabs>
 
         <pre className="mt-3 max-w-full overflow-x-auto rounded-[20px] squircle border border-code-border bg-code-bg p-4 font-mono text-xs leading-relaxed text-code-fg">
           <code>{currentCodeSnippet}</code>
@@ -818,7 +791,7 @@ export function IconDetailPanel({
         {icon.keywords.map((kw) => (
           <span
             key={kw}
-            className="rounded-md border border-border bg-surface-muted px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+            className="rounded-md border border-border bg-surface-muted px-2 py-0.5 font-mono text-xs text-muted-foreground"
           >
             {kw}
           </span>
@@ -829,30 +802,72 @@ export function IconDetailPanel({
 
   if (mode === "inline") {
     return (
-      <div className="rounded-[32px] squircle border border-border bg-surface p-5 shadow-xs sm:p-8">
+      <div className="rounded-[32px] squircle border border-border bg-surface p-5 sm:p-8">
         {content}
       </div>
     );
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex justify-end bg-brand-dark/55 backdrop-blur-xs"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          onClose?.();
-        }
-      }}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="icon-detail-title"
-        className="mt-auto flex max-h-[92vh] w-full flex-col overflow-y-auto rounded-t-3xl border-t border-border bg-surface p-5 shadow-2xl sm:mt-0 sm:max-h-screen sm:max-w-2xl sm:rounded-t-none sm:rounded-l-3xl sm:border-t-0 sm:border-l sm:p-6"
-      >
-        {content}
-      </div>
+    <Sheet desktop="right" ariaLabelledBy="icon-detail-title" onClose={() => onClose?.()}>
+      <div className="p-5 sm:p-6">{content}</div>
+    </Sheet>
+  );
+}
+
+/** Header strip of the inspector; in the drawer it can be dragged down to dismiss on phones. */
+function HeaderFrame({
+  drawer,
+  children
+}: {
+  readonly drawer: boolean;
+  readonly children: React.ReactNode;
+}) {
+  const className = "flex items-start justify-between gap-4 border-b border-border pb-4";
+  return drawer ? (
+    <DrawerHeaderFrame className={className}>{children}</DrawerHeaderFrame>
+  ) : (
+    <div className={className}>{children}</div>
+  );
+}
+
+function DrawerHeaderFrame({
+  className,
+  children
+}: {
+  readonly className: string;
+  readonly children: React.ReactNode;
+}) {
+  const { dragProps } = useSheet();
+  return (
+    <div {...dragProps} className={className}>
+      {children}
     </div>
+  );
+}
+
+function DrawerCloseButton() {
+  const { requestClose } = useSheet();
+  return (
+    <button
+      type="button"
+      data-sheet-autofocus
+      onClick={requestClose}
+      aria-label="Close icon inspector"
+      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[16px] squircle border border-border bg-surface text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground"
+    >
+      <svg
+        className="h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
   );
 }
 

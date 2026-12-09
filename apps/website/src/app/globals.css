@@ -43,6 +43,12 @@
   --primary-soft: color-mix(in srgb, var(--brand-primary) 10%, #ffffff);
   --primary-border: color-mix(in srgb, var(--brand-primary) 32%, transparent);
   --ring: color-mix(in srgb, var(--brand-primary) 55%, transparent);
+  --focus-ring: color-mix(in srgb, var(--brand-primary) 40%, transparent);
+
+  /* Scrollbars: a whitish tint of the brand colour */
+  --scroll-track: color-mix(in srgb, var(--brand-primary) 5%, var(--background));
+  --scroll-thumb: color-mix(in srgb, var(--brand-primary) 48%, #ffffff);
+  --scroll-thumb-hover: color-mix(in srgb, var(--brand-primary) 80%, #ffffff);
 
   /* 4. Code Surface Tokens */
   --code-bg: color-mix(in srgb, var(--brand-dark) 96%, #000000);
@@ -80,6 +86,11 @@
   --primary-soft: color-mix(in srgb, var(--brand-primary) 16%, var(--brand-dark));
   --primary-border: color-mix(in srgb, var(--brand-primary) 42%, transparent);
   --ring: color-mix(in srgb, var(--brand-primary) 65%, transparent);
+  --focus-ring: color-mix(in srgb, var(--brand-primary) 50%, transparent);
+
+  --scroll-track: color-mix(in srgb, #ffffff 4%, var(--brand-dark));
+  --scroll-thumb: color-mix(in srgb, var(--brand-primary) 52%, #ffffff);
+  --scroll-thumb-hover: color-mix(in srgb, var(--brand-primary) 85%, #ffffff);
 
   /* Code Surface Tokens */
   --code-bg: color-mix(in srgb, #000000 35%, var(--brand-dark));
@@ -88,6 +99,14 @@
 
   /* Color Variant Theme-Aware Default Secondary Layer (Dark -> White) */
   --slatico-color-secondary-default: #FFFFFF;
+}
+
+/* Readable type scale: the smallest text is 13px, the base 16px. */
+@theme {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5rem;
 }
 
 @theme inline {
@@ -154,10 +173,132 @@
     font-family: var(--font-mono);
   }
 
+  /* One subtle ring for every control. Offset 0 keeps it flush with the control's own edge; the
+     controls that used to change their border colour on focus no longer do (that doubled it). */
   :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 0;
   }
+
+  /* Text fields draw the ring just inside their border so it never looks like a second outline. */
+  input:not([type="range"], [type="color"], [type="checkbox"], [type="radio"]):focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline-offset: -1px;
+  }
+
+  /* The browser's own clear (×) button duplicates our "Clear" button. */
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+}
+
+/* Larger base type on large displays: everything sized in rem scales with it (16px → 18px max). */
+@media (min-width: 1920px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 2560px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+/* Brand-tinted scrollbars everywhere: a soft, light tint of the brand colour that turns solid
+   on hover. WebKit/Blink get the rounded thumb; Firefox gets the standard properties. */
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--scroll-thumb-hover);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--scroll-track);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  }
+}
+
+/* Range sliders: a plain track and a brand thumb. No box outline; keyboard focus lights the thumb. */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1.25rem;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  border: 3px solid var(--surface);
+  border-radius: 999px;
+  background: var(--primary);
+  transition: box-shadow 150ms ease;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--surface);
+  border-radius: 999px;
+  background: var(--primary);
+  transition: box-shadow 150ms ease;
+}
+
+input[type="range"]:focus-visible::-webkit-slider-thumb,
+input[type="range"]:active::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-primary) 22%, transparent);
+}
+
+input[type="range"]:focus-visible::-moz-range-thumb,
+input[type="range"]:active::-moz-range-thumb {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-primary) 22%, transparent);
+}
+
+input[type="range"]:focus-visible {
+  outline: none;
 }
 
 @utility squircle-soft {
@@ -178,6 +319,14 @@
   }
 }
 
+/* Hide scrollbars on swipeable rows (content stays scrollable by touch, wheel, keyboard focus) */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Checkerboard background utility for transparent icon inspection */
 .bg-checkerboard {
   background-image:
@@ -187,4 +336,183 @@
     linear-gradient(-45deg, transparent 75%, color-mix(in srgb, var(--foreground) 7%, transparent) 75%);
   background-size: 16px 16px;
   background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+/* Toasts: slide in from the right (stays put while hovered); progress shows the remaining time. */
+@keyframes slatico-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(2.5rem) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes slatico-toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.slatico-toast {
+  animation: slatico-toast-in 480ms cubic-bezier(0.32, 0.72, 0, 1) backwards;
+}
+
+.slatico-toast-progress {
+  animation-name: slatico-toast-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slatico-toast {
+    animation-duration: 1ms;
+  }
+}
+
+/* Sheets (mobile menu, icon inspector): slide up from the bottom, or in from the right on wide
+   screens. Opening is slower than closing; both use an iOS-like ease. */
+.slatico-sheet,
+.slatico-sheet-backdrop {
+  transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.slatico-sheet {
+  will-change: transform;
+  transition-property: transform;
+  transition-duration: var(--sheet-close-ms, 420ms);
+}
+
+.slatico-sheet[data-state="open"] {
+  transition-duration: var(--sheet-open-ms, 560ms);
+  transform: translate3d(0, var(--sheet-drag, 0px), 0);
+}
+
+.slatico-sheet[data-state="closed"] {
+  transform: translate3d(0, 100%, 0);
+}
+
+.slatico-sheet[data-dragging="true"] {
+  transition-duration: 0ms;
+}
+
+.slatico-sheet-backdrop {
+  transition-property: opacity;
+  transition-duration: var(--sheet-close-ms, 420ms);
+}
+
+.slatico-sheet-backdrop[data-state="open"] {
+  opacity: 1;
+  transition-duration: 560ms;
+}
+
+.slatico-sheet-backdrop[data-state="closed"] {
+  opacity: 0;
+}
+
+.slatico-sheet-backdrop[data-dragging="true"] {
+  transition-duration: 0ms;
+}
+
+@media (min-width: 640px) {
+  .slatico-sheet[data-desktop="right"][data-state="open"] {
+    transform: none;
+  }
+
+  .slatico-sheet[data-desktop="right"][data-state="closed"] {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slatico-sheet,
+  .slatico-sheet-backdrop {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Brand text selection */
+::selection {
+  background: color-mix(in srgb, var(--primary) 30%, transparent);
+  color: inherit;
+}
+
+/* Sliding tab pill (style tabs, category bar) */
+.slatico-tab-indicator {
+  transition:
+    left 360ms cubic-bezier(0.32, 0.72, 0, 1),
+    width 360ms cubic-bezier(0.32, 0.72, 0, 1),
+    top 360ms cubic-bezier(0.32, 0.72, 0, 1),
+    height 360ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Theme-toggle icon pops in on change */
+@keyframes slatico-theme-icon-in {
+  from {
+    opacity: 0;
+    transform: rotate(-40deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.slatico-theme-icon {
+  animation: slatico-theme-icon-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slatico-tab-indicator,
+  .slatico-theme-icon {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Custom select menu: fades and scales from its trigger edge */
+.slatico-select-menu {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top center;
+  transition:
+    opacity 200ms ease,
+    transform 260ms cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s linear 260ms;
+}
+.slatico-select-menu[data-placement="up"] {
+  transform: translateY(6px) scale(0.98);
+  transform-origin: bottom center;
+}
+.slatico-select-menu[data-state="open"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .slatico-select-menu {
+    transition: none;
+  }
+}
+
+/* Every clickable control shows the pointer cursor (Tailwind's reset removes it from buttons). */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+summary,
+label[for],
+select:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+input[type="color"]:not(:disabled) {
+  cursor: pointer;
+}
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
 }

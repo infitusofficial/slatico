@@ -4,8 +4,10 @@ import {
   getCategoryLabel,
   matchesIconQuery,
   parseIconQuery,
+  rankIconMatch,
   type IconCategoryId,
   type IconFamilyCategoryId,
+  type IconSortMode,
   type ParsedIconQuery
 } from "../data/icon-taxonomy";
 import {
@@ -302,8 +304,13 @@ export class CatalogClient {
   }
 
   /** Starts a progressive result stream for a query + category filter. */
-  createCursor(params: { query: string; category: IconCategoryId }): ResultCursor {
-    return new ResultCursor(this, parseIconQuery(params.query), params.category);
+  createCursor(params: {
+    query: string;
+    category: IconCategoryId;
+    /** `relevance` ranks text matches by how well they match; default `name` is catalog (A–Z) order. */
+    sort?: IconSortMode;
+  }): ResultCursor {
+    return new ResultCursor(this, parseIconQuery(params.query), params.category, params.sort ?? "name");
   }
 }
 
@@ -340,10 +347,15 @@ async function mapLimit<T, R>(items: readonly T[], limit: number, fn: (item: T) 
 }
 
 /**
- * Streams matching family ids in catalog order. Search uses the trigram index only to narrow
+ * Streams matching family ids in catalog order (or, with `sort: "relevance"` and a text query, best
+ * match first). Search uses the trigram index only to narrow
  * candidates; every candidate is then verified with `matchesIconQuery`, so results are identical
  * to the original in-memory filter. Queries with no indexable token (all tokens shorter than the
  * gram length) fall back to a progressive scan.
+ *
+ * Relevance ordering needs every match before the best one is known, so the first `next()` of a
+ * ranked cursor scans all candidates (at most one metadata shard per 128 families, cached) and then
+ * pages through the ranked list.
  */
 export class ResultCursor {
   private candidates: number[] | "all" | null = null;
@@ -352,11 +364,14 @@ export class ResultCursor {
   private categoryBuffer: number[] = [];
   private matched = 0;
   private finished = false;
+  private ranked: number[] | null = null;
+  private rankedPosition = 0;
 
   constructor(
     private readonly client: CatalogClient,
     private readonly query: ParsedIconQuery,
-    private readonly category: IconCategoryId
+    private readonly category: IconCategoryId,
+    private readonly sort: IconSortMode = "name"
   ) {}
 
   get done(): boolean {
@@ -366,6 +381,7 @@ export class ResultCursor {
   /** Total number of matches, when known without scanning (or once the scan has finished). */
   get knownTotal(): number | null {
     const manifest = this.client.manifest;
+    if (this.ranked) return this.ranked.length;
     if (this.finished) return this.matched;
     if (!manifest || this.query.raw) return null;
     if (this.category === "all") return manifest.totalFamilies;
@@ -426,6 +442,31 @@ export class ResultCursor {
   }
 
   async next(count: number): Promise<number[]> {
+    if (this.sort === "relevance" && this.query.raw) return this.nextRanked(count);
+    return this.nextInCatalogOrder(count);
+  }
+
+  private async nextRanked(count: number): Promise<number[]> {
+    if (!this.ranked) {
+      const matches = await this.nextInCatalogOrder(Number.POSITIVE_INFINITY);
+      const scored = await Promise.all(
+        matches.map(async (id) => {
+          const family = this.client.peekFamily(id) ?? (await this.client.getFamily(id));
+          return { id, score: rankIconMatch(family, this.query) };
+        })
+      );
+      // Array#sort is stable, so equal scores keep catalog (A–Z) order.
+      scored.sort((a, b) => a.score - b.score);
+      this.ranked = scored.map((entry) => entry.id);
+      this.finished = false;
+    }
+    const page = this.ranked.slice(this.rankedPosition, this.rankedPosition + count);
+    this.rankedPosition += page.length;
+    this.finished = this.rankedPosition >= this.ranked.length;
+    return page;
+  }
+
+  private async nextInCatalogOrder(count: number): Promise<number[]> {
     if (this.finished) return [];
     if (this.candidates === null) this.candidates = await this.planCandidates();
     const out: number[] = [];

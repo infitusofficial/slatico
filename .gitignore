@@ -187,3 +187,6 @@ Thumbs.db
 
 # Generated Icon Explorer catalog shards (scripts/generate-website-catalog.ts)
 apps/website/public/catalog/
+
+# Written by `next dev` on every start (agent upgrade notes); never tracked
+apps/website/AGENTS.md
