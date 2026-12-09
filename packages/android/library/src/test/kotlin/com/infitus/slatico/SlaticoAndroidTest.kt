@@ -7,61 +7,55 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SlaticoAndroidTest {
+    private val familyCount = SlaticoDrawables.FAMILY_COUNT
+
     @Test
-    fun hasExactly27IconFamiliesAnd7Styles() {
-        assertEquals(27, SlaticoIconName.entries.size)
+    fun catalogCountsAreConsistent() {
+        assertEquals(familyCount, SlaticoIconName.entries.size)
         assertEquals(7, SlaticoStyle.entries.size)
-        assertEquals(189, SlaticoDrawables.TOTAL_VARIANTS)
+        assertEquals(familyCount * 7, SlaticoDrawables.TOTAL_VARIANTS)
     }
 
     @Test
-    fun resolvesAll189DrawableResourceIds() {
-        val seenIds = mutableSetOf<Int>()
+    fun resolvesEveryDrawableResourceIdByName() {
+        // Compares against R.drawable by name, so a misaligned lookup table cannot pass.
+        val drawables = Class.forName("com.infitus.slatico.R\$drawable")
         for (icon in SlaticoIconName.entries) {
             for (style in SlaticoStyle.entries) {
+                val resourceName = icon.drawableResourceName(style)
                 val resId = SlaticoDrawables.of(icon, style)
-                assertTrue("Resource ID should be non-zero for ${icon.kebabName}/${style.id}", resId != 0)
-                seenIds.add(resId)
+                assertTrue("Resource ID should be non-zero for $resourceName", resId != 0)
+                assertEquals(resourceName, drawables.getField(resourceName).getInt(null), resId)
             }
         }
-        assertEquals(189, seenIds.size)
     }
 
     @Test
     fun resolvesIconsByKebabSlugAndStyle() {
-        assertEquals(SlaticoIconName.HOUSE, SlaticoIconName.fromKebabName("house"))
+        assertEquals(SlaticoIconName.BELL, SlaticoIconName.fromKebabName("bell"))
         assertEquals(SlaticoIconName.TREND_UP, SlaticoIconName.fromKebabName("trend-up"))
-        assertEquals(SlaticoIconName.SHIELD_CHECK, SlaticoIconName.fromKebabName("shield-check"))
+        assertEquals(SlaticoIconName.CLOUD_CHECK, SlaticoIconName.fromKebabName("cloud-check"))
 
-        val houseRegular = SlaticoDrawables.fromKebabName("house", SlaticoStyle.REGULAR)
-        assertNotNull(houseRegular)
-        assertEquals(SlaticoDrawables.houseRegular, houseRegular)
+        val bellRegular = SlaticoDrawables.fromKebabName("bell", SlaticoStyle.REGULAR)
+        assertNotNull(bellRegular)
+        assertEquals(SlaticoDrawables.Bell.regular, bellRegular)
     }
 
     @Test
-    fun duotoneVectorSpecsHaveValidLayersForAll23Icons() {
-        val openStrokeIcons = setOf("minus", "plus")
+    fun everyIconHasDuotoneAndColorLayers() {
         for (icon in SlaticoIconName.entries) {
-            val layers = SlaticoDuotoneVectors.layersFor(icon)
-            assertTrue("Expected at least 1 layer for ${icon.kebabName}", layers.isNotEmpty())
-            assertTrue(
-                "Expected at least one primary tone layer for ${icon.kebabName}",
-                layers.any { !it.isSecondaryTone }
-            )
-            if (icon.kebabName !in openStrokeIcons) {
-                assertTrue(
-                    "Expected at least one secondary tone layer for ${icon.kebabName}",
-                    layers.any { it.isSecondaryTone }
-                )
-            }
+            assertTrue("Duotone layers for ${icon.kebabName}", SlaticoDuotoneVectors.layersFor(icon).isNotEmpty())
+            assertTrue("Color layers for ${icon.kebabName}", SlaticoColorVectors.layersFor(icon).isNotEmpty())
         }
+        // Line icons may be single-tone; an enclosed shape such as the bell keeps its second tone.
+        assertTrue(SlaticoDuotoneVectors.layersFor(SlaticoIconName.BELL).any { it.isSecondaryTone })
     }
 
     @Test
     fun excludesDemoIconsFromCatalog() {
         val slugs = SlaticoIconName.entries.map { it.kebabName }.toSet()
         assertFalse(slugs.contains("cube"))
-        assertFalse(slugs.contains("heart"))
+        assertFalse(slugs.contains("sparkle"))
         assertFalse(slugs.contains("sparkles"))
     }
 }

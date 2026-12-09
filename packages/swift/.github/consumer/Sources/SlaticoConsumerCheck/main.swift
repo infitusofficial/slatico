@@ -81,7 +81,7 @@ check(loadedResources == 189, "Expected 189 bundled SVG resources, got \(loadedR
 let red = CGColor(srgbRed: 1, green: 0, blue: 0, alpha: 1)
 let blue = CGColor(srgbRed: 0, green: 0, blue: 1, alpha: 1)
 if let duo = SlaticoCoreGraphicsRenderer.cgImage(
-    for: .shieldCheck, style: .duotone, size: 48, primaryColor: red, secondaryColor: blue, secondaryOpacity: 1, scale: 2
+    for: .shield, style: .duotone, size: 48, primaryColor: red, secondaryColor: blue, secondaryOpacity: 1, scale: 2
 ) {
     check(distinctColors(duo).count >= 2, "Duotone did not render separate primary/secondary colors")
 } else {
@@ -96,7 +96,7 @@ if let colorImage = SlaticoCoreGraphicsRenderer.cgImage(for: .wallet, style: .co
 }
 
 // 5. README resource example
-check(ResourceExamples.shieldCheckDuotoneSVG() != nil, "README SlaticoResources example returned nil")
+check(ResourceExamples.shieldDuotoneSVG() != nil, "README SlaticoResources example returned nil")
 
 // 6. AppKit
 #if canImport(AppKit) && !targetEnvironment(macCatalyst)
@@ -121,7 +121,7 @@ for (index, image) in nsImages.enumerated() {
 @available(macOS 13.0, *)
 @MainActor
 func renderSwiftUI() -> (CGImage?, CGImage?) {
-    let single = ImageRenderer(content: SlaticoIcon(.shieldCheck, style: .duotone, size: 48, color: .red, secondaryColor: .blue, secondaryOpacity: 1))
+    let single = ImageRenderer(content: SlaticoIcon(.shield, style: .duotone, size: 48, color: .red, secondaryColor: .blue, secondaryOpacity: 1))
     single.scale = 2
     let row = ImageRenderer(content: ExampleView().padding())
     return (single.cgImage, row.cgImage)

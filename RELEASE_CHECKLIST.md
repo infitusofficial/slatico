@@ -1,6 +1,6 @@
 # Slatico — Public Release Readiness & Distribution Checklist (`v0.1.0`)
 
-This document outlines the verified pre-release audit, required manual registry account steps, and exact release sequence for publishing **Slatico by Infitus Creative Studio** (`27` icon families, `189` style variants across `7` styles, `8` platform SDKs).
+This document outlines the verified pre-release audit, required manual registry account steps, and exact release sequence for publishing **Slatico by Infitus Creative Studio** (`1,798` icon families, `12,586` style variants across `7` styles, `8` platform SDKs).
 
 > **Release Status (2026-11-02):** `0.1.0` is published for all 10 packages — npm (`@slatico/core`, `svg`, `font`, `react`, `vue`, `web`, `react-native`), pub.dev (`slatico_icons`, verified publisher `slatico.dev`), Maven Central (`dev.slatico:slatico-android`), and Swift Package Manager (`https://github.com/infitusofficial/slatico-swift`, tag `0.1.0`). Published versions are immutable; any fix ships as `0.1.1` or later. The steps below remain as the procedure for future releases.
 
@@ -20,8 +20,8 @@ Because the JavaScript/TypeScript packages depend on `@slatico/core`, packages m
 6. **`@slatico/web`** (npm — depends on `@slatico/core`)
 7. **`@slatico/react-native`** (npm — depends on `@slatico/core`)
 8. **`slatico_icons`** (pub.dev — standalone Flutter package with bundled TTF fonts and SVG assets)
-9. **`dev.slatico:slatico-android`** (Maven Central — standalone Android AAR with 189 `VectorDrawable` resources and Jetpack Compose APIs)
-10. **`SlaticoIcons`** (Git tag on `slatico-swift` + GitHub Release — standalone Swift Package with 189 `CGPath` vector specs and 189 bundled SVG resources)
+9. **`dev.slatico:slatico-android`** (Maven Central — standalone Android AAR with 12,586 `VectorDrawable` resources and Jetpack Compose APIs)
+10. **`SlaticoIcons`** (Git tag on `slatico-swift` + GitHub Release — standalone Swift Package with 12,586 `CGPath` vector specs and 12,586 bundled SVG resources)
 
 ---
 
@@ -35,7 +35,7 @@ pnpm verify:clean
 
 This single command executes:
 1. `pnpm clean` — removes stale build artifacts
-2. `pnpm icons:validate` — validates all 189 master SVG files on the `24×24` optical grid
+2. `pnpm icons:validate` — validates all 12,586 master SVG files on the `24×24` optical grid
 3. `pnpm icons:generate` — regenerates all 8 platform SDKs deterministically
 4. `pnpm build:packages` — compiles ESM, CJS, `.d.ts`, `.d.cts`, SVG sprites, and WOFF2/WOFF/TTF fonts
 5. `pnpm lint` — runs ESLint across all packages and website sources

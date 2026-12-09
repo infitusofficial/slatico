@@ -1,4 +1,4 @@
-import type { SVGAttributes } from "vue";
+import type { DefineComponent, PropType, SVGAttributes } from "vue";
 import type { SlaticoStyle } from "@slatico/core";
 
 export interface SlaticoVueIconProps extends /* @vue-ignore */ Omit<SVGAttributes, "color"> {
@@ -30,3 +30,19 @@ export interface SlaticoVueIconProps extends /* @vue-ignore */ Omit<SVGAttribute
    */
   readonly title?: string | undefined;
 }
+
+/** Prop declarations shared by every generated component. */
+type SlaticoVueStylePropOptions = {
+  size: { type: PropType<number | string>; default: number };
+  color: { type: StringConstructor; default: string };
+  secondaryColor: { type: PropType<string | undefined>; default: undefined };
+  secondaryOpacity: { type: PropType<number | string | undefined>; default: undefined };
+  title: { type: PropType<string | undefined>; default: undefined };
+};
+
+// Named component types keep each icon declaration to one line. Without them TypeScript repeats the
+// full inferred component type thousands of times and the declaration build runs out of memory.
+export type SlaticoVueStyleIconComponent = DefineComponent<SlaticoVueStylePropOptions>;
+export type SlaticoVueIconComponent = DefineComponent<
+  SlaticoVueStylePropOptions & { variant: { type: PropType<SlaticoStyle>; default: string } }
+>;

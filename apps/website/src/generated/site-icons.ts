@@ -2,8 +2,8 @@
 
 /** The few variants used by client-side site chrome, so it never imports the full catalog. */
 export const SITE_ICON_SVG = {
-  "magnifying-glass:regular": "<path fill=\"currentColor\" d=\"M11.5 2.425a9.075 9.075 0 0 1 9.075 9.075 9.04 9.04 0 0 1-2.278 6.01q.058.034.11.084l3 3a.574.574 0 1 1-.813.812l-3-3a.6.6 0 0 1-.084-.11 9.04 9.04 0 0 1-6.01 2.28 9.075 9.075 0 0 1 0-18.151m0 1.15a7.925 7.925 0 1 0 0 15.85 7.925 7.925 0 0 0 0-15.85\"/>",
-  "magnifying-glass:duotone": "<path fill=\"var(--slatico-secondary-color, currentColor)\" d=\"M19.425 11.5a7.925 7.925 0 1 0-15.85 0 7.925 7.925 0 0 0 15.85 0\" opacity=\"var(--slatico-secondary-opacity, 0.2)\"/><path fill=\"currentColor\" d=\"M11.5 2.425a9.075 9.075 0 0 1 9.075 9.075 9.04 9.04 0 0 1-2.278 6.01q.058.034.11.084l3 3a.574.574 0 1 1-.813.812l-3-3a.6.6 0 0 1-.084-.11 9.04 9.04 0 0 1-6.01 2.28 9.075 9.075 0 0 1 0-18.151m0 1.15a7.925 7.925 0 1 0 0 15.85 7.925 7.925 0 0 0 0-15.85\"/>"
+  "search:regular": "<path fill=\"currentColor\" d=\"M10.122 6.19a.576.576 0 0 1 .1 1.147 3.18 3.18 0 0 0-2.706 2.077.575.575 0 0 1-1.08-.394 4.33 4.33 0 0 1 3.686-2.83\"/><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M10.5 3.175a7.325 7.325 0 0 1 5.568 12.08l4.838 4.839a.574.574 0 1 1-.812.812l-4.838-4.838A7.325 7.325 0 1 1 10.5 3.174m0 1.15a6.175 6.175 0 1 0 0 12.35 6.175 6.175 0 0 0 0-12.35\" clip-rule=\"evenodd\"/>",
+  "search:duotone": "<path fill=\"var(--slatico-secondary-color, currentColor)\" d=\"M17.25 10.5a6.75 6.75 0 1 1-13.5 0 6.75 6.75 0 0 1 13.5 0\" opacity=\"var(--slatico-secondary-opacity, 0.2)\"/><path fill=\"currentColor\" d=\"M10.122 6.19a.576.576 0 0 1 .1 1.147 3.18 3.18 0 0 0-2.706 2.077.575.575 0 0 1-1.08-.394 4.33 4.33 0 0 1 3.686-2.83\"/><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M10.5 3.175a7.325 7.325 0 0 1 5.568 12.08l4.838 4.839a.574.574 0 1 1-.812.812l-4.838-4.838A7.325 7.325 0 1 1 10.5 3.174m0 1.15a6.175 6.175 0 1 0 0 12.35 6.175 6.175 0 0 0 0-12.35\" clip-rule=\"evenodd\"/>"
 } as const;
 
 export type SiteIconKey = keyof typeof SITE_ICON_SVG;

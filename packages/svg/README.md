@@ -1,6 +1,6 @@
 # `@slatico/svg`
 
-Optimized raw SVG assets, style sprite sheets, and programmatic SVG rendering utilities for **Slatico by Infitus Creative Studio** (`27` icon families × `7` styles = `189` variants).
+Optimized raw SVG assets, style sprite sheets, and programmatic SVG rendering utilities for **Slatico by Infitus Creative Studio** (`1,798` icon families × `7` styles = `12,586` variants).
 
 ## Installation
 
@@ -27,7 +27,7 @@ const regularHtml = renderSvgMarkup("bell", "regular", {
 });
 
 // 2. Duotone icon with independent primary & secondary colors + opacity
-const duotoneHtml = renderSvgMarkup("shield-check", "duotone", {
+const duotoneHtml = renderSvgMarkup("shield", "duotone", {
   size: 28,
   color: "#010520",
   secondaryColor: "#FF6040",

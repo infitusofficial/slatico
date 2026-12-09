@@ -211,7 +211,7 @@ export function generateFlutterCatalogDartModule(
 ): string {
   const enumEntries = families.map((fam) => {
     const enumIdent = toSafeDartIdentifier(fam.name);
-    return `  /// The \`${fam.name}\` Tier 1 icon family.\n  ${enumIdent}('${fam.name}')`;
+    return `  /// The \`${fam.name}\` icon family.\n  ${enumIdent}('${fam.name}')`;
   });
 
   const duotoneTemplateEntries: string[] = [];
@@ -358,7 +358,7 @@ import 'package:flutter/widgets.dart';
 import '../slatico_icon_data.dart';
 import 'slatico_catalog.g.dart';
 
-/// Static \`IconData\` constants and lookup tables for all ${families.length} Tier 1 Slatico
+/// Static \`IconData\` constants and lookup tables for all ${families.length} Slatico
 /// icon families across the 5 monochrome font styles (\`thin\`, \`light\`, \`regular\`, \`bold\`, \`fill\`,
 /// totaling ${families.length * FONT_MONOCHROME_STYLES.length} \`IconData\` constants).
 ///
@@ -383,7 +383,7 @@ abstract final class SlaticoIcons {
   /// Bundled TTF font family name for \`fill\` (solid silhouette) icons.
   static const String fontFamilyFill = '${FONT_FAMILY_NAMES.fill}';
 
-  /// Total number of production icon families in Tier 1.
+  /// Total number of production icon families.
   static const int familyCount = ${families.length};
 
   /// Total number of monochrome \`IconData\` constants (${families.length} families × 5 styles).
@@ -498,7 +498,7 @@ export async function generateFlutterPackageArtifacts(
     await fs.writeFile(path.join(fontsDir, `${fileBase}.ttf`), ttfBuf);
   }
 
-  // 2. Write the 23 Duotone and 23 Color SVG assets (46 total) into assets/svg/{duotone,color}/
+  // 2. Write the Duotone and Color SVG assets into assets/svg/{duotone,color}/
   for (const fam of families) {
     const { staticAssetSvg } = convertDuotoneSvgForFlutter(
       fam.variants.duotone.optimizedSvg

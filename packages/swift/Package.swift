@@ -25,7 +25,8 @@ let package = Package(
             name: "SlaticoIcons",
             path: "Sources/SlaticoIcons",
             resources: [
-                .copy("Resources/svg")
+                .copy("Resources/svg"),
+                .copy("Resources/catalog")
             ]
         ),
         .target(

@@ -43,8 +43,8 @@ const QUERIES = [
   "ell",
   "notification",
   "lock open",
-  "lock-open",
-  "shield-check",
+  "unlock",
+  "shield",
   "SHIELD",
   "  bell  ",
   "cloud check",
@@ -88,9 +88,9 @@ describe("Icon Explorer chunked catalog", () => {
     );
   });
 
-  it("serves all 27 families × 7 styles with SVG data identical to @slatico/svg", async () => {
+  it("serves all 1,798 families × 7 styles with SVG data identical to @slatico/svg", async () => {
     const manifest = await client.loadManifest();
-    expect(manifest.totalFamilies).toBe(27);
+    expect(manifest.totalFamilies).toBe(1798);
     expect(manifest.styles).toEqual([...SLATICO_STYLES]);
     let checked = 0;
     for (const name of ICON_NAMES) {
@@ -104,7 +104,7 @@ describe("Icon Explorer chunked catalog", () => {
         checked++;
       }
     }
-    expect(checked).toBe(189);
+    expect(checked).toBe(12586);
   });
 
   it("keeps family metadata identical to the original enrichment", async () => {

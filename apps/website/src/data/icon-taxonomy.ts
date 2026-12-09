@@ -2,17 +2,47 @@
  * Icon taxonomy shared by the build-time catalog generator (`scripts/generate-website-catalog.ts`)
  * and the browser. Pure data and string helpers only: no SVG artwork and no `@slatico/*` runtime
  * imports, so importing it never pulls the icon catalog into a client bundle.
+ *
+ * Which category each icon belongs to, and its search keywords, live in `icon-semantics.ts`. That
+ * file is only imported at build time, so the browser never downloads the per-icon rules.
  */
 
 export type IconCategoryId =
   | "all"
-  | "navigation-layout"
-  | "communication-alerts"
-  | "security-identity"
-  | "commerce-finance"
-  | "cloud-data"
   | "actions-editing"
-  | "system-settings";
+  | "ai-automation"
+  | "alerts-status"
+  | "animals-pets"
+  | "arrows-navigation"
+  | "brands-logos"
+  | "buildings-places"
+  | "business-productivity"
+  | "cloud-infrastructure"
+  | "commerce-finance"
+  | "communication-social"
+  | "data-analytics"
+  | "delivery-logistics"
+  | "design-creative"
+  | "developer-code"
+  | "devices-hardware"
+  | "fashion-beauty"
+  | "files-documents"
+  | "food-drink"
+  | "health-medical"
+  | "home-living"
+  | "interface-layout"
+  | "maps-travel"
+  | "media-entertainment"
+  | "nature-weather"
+  | "people-accounts"
+  | "science-education"
+  | "security-identity"
+  | "sports-leisure"
+  | "symbols-shapes"
+  | "system-settings"
+  | "time-calendar"
+  | "tools-construction"
+  | "transport-vehicles";
 
 export interface IconCategoryDefinition {
   readonly id: IconCategoryId;
@@ -24,212 +54,184 @@ export const ICON_CATEGORIES: readonly IconCategoryDefinition[] = [
   {
     id: "all",
     label: "All Icons",
-    description: "Complete Slatico icon catalog across all functional domains."
-  },
-  {
-    id: "navigation-layout",
-    label: "Navigation & Layout",
-    description: "Home, directional arrows, dashboards, search, and workspace structure icons."
-  },
-  {
-    id: "communication-alerts",
-    label: "Communication & Alerts",
-    description: "Messaging, notifications, and inbox status indicators."
-  },
-  {
-    id: "security-identity",
-    label: "Security & Identity",
-    description: "Authentication, access control, shields, and user profiles."
-  },
-  {
-    id: "commerce-finance",
-    label: "Commerce & Finance",
-    description: "Payments, wallets, billing cards, and financial growth."
-  },
-  {
-    id: "cloud-data",
-    label: "Cloud & Analytics",
-    description: "Cloud storage, sync verification, and trend metrics."
+    description: "Complete Slatico icon catalog across all categories."
   },
   {
     id: "actions-editing",
     label: "Actions & Editing",
-    description: "Create, edit, remove, and destructive action controls."
+    description: "Create, edit, copy, save, search, and remove controls."
+  },
+  {
+    id: "ai-automation",
+    label: "AI & Automation",
+    description: "Assistants, models, prompts, and automated workflows."
+  },
+  {
+    id: "alerts-status",
+    label: "Alerts & Status",
+    description: "Notifications, warnings, help, and system state indicators."
+  },
+  {
+    id: "animals-pets",
+    label: "Animals & Pets",
+    description: "Animals, birds, sea life, and pet care."
+  },
+  {
+    id: "arrows-navigation",
+    label: "Arrows & Navigation",
+    description: "Directional arrows, chevrons, and turn indicators."
+  },
+  {
+    id: "brands-logos",
+    label: "Brands & Logos",
+    description: "Logos of apps, platforms, and payment networks. Marks belong to their owners."
+  },
+  {
+    id: "buildings-places",
+    label: "Buildings & Places",
+    description: "Buildings, landmarks, property, and city infrastructure."
+  },
+  {
+    id: "business-productivity",
+    label: "Business & Productivity",
+    description: "Work, planning, tasks, meetings, and team processes."
+  },
+  {
+    id: "cloud-infrastructure",
+    label: "Cloud & Infrastructure",
+    description: "Cloud storage, servers, databases, and networks."
+  },
+  {
+    id: "commerce-finance",
+    label: "Commerce & Finance",
+    description: "Payments, shopping, banking, currencies, and billing."
+  },
+  {
+    id: "communication-social",
+    label: "Communication & Social",
+    description: "Messaging, mail, calls, reactions, and social sharing."
+  },
+  {
+    id: "data-analytics",
+    label: "Data & Analytics",
+    description: "Charts, metrics, dashboards, and trends."
+  },
+  {
+    id: "delivery-logistics",
+    label: "Delivery & Logistics",
+    description: "Parcels, shipping, warehouses, and order tracking."
+  },
+  {
+    id: "design-creative",
+    label: "Design & Creative",
+    description: "Drawing tools, text formatting, alignment, and color."
+  },
+  {
+    id: "developer-code",
+    label: "Developer & Code",
+    description: "Code, version control, APIs, and debugging."
+  },
+  {
+    id: "devices-hardware",
+    label: "Devices & Hardware",
+    description: "Computers, phones, peripherals, power, and connectors."
+  },
+  {
+    id: "fashion-beauty",
+    label: "Fashion & Beauty",
+    description: "Clothing, accessories, jewelry, and personal care."
+  },
+  {
+    id: "files-documents",
+    label: "Files & Documents",
+    description: "Files, folders, notes, and paperwork."
+  },
+  {
+    id: "food-drink",
+    label: "Food & Drink",
+    description: "Meals, ingredients, drinks, and kitchen utensils."
+  },
+  {
+    id: "health-medical",
+    label: "Health & Medical",
+    description: "Medicine, anatomy, hospitals, and wellbeing."
+  },
+  {
+    id: "home-living",
+    label: "Home & Living",
+    description: "Furniture, appliances, household items, and baby care."
+  },
+  {
+    id: "interface-layout",
+    label: "Interface & Layout",
+    description: "Menus, panels, lists, toggles, and layout controls."
+  },
+  {
+    id: "maps-travel",
+    label: "Maps & Travel",
+    description: "Maps, locations, flights, hotels, and trip planning."
+  },
+  {
+    id: "media-entertainment",
+    label: "Media & Entertainment",
+    description: "Playback, photos, video, music, and events."
+  },
+  {
+    id: "nature-weather",
+    label: "Nature & Weather",
+    description: "Weather, plants, landscapes, and natural events."
+  },
+  {
+    id: "people-accounts",
+    label: "People & Accounts",
+    description: "Users, profiles, teams, and account management."
+  },
+  {
+    id: "science-education",
+    label: "Science & Education",
+    description: "Learning, labs, space, books, and school."
+  },
+  {
+    id: "security-identity",
+    label: "Security & Identity",
+    description: "Locks, keys, shields, authentication, and privacy."
+  },
+  {
+    id: "sports-leisure",
+    label: "Sports, Games & Leisure",
+    description: "Sports gear, games, toys, parties, and awards."
+  },
+  {
+    id: "symbols-shapes",
+    label: "Symbols & Shapes",
+    description: "Geometric shapes, zodiac signs, and cultural symbols."
   },
   {
     id: "system-settings",
-    label: "System & Controls",
-    description: "Configuration gears, sliders, and preference adjustments."
+    label: "System & Settings",
+    description: "Settings, themes, display options, and accessibility."
+  },
+  {
+    id: "time-calendar",
+    label: "Time & Calendar",
+    description: "Clocks, calendars, timers, and schedules."
+  },
+  {
+    id: "tools-construction",
+    label: "Tools & Construction",
+    description: "Hand tools, building equipment, and machinery."
+  },
+  {
+    id: "transport-vehicles",
+    label: "Transport & Vehicles",
+    description: "Cars, bikes, trains, boats, and road infrastructure."
   }
 ] as const;
-
-export interface IconSemanticEnrichment {
-  readonly categoryId: Exclude<IconCategoryId, "all">;
-  readonly keywords: readonly string[];
-  readonly summary: string;
-}
-
-export const ICON_SEMANTIC_MAP: Readonly<Record<string, IconSemanticEnrichment>> = {
-  "arrow-down": {
-    categoryId: "navigation-layout",
-    keywords: ["arrow", "down", "south", "download", "direction", "scroll", "move", "pointer", "bottom"],
-    summary: "Downward directional arrow for downloads, scroll indicators, and descending navigation."
-  },
-  "arrow-up": {
-    categoryId: "navigation-layout",
-    keywords: ["arrow", "up", "north", "upload", "direction", "scroll", "move", "pointer", "top"],
-    summary: "Upward directional arrow for uploads, back-to-top actions, and ascending navigation."
-  },
-  "arrow-up-left": {
-    categoryId: "navigation-layout",
-    keywords: ["arrow", "up-left", "northwest", "diagonal", "return", "direction", "pointer", "corner"],
-    summary: "Diagonal upper-left arrow for return navigation, parent contexts, and directional pointers."
-  },
-  "arrow-up-right": {
-    categoryId: "navigation-layout",
-    keywords: ["arrow", "up-right", "northeast", "diagonal", "external link", "open", "launch", "direction", "outbound"],
-    summary: "Diagonal upper-right arrow for external links, outbound launches, and call-to-action buttons."
-  },
-  bell: {
-    categoryId: "communication-alerts",
-    keywords: ["notification", "alert", "alarm", "ring", "reminder", "chime", "updates"],
-    summary: "Notification bell for alerts, activity feeds, and real-time reminders."
-  },
-  cloud: {
-    categoryId: "cloud-data",
-    keywords: ["storage", "server", "weather", "remote", "backup", "network", "hosting"],
-    summary: "Cloud infrastructure symbol for remote storage, sync, and SaaS states."
-  },
-  "cloud-check": {
-    categoryId: "cloud-data",
-    keywords: ["saved", "synced", "backup", "verified", "upload complete", "cloud status"],
-    summary: "Verified cloud state indicating completed sync or backed-up data."
-  },
-  "credit-card": {
-    categoryId: "commerce-finance",
-    keywords: ["payment", "billing", "checkout", "debit", "subscription", "card", "purchase"],
-    summary: "Payment card for checkout flows, billing portals, and subscription settings."
-  },
-  envelope: {
-    categoryId: "communication-alerts",
-    keywords: ["email", "mail", "message", "inbox", "letter", "contact", "unread"],
-    summary: "Closed envelope representing unread messages, email actions, and contact forms."
-  },
-  "envelope-open": {
-    categoryId: "communication-alerts",
-    keywords: ["read", "opened mail", "newsletter", "inbox", "message read", "email"],
-    summary: "Opened envelope for read states, email campaigns, and message archives."
-  },
-  gear: {
-    categoryId: "system-settings",
-    keywords: ["settings", "preferences", "cog", "configuration", "system", "options", "admin"],
-    summary: "Precision mechanical gear for system configuration and application preferences."
-  },
-  house: {
-    categoryId: "navigation-layout",
-    keywords: ["home", "start", "main", "overview", "landing", "building", "residence"],
-    summary: "Primary home navigation icon for root views and workspace overviews."
-  },
-  "layout-dashboard": {
-    categoryId: "navigation-layout",
-    keywords: ["grid", "analytics", "panels", "bento", "workspace", "overview", "widgets"],
-    summary: "Modular bento grid for dashboards, workspace switchers, and analytics views."
-  },
-  lock: {
-    categoryId: "security-identity",
-    keywords: ["secure", "private", "password", "encrypted", "protected", "auth", "closed"],
-    summary: "Closed padlock indicating encrypted states, permissions, and authentication."
-  },
-  "lock-open": {
-    categoryId: "security-identity",
-    keywords: ["unlocked", "public", "access", "decrypted", "open", "permission"],
-    summary: "Unlocked padlock representing granted access or public resource visibility."
-  },
-  "magnifying-glass": {
-    categoryId: "navigation-layout",
-    keywords: ["search", "find", "lookup", "explore", "filter", "inspect", "zoom"],
-    summary: "Optical search lens for command palettes, search inputs, and discovery views."
-  },
-  minus: {
-    categoryId: "actions-editing",
-    keywords: ["remove", "subtract", "collapse", "decrease", " zoom out", "delete", "line"],
-    summary: "Horizontal subtraction bar for quantity steppers, accordions, and zoom controls."
-  },
-  pencil: {
-    categoryId: "actions-editing",
-    keywords: ["edit", "write", "compose", "modify", "rename", "draw", "annotate"],
-    summary: "Drafting pencil for inline editing, content creation, and annotation actions."
-  },
-  plus: {
-    categoryId: "actions-editing",
-    keywords: ["add", "create", "new", "insert", "expand", "increase", "zoom in"],
-    summary: "Balanced cross mark for primary creation actions, new items, and expansion."
-  },
-  shield: {
-    categoryId: "security-identity",
-    keywords: ["security", "protection", "defense", "privacy", "guard", "firewall", "safety"],
-    summary: "Protective emblem for security centers, privacy controls, and trust badges."
-  },
-  "shield-check": {
-    categoryId: "security-identity",
-    keywords: ["verified", "compliant", "protected", "audit", "safe", "certified", "security"],
-    summary: "Verified security shield for compliance status, 2FA, and audited protection."
-  },
-  "sliders-horizontal": {
-    categoryId: "system-settings",
-    keywords: ["filters", "controls", "tuning", "equalizer", "preferences", "adjust", "options"],
-    summary: "Horizontal fader tracks for advanced search filters and parameter tuning."
-  },
-  trash: {
-    categoryId: "actions-editing",
-    keywords: ["delete", "remove", "bin", "garbage", "discard", "archive", "clear"],
-    summary: "Waste receptacle for item deletion, bin management, and cleanup workflows."
-  },
-  "trash-x": {
-    categoryId: "actions-editing",
-    keywords: ["permanent delete", "purge", "destroy", "erase", "remove", "danger"],
-    summary: "Destructive purge action icon for permanent deletion and irreversible removal."
-  },
-  "trend-up": {
-    categoryId: "cloud-data",
-    keywords: ["growth", "analytics", "chart", "metrics", "performance", "increase", "stocks"],
-    summary: "Ascending trajectory arrow for KPI growth, revenue charts, and analytics."
-  },
-  user: {
-    categoryId: "security-identity",
-    keywords: ["profile", "account", "person", "avatar", "member", "customer", "identity"],
-    summary: "Human silhouette for user profiles, account menus, and identity management."
-  },
-  wallet: {
-    categoryId: "commerce-finance",
-    keywords: ["balance", "money", "crypto", "funds", "billing", "payout", "finance"],
-    summary: "Bifold wallet for account balances, payouts, and financial overview screens."
-  }
-};
-
-export function inferFallbackCategory(name: string): Exclude<IconCategoryId, "all"> {
-  if (name.includes("cloud") || name.includes("trend")) return "cloud-data";
-  if (name.includes("lock") || name.includes("shield") || name.includes("user")) {
-    return "security-identity";
-  }
-  if (name.includes("card") || name.includes("wallet")) return "commerce-finance";
-  if (name.includes("bell") || name.includes("envelope")) return "communication-alerts";
-  if (name.includes("gear") || name.includes("slider")) return "system-settings";
-  if (
-    name.includes("plus") ||
-    name.includes("minus") ||
-    name.includes("pencil") ||
-    name.includes("trash")
-  ) {
-    return "actions-editing";
-  }
-  return "navigation-layout";
-}
 
 export type IconFamilyCategoryId = Exclude<IconCategoryId, "all">;
 
 export function getCategoryLabel(categoryId: IconCategoryId): string {
-  return (ICON_CATEGORIES.find((cat) => cat.id === categoryId) ?? ICON_CATEGORIES[1]!).label;
+  return (ICON_CATEGORIES.find((cat) => cat.id === categoryId) ?? ICON_CATEGORIES[0]!).label;
 }
 
 /** Converts a kebab-case slug into its PascalCase component name (`arrow-up` → `ArrowUp`). */

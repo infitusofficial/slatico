@@ -17,8 +17,6 @@ import {
   buildSearchableText,
   getCategoryLabel,
   ICON_CATEGORIES,
-  ICON_SEMANTIC_MAP,
-  inferFallbackCategory,
   matchesIconQuery,
   normalizeIconSearchQuery,
   parseIconQuery,
@@ -26,6 +24,7 @@ import {
   type IconCategoryId,
   type IconFamilyCategoryId
 } from "../data/icon-taxonomy";
+import { getIconSemantics } from "../data/icon-semantics";
 
 export interface EnrichedCatalogIcon extends SlaticoIconEntry {
   readonly name: SlaticoIconName;
@@ -38,13 +37,8 @@ export interface EnrichedCatalogIcon extends SlaticoIconEntry {
 
 export const ENRICHED_ICONS: readonly EnrichedCatalogIcon[] = ICON_CATALOG.icons.map(
   (entry) => {
-    const enrichment = ICON_SEMANTIC_MAP[entry.name];
-    const categoryId = enrichment?.categoryId ?? inferFallbackCategory(entry.name);
+    const { categoryId, keywords, summary } = getIconSemantics(entry.name);
     const categoryLabel = getCategoryLabel(categoryId);
-    const keywords = enrichment?.keywords ?? entry.name.split("-").filter(Boolean);
-    const summary =
-      enrichment?.summary ??
-      `${entry.pascalName} vector icon across all 7 Slatico architectural styles.`;
 
     return {
       ...entry,

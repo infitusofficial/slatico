@@ -2,7 +2,7 @@
 
 Official Swift Package Manager (`SwiftPM`) library for **Slatico by Infitus Creative Studio**.
 
-Supports all **27 Tier 1 production icon families** across all **7 official styles** (`thin`, `light`, `regular`, `bold`, `fill`, `duotone`, and `color`), totaling **189 native vector variants** and **189 bundled SVG resources** on a unified `24×24` optical grid.
+Supports all **1,798 production icon families** across all **7 official styles** (`thin`, `light`, `regular`, `bold`, `fill`, `duotone`, and `color`), totaling **12,586 native vector variants** and **12,586 bundled SVG resources** on a unified `24×24` optical grid.
 
 ## Platform Requirements
 
@@ -76,7 +76,7 @@ struct ExampleView: View {
 
             // 3. Duotone icon with independent primary color, secondaryColor & secondaryOpacity
             SlaticoIcon(
-                .shieldCheck,
+                .shield,
                 style: .duotone,
                 size: 28,
                 color: Color(red: 0.004, green: 0.020, blue: 0.125),
@@ -106,9 +106,9 @@ struct ExampleView: View {
 
 ```swift
 HStack(spacing: 12) {
-    SlaticoIcon(.house)
+    SlaticoIcon(.home)
     SlaticoIcon(.bell)
-    SlaticoIcon(.gear)
+    SlaticoIcon(.settings)
 }
 .slaticoIconStyle(.duotone)
 .slaticoIconSize(24)
@@ -131,7 +131,7 @@ imageView.tintColor = .label
 
 // 2. Duotone UIImage with custom primary and secondary colors
 let shieldImage = UIImage.slatico(
-    .shieldCheck,
+    .shield,
     style: .duotone,
     size: 28,
     color: .systemIndigo,
@@ -162,7 +162,7 @@ let regularImage = NSImage.slatico(.bell, style: .regular, size: 20)
 
 // 2. Duotone NSImage
 let duotoneImage = NSImage.slatico(
-    .layoutDashboard,
+    .dashboard,
     style: .duotone,
     size: 24,
     color: .systemBlue,
@@ -176,13 +176,13 @@ let colorImage = NSImage.slatico(.wallet, style: .color, size: 24)
 
 ---
 
-## Accessing Raw Bundled SVG Resources (`189` SVGs)
+## Accessing Raw Bundled SVG Resources (`12,586` SVGs)
 
-All 189 master SVGs are bundled in `Bundle.module` under `Resources/svg/<style>/<name>.svg`:
+All 12,586 master SVGs are bundled in `Bundle.module` under `Resources/svg/<style>/<name>.svg`:
 
 ```swift
-if let url = SlaticoResources.svgURL(for: .shieldCheck, style: .duotone),
-   let svgMarkup = SlaticoResources.svgString(for: .shieldCheck, style: .duotone) {
+if let url = SlaticoResources.svgURL(for: .shield, style: .duotone),
+   let svgMarkup = SlaticoResources.svgString(for: .shield, style: .duotone) {
     print(url, svgMarkup.count)
 }
 ```

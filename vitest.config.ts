@@ -21,6 +21,11 @@ export default defineConfig({
   test: {
     include: ["tests/**/*.test.ts", "tests/**/*.test.tsx"],
     environment: "node",
-    globals: false
+    globals: false,
+    // The suites load 1,798-icon generated modules and build font/Android/Flutter outputs at full
+    // scale; run files one at a time so the transform server is never starved or out of memory.
+    fileParallelism: false,
+    testTimeout: 300_000,
+    hookTimeout: 300_000
   }
 });

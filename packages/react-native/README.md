@@ -1,6 +1,6 @@
 # `@slatico/react-native`
 
-Official React Native & Expo SVG icon components for **Slatico by Infitus Creative Studio** (`27` icon families across all `7` official styles = `189` variants), powered by `react-native-svg`.
+Official React Native & Expo SVG icon components for **Slatico by Infitus Creative Studio** (`1,798` icon families across all `7` official styles = `12,586` variants), powered by `react-native-svg`.
 
 ## Installation
 
@@ -17,7 +17,7 @@ yarn add @slatico/react-native react-native-svg
 ```tsx
 import {
   BellIcon,
-  ShieldCheckDuotoneIcon,
+  ShieldDuotoneIcon,
   WalletColorIcon
 } from "@slatico/react-native";
 // Or import directly from a per-icon subpath:
@@ -33,7 +33,7 @@ export function MobileToolbar() {
       <ArrowUpRightBoldIcon size={20} color="#010520" />
 
       {/* 3. Duotone icon with independent primary & secondary colors + opacity */}
-      <ShieldCheckDuotoneIcon
+      <ShieldDuotoneIcon
         size={28}
         color="#010520"
         secondaryColor="#FF6040"

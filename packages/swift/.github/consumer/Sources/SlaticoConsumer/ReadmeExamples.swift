@@ -18,7 +18,7 @@ public struct ExampleView: View {
             )
 
             SlaticoIcon(
-                .shieldCheck,
+                .shield,
                 style: .duotone,
                 size: 28,
                 color: Color(red: 0.004, green: 0.020, blue: 0.125),
@@ -46,9 +46,9 @@ public struct EnvironmentExampleView: View {
 
     public var body: some View {
         HStack(spacing: 12) {
-            SlaticoIcon(.house)
+            SlaticoIcon(.home)
             SlaticoIcon(.bell)
-            SlaticoIcon(.gear)
+            SlaticoIcon(.settings)
         }
         .slaticoIconStyle(.duotone)
         .slaticoIconSize(24)
@@ -67,7 +67,7 @@ public enum UIKitExamples {
         imageView.tintColor = .label
 
         let shieldImage = UIImage.slatico(
-            .shieldCheck,
+            .shield,
             style: .duotone,
             size: 28,
             color: .systemIndigo,
@@ -95,7 +95,7 @@ public enum AppKitExamples {
         let regularImage = NSImage.slatico(.bell, style: .regular, size: 20)
 
         let duotoneImage = NSImage.slatico(
-            .layoutDashboard,
+            .dashboard,
             style: .duotone,
             size: 24,
             color: .systemBlue,
@@ -110,9 +110,9 @@ public enum AppKitExamples {
 #endif
 
 public enum ResourceExamples {
-    public static func shieldCheckDuotoneSVG() -> (URL, String)? {
-        if let url = SlaticoResources.svgURL(for: .shieldCheck, style: .duotone),
-           let svgMarkup = SlaticoResources.svgString(for: .shieldCheck, style: .duotone) {
+    public static func shieldDuotoneSVG() -> (URL, String)? {
+        if let url = SlaticoResources.svgURL(for: .shield, style: .duotone),
+           let svgMarkup = SlaticoResources.svgString(for: .shield, style: .duotone) {
             return (url, svgMarkup)
         }
         return nil

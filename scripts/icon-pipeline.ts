@@ -60,11 +60,12 @@ export interface PipelineValidationResult {
 }
 
 /**
- * Pure single-primitive geometric operator icons that consist of a single
- * path in all styles including Duotone.
+ * The only elements a production icon may contain. Native generators (Android VectorDrawable,
+ * SwiftUI) render `<path>` geometry only, so any other shape would be dropped or fail to build.
  */
-const SINGLE_TONE_GEOMETRIC_DUOTONE_ICONS = new Set(["minus", "plus"]);
+const PRODUCTION_SVG_TAGS = new Set(["svg", "path", "g", "title", "desc"]);
 
+/** Wider safety allow-list, which `data-demo="true"` fixtures (never published) may use. */
 const ALLOWED_SVG_TAGS = new Set([
   "svg",
   "path",
@@ -214,7 +215,7 @@ export function normalizeAuthoredSvgContent(
     );
     svg = svg.replace(/\bfill="(?:black|#000000|#000)"/gi, 'fill="currentColor"');
   } else if (style === "color" && !/\bdata-demo="true"/i.test(svg)) {
-    // 5. Normalize Tier 1 Color style primary (#FF6040) and secondary (black/#000000) layers
+    // 5. Normalize Color style primary (#FF6040) and secondary (black/#000000) layers
     // to CSS custom properties with exact authored fallback colors.
     svg = svg.replace(
       /\bfill="#FF6040"/gi,
@@ -239,8 +240,10 @@ interface XmlInspectionState {
   hardcodedColors: Set<string>;
   definedIds: Set<string>;
   referencedIds: Set<string>;
-  hasOpacityOrSecondaryTone: boolean;
-  drawableCount: number;
+  elements: Set<string>;
+  strokeAttributes: Set<string>;
+  transformAttributes: Set<string>;
+  hasStyleAttribute: boolean;
 }
 
 function extractUrlRefId(val: string): string | null {
@@ -293,35 +296,27 @@ function inspectParsedXmlNodes(node: unknown, state: XmlInspectionState): void {
         state.referencedIds.add(urlId);
       }
 
-      if (
-        attrName === "opacity" ||
-        attrName === "fill-opacity" ||
-        attrName === "stroke-opacity"
-      ) {
-        if (strVal.startsWith("var(")) {
-          state.hasOpacityOrSecondaryTone = true;
-        } else {
-          const num = Number.parseFloat(strVal);
-          if (!Number.isNaN(num) && num > 0 && num < 1) {
-            state.hasOpacityOrSecondaryTone = true;
-          }
-        }
+      if ((attrName === "stroke" && strVal !== "none") || attrName.startsWith("stroke-")) {
+        state.strokeAttributes.add(attrName);
+      }
+
+      if (attrName === "transform" || attrName.endsWith("Transform")) {
+        state.transformAttributes.add(attrName);
+      }
+
+      if (attrName === "style") {
+        state.hasStyleAttribute = true;
       }
 
       if (
         (attrName === "fill" || attrName === "stroke" || attrName === "stop-color") &&
-        typeof value === "string"
+        typeof value === "string" &&
+        strVal !== "none" &&
+        strVal !== "currentColor" &&
+        !strVal.startsWith("var(") &&
+        !strVal.startsWith("url(")
       ) {
-        if (strVal.startsWith("var(")) {
-          state.hasOpacityOrSecondaryTone = true;
-        } else if (
-          strVal !== "none" &&
-          strVal !== "currentColor" &&
-          !strVal.startsWith("url(")
-        ) {
-          state.hardcodedColors.add(`${attrName}="${strVal}"`);
-          state.hasOpacityOrSecondaryTone = true;
-        }
+        state.hardcodedColors.add(`${attrName}="${strVal}"`);
       }
       continue;
     }
@@ -333,9 +328,9 @@ function inspectParsedXmlNodes(node: unknown, state: XmlInspectionState): void {
     if (!ALLOWED_SVG_TAGS.has(key)) {
       state.unknownTags.add(key);
     }
+    state.elements.add(key);
     if (DRAWABLE_TAGS.has(key)) {
       state.hasDrawable = true;
-      state.drawableCount += Array.isArray(value) ? value.length : 1;
     }
 
     inspectParsedXmlNodes(value, state);
@@ -401,8 +396,10 @@ export function validateAndOptimizeSvgContent(params: {
     hardcodedColors: new Set<string>(),
     definedIds: new Set<string>(),
     referencedIds: new Set<string>(),
-    hasOpacityOrSecondaryTone: false,
-    drawableCount: 0
+    elements: new Set<string>(),
+    strokeAttributes: new Set<string>(),
+    transformAttributes: new Set<string>(),
+    hasStyleAttribute: false
   };
   inspectParsedXmlNodes({ svg: svgRoot }, inspection);
 
@@ -450,12 +447,28 @@ export function validateAndOptimizeSvgContent(params: {
     );
   }
 
-  // Duotone style must contain at least 2 layers and either an opacity layer or a distinct secondary tone
-  // (unless it is a pure single-primitive geometric operator icon like minus or plus)
-  if (style === "duotone" && !SINGLE_TONE_GEOMETRIC_DUOTONE_ICONS.has(name)) {
-    if (inspection.drawableCount < 2 || !inspection.hasOpacityOrSecondaryTone) {
+  // Production geometry must be filled, untransformed <path> data. Demo fixtures are exempt because
+  // they are never published. (Duotone may be single-tone: open line icons have no second layer.)
+  if (!isDemo) {
+    const nonPath = [...inspection.elements].filter((tag) => !PRODUCTION_SVG_TAGS.has(tag));
+    if (nonPath.length > 0) {
       errors.push(
-        `[${relativePath}] Duotone style must include at least two layers and a distinct secondary tone (via opacity, fill-opacity, CSS variable, or secondary color) — do not collapse Duotone into a single flat monochrome layer.`
+        `[${relativePath}] Only <path> shapes (optionally grouped with <g>) are allowed; found ${nonPath.map((tag) => `<${tag}>`).join(", ")}. Flatten the shapes in Figma or run the icon importer.`
+      );
+    }
+    if (inspection.strokeAttributes.size > 0) {
+      errors.push(
+        `[${relativePath}] Un-outlined stroke (${[...inspection.strokeAttributes].join(", ")}). Use "Outline stroke" in Figma and re-export.`
+      );
+    }
+    if (inspection.transformAttributes.size > 0) {
+      errors.push(
+        `[${relativePath}] Transforms are not allowed (${[...inspection.transformAttributes].join(", ")}). Flatten the layer in Figma and re-export.`
+      );
+    }
+    if (inspection.hasStyleAttribute) {
+      errors.push(
+        `[${relativePath}] Inline style attributes are not allowed; they can hide strokes and transforms.`
       );
     }
   }

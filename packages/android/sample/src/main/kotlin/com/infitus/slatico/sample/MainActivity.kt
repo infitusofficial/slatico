@@ -78,12 +78,12 @@ fun SlaticoCatalogShowcase() {
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Image(
-                painter = painterResource(id = SlaticoR.drawable.slatico_house_regular),
-                contentDescription = "Home",
+                painter = painterResource(id = SlaticoR.drawable.slatico_bell_regular),
+                contentDescription = null,
                 modifier = Modifier.size(28.dp)
             )
             Text(
-                text = "Slatico Android Showcase (27 × 7 = 189)",
+                text = "Slatico Android Showcase (${SlaticoIconName.entries.size} × ${SlaticoStyle.entries.size})",
                 style = MaterialTheme.typography.titleMedium
             )
         }
@@ -91,7 +91,7 @@ fun SlaticoCatalogShowcase() {
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
-            label = { Text("Search 27 Tier 1 icons...") },
+            label = { Text("Search ${SlaticoIconName.entries.size} icons...") },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )

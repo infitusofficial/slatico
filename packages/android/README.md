@@ -2,7 +2,7 @@
 
 Official Android `VectorDrawable` XML and Jetpack Compose icon library for **Slatico by Infitus Creative Studio**.
 
-Includes all **27 Tier 1 icon families** across all **7 official styles** (`Thin`, `Light`, `Regular`, `Bold`, `Fill`, `Duotone`, and `Color`), totaling **189 native Android vector drawables** plus typed Jetpack Compose composables.
+Includes all **1,798 icon families** across all **7 official styles** (`Thin`, `Light`, `Regular`, `Bold`, `Fill`, `Duotone`, and `Color`), totaling **12,586 native Android vector drawables** plus typed Jetpack Compose composables.
 
 ---
 
@@ -29,7 +29,7 @@ includeBuild("../slatico/packages/android")
 
 ## Usage in Android XML Views
 
-All 189 icons are packaged as native Android `VectorDrawable` XML resources using the naming convention:
+All 12,586 icons are packaged as native Android `VectorDrawable` XML resources using the naming convention:
 
 ```text
 @drawable/slatico_<snake_case_name>_<style>
@@ -37,7 +37,7 @@ All 189 icons are packaged as native Android `VectorDrawable` XML resources usin
 
 Examples:
 - `@drawable/slatico_bell_regular`
-- `@drawable/slatico_shield_check_duotone`
+- `@drawable/slatico_shield_duotone`
 - `@drawable/slatico_wallet_color`
 - `@drawable/slatico_arrow_up_right_bold`
 
@@ -54,7 +54,7 @@ Examples:
 <ImageView
     android:layout_width="24dp"
     android:layout_height="24dp"
-    android:src="@drawable/slatico_shield_check_duotone"
+    android:src="@drawable/slatico_shield_duotone"
     android:contentDescription="@null"
     android:tint="#010520" />
 
@@ -64,6 +64,13 @@ Examples:
     android:layout_height="28dp"
     android:src="@drawable/slatico_wallet_color"
     android:contentDescription="@string/wallet" />
+```
+
+In code, every family has a typed entry in `SlaticoDrawables`:
+
+```kotlin
+val bell: Int = SlaticoDrawables.Bell.regular // @DrawableRes
+val dynamic: Int = SlaticoDrawables.of(SlaticoIconName.BELL, SlaticoStyle.REGULAR)
 ```
 
 ---
@@ -92,7 +99,7 @@ fun HeaderIcons() = Row {
 
     // 2. Duotone icon with independent primary color, secondaryColor, and secondaryAlpha
     SlaticoIcon(
-        name = SlaticoIconName.SHIELD_CHECK,
+        name = SlaticoIconName.SHIELD,
         style = SlaticoStyle.DUOTONE,
         size = 28.dp,
         color = Color(0xFF010520),
@@ -144,7 +151,7 @@ fun ThemedIcons() {
             secondaryAlpha = 0.22f
         )
     ) {
-        SlaticoIcon(name = SlaticoIconName.HOUSE)
+        SlaticoIcon(name = SlaticoIconName.HOME)
         SlaticoIcon(name = SlaticoIconName.ARROW_UP_RIGHT)
     }
 }

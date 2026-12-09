@@ -1,6 +1,6 @@
 # `@slatico/vue`
 
-Official Vue 3 & Nuxt 3 SVG icon components for **Slatico by Infitus Creative Studio** (`27` icon families across all `7` official styles = `189` variants).
+Official Vue 3 & Nuxt 3 SVG icon components for **Slatico by Infitus Creative Studio** (`1,798` icon families across all `7` official styles = `12,586` variants).
 
 ## Installation
 
@@ -18,7 +18,7 @@ yarn add @slatico/vue
 <script setup lang="ts">
 import {
   BellIcon,
-  ShieldCheckDuotoneIcon,
+  ShieldDuotoneIcon,
   WalletColorIcon
 } from "@slatico/vue";
 // Or import directly from a per-icon subpath:
@@ -33,7 +33,7 @@ import { ArrowUpRightBoldIcon } from "@slatico/vue/icons/arrow-up-right";
   <ArrowUpRightBoldIcon :size="20" color="#010520" />
 
   <!-- 3. Duotone icon with custom primary + secondary colors and opacity -->
-  <ShieldCheckDuotoneIcon
+  <ShieldDuotoneIcon
     :size="28"
     color="#010520"
     secondary-color="#FF6040"

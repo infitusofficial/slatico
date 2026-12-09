@@ -2,9 +2,9 @@
 
 Production-ready monochrome icon fonts (`WOFF2`, `WOFF`, and `TTF`), CSS stylesheet, and deterministic Unicode Private Use Area (`U+E001`–`U+E01B`) codepoint metadata for **Slatico by Infitus Creative Studio**.
 
-## Included Styles (`135` Glyphs Total)
+## Included Styles (`8,990` Glyphs Total)
 
-Monochrome vector styles compiled into dedicated font families (`27` icons per style):
+Monochrome vector styles compiled into dedicated font families (`1,798` icons per style):
 
 | Style | Font Family Name | CSS Class Pattern | Files (`WOFF2`, `WOFF`, `TTF`) |
 | :--- | :--- | :--- | :--- |
@@ -39,7 +39,7 @@ Render any monochrome icon using the `slatico` base class and `slatico-<name>-<s
 ```html
 <!-- Decorative icons (hidden from screen readers) -->
 <i class="slatico slatico-bell-regular" aria-hidden="true"></i>
-<i class="slatico slatico-shield-check-bold" style="font-size: 28px; color: #FF6040;" aria-hidden="true"></i>
+<i class="slatico slatico-shield-bold" style="font-size: 28px; color: #FF6040;" aria-hidden="true"></i>
 <i class="slatico slatico-arrow-up-right-fill" aria-hidden="true"></i>
 
 <!-- Semantic accessible icon -->
@@ -64,8 +64,8 @@ const html = getFontHtmlSnippet("bell", "bold", {
 });
 // -> '<i class="slatico slatico-bell-bold" role="img" aria-label="Notifications"></i>'
 
-const glyph = getFontGlyph("house", "fill");
-// -> { iconName: "house", style: "fill", codepoint: 57357, codepointHex: "E00D", ... }
+const glyph = getFontGlyph("home", "fill");
+// -> { iconName: "home", style: "fill", codepoint: 57357, codepointHex: "E00D", ... }
 ```
 
 ## License

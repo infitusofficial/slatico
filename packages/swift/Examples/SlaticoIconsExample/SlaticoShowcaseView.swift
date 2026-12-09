@@ -1,7 +1,7 @@
 import SwiftUI
 import SlaticoIcons
 
-/// Interactive SwiftUI showcase view demonstrating all 27 Tier 1 Slatico icon families
+/// Interactive SwiftUI showcase view demonstrating all 1,798 Slatico icon families
 /// across all 7 styles (`thin`, `light`, `regular`, `bold`, `fill`, `duotone`, `color`),
 /// live size and color controls, Duotone secondary tinting, search filtering,
 /// light/dark color scheme preview, and VoiceOver accessibility.
@@ -85,14 +85,14 @@ public struct SlaticoShowcaseView: View {
 
     private var featuredVariantsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("7-Style Comparison (house)")
+            Text("7-Style Comparison (home)")
                 .font(.headline)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 16) {
                     ForEach(SlaticoStyle.allCases, id: \.self) { style in
                         VStack(spacing: 8) {
                             SlaticoIcon(
-                                .house,
+                                .home,
                                 style: style,
                                 size: 32,
                                 color: style == .color ? nil : primaryColor,
@@ -119,7 +119,7 @@ public struct SlaticoShowcaseView: View {
             HStack(spacing: 20) {
                 HStack(spacing: 8) {
                     // Semantic icon with VoiceOver label
-                    SlaticoIcon(.shieldCheck, style: .color, size: 24, accessibilityLabel: "Security verified")
+                    SlaticoIcon(.shield, style: .color, size: 24, accessibilityLabel: "Security verified")
                     Text("Semantic (VoiceOver announced)")
                         .font(.caption)
                 }

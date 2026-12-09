@@ -191,7 +191,7 @@ implementation("dev.slatico:slatico-android:0.1.0")
         <DocsCodeBlock
           title="Customizing Monochrome, Duotone & Color Icons (@slatico/react)"
           language="tsx"
-          code={`import { BellIcon, ShieldCheckDuotoneIcon, WalletColorIcon } from "@slatico/react";
+          code={`import { BellIcon, ShieldDuotoneIcon, WalletColorIcon } from "@slatico/react";
 
 export function CustomizationDemo() {
   return (
@@ -200,7 +200,7 @@ export function CustomizationDemo() {
       <BellIcon variant="regular" size={24} color="#010520" />
 
       {/* 2. Duotone: independent primary color, secondaryColor & secondaryOpacity */}
-      <ShieldCheckDuotoneIcon
+      <ShieldDuotoneIcon
         size={28}
         color="#010520"
         secondaryColor="#FF6040"
@@ -284,7 +284,7 @@ export function CustomizationDemo() {
           title="Subpath Imports for Maximum Tree Shaking"
           language="tsx"
           code={`// Named barrel import (tree-shaken by ESM bundlers)
-import { BellIcon, ShieldCheckDuotoneIcon } from "@slatico/react";
+import { BellIcon, ShieldDuotoneIcon } from "@slatico/react";
 
 // Direct per-icon subpath imports (zero barrel evaluation in dev & prod)
 import { BellDuotoneIcon } from "@slatico/react/icons/bell";
@@ -452,6 +452,19 @@ pnpm build:packages`}
               </span>
             </Link>
           ))}
+        </div>
+      </section>
+
+      <section className="space-y-2">
+        <div className="rounded-[24px] squircle border border-border bg-surface-subtle p-5">
+          <h2 className="text-sm font-bold text-foreground">Trademark Disclaimer</h2>
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            The brand icons (every icon whose name ends in <code className="font-mono">-logo</code>) depict
+            trademarks and logos that belong to their respective owners. {SITE_CONFIG.brandName} is not affiliated
+            with, endorsed by, or sponsored by those owners. The {SITE_CONFIG.license} License covers the
+            {SITE_CONFIG.brandName} artwork and code only and does not grant any right to use a third-party name,
+            logo, or brand mark. Follow each owner&apos;s brand guidelines when you use one of these icons.
+          </p>
         </div>
       </section>
     </article>

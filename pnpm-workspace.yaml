@@ -9,6 +9,9 @@ packages:
   - "packages/font"
   - "packages/react-native"
 
+# Type-checking thousands of generated icon modules needs more than Node's default heap.
+nodeOptions: "--max-old-space-size=4096"
+
 allowBuilds:
   esbuild: true
   sharp: true

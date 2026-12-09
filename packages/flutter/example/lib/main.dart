@@ -14,7 +14,7 @@ class SlaticoShowcaseApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Slatico Icons — Tier 1 Flutter Showcase',
+      title: 'Slatico Icons — Flutter Showcase',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF4F46E5)),
@@ -34,7 +34,7 @@ class SlaticoCatalogScreen extends StatefulWidget {
 
 class _SlaticoCatalogScreenState extends State<SlaticoCatalogScreen> {
   SlaticoStyle _selectedStyle = SlaticoStyle.regular;
-  SlaticoIconName _selectedIcon = SlaticoIconName.house;
+  SlaticoIconName _selectedIcon = SlaticoIconName.home;
   String _searchQuery = '';
   double _iconSize = 28.0;
   Color _primaryColor = const Color(0xFF09090B);
@@ -65,7 +65,7 @@ class _SlaticoCatalogScreenState extends State<SlaticoCatalogScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Slatico Icons — 23 Families × 7 Styles'),
+        title: const Text('Slatico Icons — 1,798 Families × 7 Styles'),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(56),
           child: Padding(
@@ -73,10 +73,8 @@ class _SlaticoCatalogScreenState extends State<SlaticoCatalogScreen> {
             child: TextField(
               onChanged: (value) => setState(() => _searchQuery = value),
               decoration: InputDecoration(
-                hintText:
-                    'Search 27 Tier 1 icons (e.g. house, bell, shield-check)...',
-                prefixIcon:
-                    const Icon(SlaticoIcons.magnifyingGlassRegular, size: 20),
+                hintText: 'Search 1,798 icons (e.g. home, bell, shield)...',
+                prefixIcon: const Icon(SlaticoIcons.searchRegular, size: 20),
                 isDense: true,
                 filled: true,
                 border: OutlineInputBorder(
@@ -176,7 +174,7 @@ class _SlaticoCatalogScreenState extends State<SlaticoCatalogScreen> {
             ),
           ),
 
-          // Searchable Grid of Tier 1 Icons
+          // Searchable grid of all icons
           Expanded(
             child: GridView.builder(
               padding: const EdgeInsets.all(12),

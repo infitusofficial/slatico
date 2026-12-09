@@ -5,7 +5,7 @@
   "display": "standalone",
   "background_color": "#09090B",
   "theme_color": "#4F46E5",
-  "description": "Interactive Tier 1 showcase application for the slatico_icons Flutter package.",
+  "description": "Interactive showcase application for the slatico_icons Flutter package.",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "icons": []

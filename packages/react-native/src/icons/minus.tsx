@@ -36,44 +36,44 @@ function renderMinusNativeVariant(params: VariantRenderParams): ReactNode {
     case "thin":
       return (
         <>
-        <Path fill={color} d="M21 11.625a.375.375 0 0 1 0 .75H3a.375.375 0 0 1 0-.75z" />
+        <Path fill={color} d="M19 11.625a.375.375 0 0 1 0 .75H5a.375.375 0 0 1 0-.75z" />
         </>
       );
     case "light":
       return (
         <>
-        <Path fill={color} d="M20 11.5a.5.5 0 0 1 0 1H2a.5.5 0 0 1 0-1z" />
+        <Path fill={color} d="M19 11.5a.5.5 0 0 1 0 1H5a.5.5 0 0 1 0-1z" />
         </>
       );
     case "regular":
     default:
       return (
         <>
-        <Path fill={color} d="M21 11.425a.575.575 0 0 1 0 1.15H3a.575.575 0 0 1 0-1.15z" />
+        <Path fill={color} d="M19 11.425a.575.575 0 0 1 0 1.15H5a.575.575 0 0 1 0-1.15z" />
         </>
       );
     case "bold":
       return (
         <>
-        <Path fill={color} d="M21 10.875a1.125 1.125 0 0 1 0 2.25H3a1.125 1.125 0 0 1 0-2.25z" />
+        <Path fill={color} d="M19 10.875a1.125 1.125 0 0 1 0 2.25H5a1.125 1.125 0 0 1 0-2.25z" />
         </>
       );
     case "fill":
       return (
         <>
-        <Path fill={color} d="M21 11.425a.575.575 0 0 1 0 1.15H3a.575.575 0 0 1 0-1.15z" />
+        <Path fill={color} d="M19 11.25a.75.75 0 0 1 0 1.5H5a.75.75 0 0 1 0-1.5z" />
         </>
       );
     case "duotone":
       return (
         <>
-        <Path fill={color} d="M21 11.425a.575.575 0 0 1 0 1.15H3a.575.575 0 0 1 0-1.15z" />
+        <Path fill={color} d="M19 11.425a.575.575 0 0 1 0 1.15H5a.575.575 0 0 1 0-1.15z" />
         </>
       );
     case "color":
       return (
         <>
-        <Path fill={colorPrimary} d="M21 11.425a.575.575 0 0 1 0 1.15H3a.575.575 0 0 1 0-1.15z" />
+        <Path fill={colorPrimary} d="M19 11.425a.575.575 0 0 1 0 1.15H5a.575.575 0 0 1 0-1.15z" />
         </>
       );
   }

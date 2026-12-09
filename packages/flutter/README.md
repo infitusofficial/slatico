@@ -4,17 +4,17 @@ Official Flutter icon package for **Slatico by Infitus Creative Studio** — a m
 
 ## Architecture Overview
 
-`slatico_icons` provides **27 Tier 1 icon families** across all **7 official Slatico styles** (`189` total variants) using a hybrid rendering architecture tailored for Flutter:
+`slatico_icons` provides **1,798 icon families** across all **7 official Slatico styles** (`12,586` total variants) using a hybrid rendering architecture tailored for Flutter:
 
 | Style | Rendering Engine | Flutter API | Count |
 | :--- | :--- | :--- | :--- |
-| **Thin** (`thin`) | Native TTF Font (`Slatico Thin`) | `Icon(SlaticoIcons.<name>Thin)` or `SlaticoIcon` | 27 |
-| **Light** (`light`) | Native TTF Font (`Slatico Light`) | `Icon(SlaticoIcons.<name>Light)` or `SlaticoIcon` | 27 |
-| **Regular** (`regular`) | Native TTF Font (`Slatico Regular`) | `Icon(SlaticoIcons.<name>Regular)` or `SlaticoIcon` | 27 |
-| **Bold** (`bold`) | Native TTF Font (`Slatico Bold`) | `Icon(SlaticoIcons.<name>Bold)` or `SlaticoIcon` | 27 |
-| **Fill** (`fill`) | Native TTF Font (`Slatico Fill`) | `Icon(SlaticoIcons.<name>Fill)` or `SlaticoIcon` | 27 |
-| **Duotone** (`duotone`) | Two-Layer Vector SVG (`flutter_svg`) | `SlaticoIcon(name: ..., style: SlaticoStyle.duotone)` | 27 |
-| **Color** (`color`) | Dual-Tone Brand Vector SVG (`flutter_svg`) | `SlaticoIcon(name: ..., style: SlaticoStyle.color)` | 27 |
+| **Thin** (`thin`) | Native TTF Font (`Slatico Thin`) | `Icon(SlaticoIcons.<name>Thin)` or `SlaticoIcon` | 1,798 |
+| **Light** (`light`) | Native TTF Font (`Slatico Light`) | `Icon(SlaticoIcons.<name>Light)` or `SlaticoIcon` | 1,798 |
+| **Regular** (`regular`) | Native TTF Font (`Slatico Regular`) | `Icon(SlaticoIcons.<name>Regular)` or `SlaticoIcon` | 1,798 |
+| **Bold** (`bold`) | Native TTF Font (`Slatico Bold`) | `Icon(SlaticoIcons.<name>Bold)` or `SlaticoIcon` | 1,798 |
+| **Fill** (`fill`) | Native TTF Font (`Slatico Fill`) | `Icon(SlaticoIcons.<name>Fill)` or `SlaticoIcon` | 1,798 |
+| **Duotone** (`duotone`) | Two-Layer Vector SVG (`flutter_svg`) | `SlaticoIcon(name: ..., style: SlaticoStyle.duotone)` | 1,798 |
+| **Color** (`color`) | Dual-Tone Brand Vector SVG (`flutter_svg`) | `SlaticoIcon(name: ..., style: SlaticoStyle.color)` | 1,798 |
 
 ## Installation
 
@@ -46,9 +46,9 @@ class MonochromeExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Row(
       children: [
-        Icon(SlaticoIcons.houseRegular, size: 24),
+        Icon(SlaticoIcons.homeRegular, size: 24),
         Icon(SlaticoIcons.bellThin, size: 24),
-        Icon(SlaticoIcons.shieldCheckBold, size: 24, color: Color(0xFF010520)),
+        Icon(SlaticoIcons.shieldBold, size: 24, color: Color(0xFF010520)),
         Icon(SlaticoIcons.arrowUpRightFill, size: 24, color: Color(0xFFFF6040)),
       ],
     );
@@ -79,7 +79,7 @@ class AllStylesExample extends StatelessWidget {
 
         // 2. Duotone with independent primary color, secondaryColor, and secondaryOpacity
         SlaticoIcon(
-          name: SlaticoIconName.shieldCheck,
+          name: SlaticoIconName.shield,
           style: SlaticoStyle.duotone,
           size: 28,
           color: Color(0xFF010520),
@@ -125,7 +125,7 @@ SlaticoIconTheme(
   child: const Row(
     children: [
       SlaticoIcon(name: SlaticoIconName.bell),
-      SlaticoIcon(name: SlaticoIconName.layoutDashboard),
+      SlaticoIcon(name: SlaticoIconName.dashboard),
       SlaticoIcon(name: SlaticoIconName.arrowUpRight),
     ],
   ),

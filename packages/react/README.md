@@ -1,6 +1,6 @@
 # `@slatico/react`
 
-Official tree-shakeable React (`18+` and `19+`) and Next.js SVG icon components for **Slatico by Infitus Creative Studio** (`27` icon families across all `7` official styles = `189` variants).
+Official tree-shakeable React (`18+` and `19+`) and Next.js SVG icon components for **Slatico by Infitus Creative Studio** (`1,798` icon families across all `7` official styles = `12,586` variants).
 
 ## Installation
 
@@ -19,7 +19,7 @@ Import unified `<NameIcon />` components (which accept a `variant` prop) or styl
 ```tsx
 import {
   BellIcon,
-  ShieldCheckDuotoneIcon,
+  ShieldDuotoneIcon,
   WalletColorIcon,
   ArrowUpRightBoldIcon
 } from "@slatico/react";
@@ -34,7 +34,7 @@ export function HeaderActions() {
       <ArrowUpRightBoldIcon size={20} color="#010520" />
 
       {/* 3. Duotone icon with primary color, secondaryColor, and secondaryOpacity */}
-      <ShieldCheckDuotoneIcon
+      <ShieldDuotoneIcon
         size={28}
         color="#010520"
         secondaryColor="#FF6040"

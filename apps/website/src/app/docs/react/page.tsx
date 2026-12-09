@@ -57,7 +57,7 @@ yarn add @slatico/react`}
           Import either unified <code className="font-mono text-primary">&lt;NameIcon /&gt;</code> components (which accept a{" "}
           <code className="font-mono text-primary">variant</code> prop) or explicit style components such as{" "}
           <code className="font-mono text-primary">BellRegularIcon</code>,{" "}
-          <code className="font-mono text-primary">ShieldCheckDuotoneIcon</code>, and{" "}
+          <code className="font-mono text-primary">ShieldDuotoneIcon</code>, and{" "}
           <code className="font-mono text-primary">WalletColorIcon</code>:
         </p>
         <DocsCodeBlock
@@ -65,7 +65,7 @@ yarn add @slatico/react`}
           language="tsx"
           code={`import {
   BellIcon,
-  ShieldCheckDuotoneIcon,
+  ShieldDuotoneIcon,
   WalletColorIcon,
   ArrowUpRightBoldIcon
 } from "@slatico/react";
@@ -80,7 +80,7 @@ export function AppHeader() {
       <ArrowUpRightBoldIcon size={32} color="#010520" />
 
       {/* 3. Duotone icon with primary color, secondaryColor & secondaryOpacity */}
-      <ShieldCheckDuotoneIcon
+      <ShieldDuotoneIcon
         size={28}
         color="#010520"
         secondaryColor="#FF6040"
@@ -145,14 +145,14 @@ export function ActionBadge() {
         <DocsCodeBlock
           title="AccessibleIcons.tsx"
           language="tsx"
-          code={`import { BellIcon, MagnifyingGlassIcon } from "@slatico/react";
+          code={`import { BellIcon, SearchIcon } from "@slatico/react";
 
 export function AccessibleIcons() {
   return (
     <>
       {/* Decorative icon next to visible button text (aria-hidden="true") */}
       <button type="button" className="inline-flex items-center gap-2">
-        <MagnifyingGlassIcon size={18} />
+        <SearchIcon size={18} />
         <span>Search Icons</span>
       </button>
 

@@ -9,44 +9,44 @@ import 'package:slatico_icons/slatico_icons.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  group('Slatico Tier 1 Catalog & Monochrome IconData Verification', () {
+  group('Slatico Catalog & Monochrome IconData Verification', () {
     test(
-      'contains all 27 Tier 1 icon families and 135 monochrome IconData entries',
+      'contains all 1798 icon families and 8990 monochrome IconData entries',
       () {
-        expect(SlaticoIconName.values.length, 27);
-        expect(SlaticoIcons.familyCount, 27);
-        expect(SlaticoIcons.monochromeGlyphCount, 135);
-        expect(SlaticoIcons.allMonochrome.length, 135);
+        expect(SlaticoIconName.values.length, 1798);
+        expect(SlaticoIcons.familyCount, 1798);
+        expect(SlaticoIcons.monochromeGlyphCount, 8990);
+        expect(SlaticoIcons.allMonochrome.length, 8990);
 
-        expect(SlaticoIcons.thinIcons.length, 27);
-        expect(SlaticoIcons.lightIcons.length, 27);
-        expect(SlaticoIcons.regularIcons.length, 27);
-        expect(SlaticoIcons.boldIcons.length, 27);
-        expect(SlaticoIcons.fillIcons.length, 27);
+        expect(SlaticoIcons.thinIcons.length, 1798);
+        expect(SlaticoIcons.lightIcons.length, 1798);
+        expect(SlaticoIcons.regularIcons.length, 1798);
+        expect(SlaticoIcons.boldIcons.length, 1798);
+        expect(SlaticoIcons.fillIcons.length, 1798);
       },
     );
 
     test(
       'maintains exact Unicode PUA codepoints and fontPackage matching @slatico/font',
       () {
-        expect(SlaticoIcons.bellRegular.codePoint, 0xe001);
-        expect(SlaticoIcons.houseRegular.codePoint, 0xe008);
-        expect(SlaticoIcons.userFill.codePoint, 0xe016);
-        expect(SlaticoIcons.walletBold.codePoint, 0xe017);
-        expect(SlaticoIcons.arrowDownRegular.codePoint, 0xe018);
-        expect(SlaticoIcons.arrowUpRegular.codePoint, 0xe019);
-        expect(SlaticoIcons.arrowUpLeftRegular.codePoint, 0xe01a);
-        expect(SlaticoIcons.arrowUpRightRegular.codePoint, 0xe01b);
+        expect(SlaticoIcons.bellRegular.codePoint, 0xe096);
+        expect(SlaticoIcons.homeRegular.codePoint, 0xe33b);
+        expect(SlaticoIcons.userFill.codePoint, 0xe67c);
+        expect(SlaticoIcons.walletBold.codePoint, 0xe6c1);
+        expect(SlaticoIcons.arrowDownRegular.codePoint, 0xe049);
+        expect(SlaticoIcons.arrowUpRegular.codePoint, 0xe057);
+        expect(SlaticoIcons.arrowUpLeftRegular.codePoint, 0xe058);
+        expect(SlaticoIcons.arrowUpRightRegular.codePoint, 0xe059);
 
-        expect(SlaticoIcons.houseThin.fontFamily, 'Slatico Thin');
-        expect(SlaticoIcons.houseLight.fontFamily, 'Slatico Light');
-        expect(SlaticoIcons.houseRegular.fontFamily, 'Slatico Regular');
-        expect(SlaticoIcons.houseBold.fontFamily, 'Slatico Bold');
-        expect(SlaticoIcons.houseFill.fontFamily, 'Slatico Fill');
+        expect(SlaticoIcons.homeThin.fontFamily, 'Slatico Thin');
+        expect(SlaticoIcons.homeLight.fontFamily, 'Slatico Light');
+        expect(SlaticoIcons.homeRegular.fontFamily, 'Slatico Regular');
+        expect(SlaticoIcons.homeBold.fontFamily, 'Slatico Bold');
+        expect(SlaticoIcons.homeFill.fontFamily, 'Slatico Fill');
 
         for (final iconData in SlaticoIcons.allMonochrome.values) {
           expect(iconData.fontPackage, 'slatico_icons');
-          expect(iconData.codePoint, inInclusiveRange(0xe001, 0xe01b));
+          expect(iconData.codePoint, inInclusiveRange(0xe001, 0xe706));
         }
       },
     );
@@ -66,11 +66,11 @@ void main() {
       () {
         expect(
           () =>
-              SlaticoIcons.forIcon(SlaticoIconName.house, SlaticoStyle.duotone),
+              SlaticoIcons.forIcon(SlaticoIconName.home, SlaticoStyle.duotone),
           throwsArgumentError,
         );
         expect(
-          () => SlaticoIcons.forIcon(SlaticoIconName.house, SlaticoStyle.color),
+          () => SlaticoIcons.forIcon(SlaticoIconName.home, SlaticoStyle.color),
           throwsArgumentError,
         );
       },
@@ -80,7 +80,7 @@ void main() {
       'resolves Duotone and Color SVG markup with custom primary and secondary colors',
       () {
         final String svg = resolveDuotoneSvgMarkup(
-          name: SlaticoIconName.house,
+          name: SlaticoIconName.home,
           primaryColor: const Color(0xFF111827),
           secondaryColor: const Color(0xFF3B82F6),
           secondaryOpacity: 0.35,
@@ -107,7 +107,7 @@ void main() {
     );
 
     test(
-      'loads all 5 TTF font files and all 54 Duotone & Color SVG assets via Flutter rootBundle',
+      'loads all 5 TTF font files and every Duotone & Color SVG asset via Flutter rootBundle',
       () async {
         const List<String> fontFiles = <String>[
           'packages/slatico_icons/assets/fonts/slatico-thin.ttf',
@@ -155,7 +155,7 @@ void main() {
               ),
               child: Column(
                 children: [
-                  Icon(SlaticoIcons.houseRegular, size: 24, color: Colors.blue),
+                  Icon(SlaticoIcons.homeRegular, size: 24, color: Colors.blue),
                   SlaticoIcon(
                     name: SlaticoIconName.bell,
                     style: SlaticoStyle.bold,
@@ -163,7 +163,7 @@ void main() {
                     color: Colors.indigo,
                   ),
                   SlaticoIcon(
-                    name: SlaticoIconName.house,
+                    name: SlaticoIconName.home,
                     style: SlaticoStyle.duotone,
                     size: 24,
                     color: Colors.black,
@@ -171,7 +171,7 @@ void main() {
                     secondaryOpacity: 0.25,
                   ),
                   SlaticoIcon(
-                    name: SlaticoIconName.shieldCheck,
+                    name: SlaticoIconName.shield,
                     style: SlaticoStyle.color,
                     size: 32,
                     semanticLabel: 'Verified Shield',

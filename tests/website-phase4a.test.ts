@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ICON_CATALOG, ICON_NAMES, SLATICO_STYLES } from "../packages/core/src/index.js";
+import { ICON_CATEGORIES } from "../apps/website/src/data/icon-taxonomy";
 import { SITE_CONFIG, DOCS_GUIDES } from "../apps/website/src/config/site";
 import {
   buildPageMetadata,
@@ -214,8 +215,8 @@ describe("Slatico Phase 4A — Premium Icon Explorer Website Verification", () =
     expect(SITE_CONFIG.assets.logo).toBe("/brand/logo.svg");
     expect(SITE_CONFIG.assets.logoDark).toBe("/brand/logo-dark.svg");
     expect(SITE_CONFIG.assets.ogImage.url).toBe("/brand/og-image.png");
-    expect(SITE_CONFIG.metrics.totalFamilies).toBe(27);
-    expect(SITE_CONFIG.metrics.totalVariants).toBe(189);
+    expect(SITE_CONFIG.metrics.totalFamilies).toBe(1798);
+    expect(SITE_CONFIG.metrics.totalVariants).toBe(12586);
     expect(DOCS_GUIDES.length).toBe(7);
 
     // Default fallback to global og-image.png resolved under https://slatico.dev
@@ -248,13 +249,30 @@ describe("Slatico Phase 4A — Premium Icon Explorer Website Verification", () =
     expect(buildDocsGuideMetadata("swift").title).toContain("Apple Native");
   });
 
-  it("dynamically enriches all 27 icon families (including arrow-down, arrow-up, arrow-up-left, arrow-up-right) and supports search & category filtering", () => {
+  it("dynamically enriches all 1,798 icon families (including arrow-down, arrow-up, arrow-up-left, arrow-up-right) and supports search & category filtering", () => {
     expect(ENRICHED_ICONS.length).toBe(ICON_CATALOG.totalIcons);
-    expect(ENRICHED_ICONS.length).toBe(27);
+    expect(ENRICHED_ICONS.length).toBe(1798);
     expect(getEnrichedIconByName("bell")?.pascalName).toBe("Bell");
-    expect(getEnrichedIconByName("shield-check")?.categoryId).toBe(
+    expect(getEnrichedIconByName("shield")?.categoryId).toBe(
       "security-identity"
     );
+    expect(getEnrichedIconByName("bell")?.categoryId).toBe("alerts-status");
+    expect(getEnrichedIconByName("slack-logo")?.categoryId).toBe("brands-logos");
+
+    // No catch-all category: every category is populated and none swallows the catalog.
+    const counts = new Map<string, number>();
+    for (const icon of ENRICHED_ICONS) {
+      expect(icon.categoryId).not.toBe("all");
+      expect(icon.keywords.length).toBeGreaterThan(1);
+      expect(icon.summary.length).toBeGreaterThan(10);
+      counts.set(icon.categoryId, (counts.get(icon.categoryId) ?? 0) + 1);
+    }
+    for (const category of ICON_CATEGORIES) {
+      if (category.id === "all") continue;
+      expect(counts.get(category.id) ?? 0, category.id).toBeGreaterThanOrEqual(10);
+      expect(counts.get(category.id) ?? 0, category.id).toBeLessThan(250);
+    }
+    expect(counts.get("brands-logos")).toBe(70);
 
     // Verify all 4 arrow families are enriched and searchable
     for (const arrowSlug of [
@@ -265,7 +283,7 @@ describe("Slatico Phase 4A — Premium Icon Explorer Website Verification", () =
     ] as const) {
       const enriched = getEnrichedIconByName(arrowSlug);
       expect(enriched).toBeDefined();
-      expect(enriched?.categoryId).toBe("navigation-layout");
+      expect(enriched?.categoryId).toBe("arrows-navigation");
     }
 
     const searchArrow = filterCatalogIcons({ query: "arrow" });
@@ -288,7 +306,7 @@ describe("Slatico Phase 4A — Premium Icon Explorer Website Verification", () =
     );
   });
 
-  it("generates standalone valid 24x24 SVGs with all CSS variables resolved across all 161 variants and supports dual-color Color icons", () => {
+  it("generates standalone valid 24x24 SVGs with all CSS variables resolved across all 12,586 variants and supports dual-color Color icons", () => {
     for (const name of ICON_NAMES) {
       for (const style of SLATICO_STYLES) {
         const svg = buildStandaloneSvg(getSvgAsset(name, style), {
@@ -419,8 +437,8 @@ describe("Slatico Phase 4A — Premium Icon Explorer Website Verification", () =
 
     for (const platform of CODE_SNIPPET_PLATFORMS) {
       const snippet = snippetWithAsset(platform, {
-        name: "shield-check",
-        pascalName: "ShieldCheck",
+        name: "shield",
+        pascalName: "Shield",
         style: "duotone",
         size: 28,
         primaryColor: "#1E293B",
@@ -468,15 +486,15 @@ describe("Slatico Phase 4A — Premium Icon Explorer Website Verification", () =
 
     expect(
       snippetWithAsset("jetpack-compose", {
-        name: "shield-check",
-        pascalName: "ShieldCheck",
+        name: "shield",
+        pascalName: "Shield",
         style: "duotone",
         size: 28,
         primaryColor: "#1E293B",
         secondaryColor: "#059669",
         secondaryOpacity: 0.3
       })
-    ).toContain("SlaticoIconName.SHIELD_CHECK");
+    ).toContain("SlaticoIconName.SHIELD");
 
     expect(
       snippetWithAsset("swiftui", {
@@ -492,14 +510,14 @@ describe("Slatico Phase 4A — Premium Icon Explorer Website Verification", () =
 
     // Verify Android XML snippet matches actual generated VectorDrawable resource on disk (slatico_<snake_name>_<style>)
     const androidXmlSnippet = snippetWithAsset("android-xml", {
-      name: "shield-check",
-      pascalName: "ShieldCheck",
+      name: "shield",
+      pascalName: "Shield",
       style: "regular",
       size: 24,
       primaryColor: "#010520",
       secondaryColor: "#FF6040"
     });
-    expect(androidXmlSnippet).toContain("@drawable/slatico_shield_check_regular");
+    expect(androidXmlSnippet).toContain("@drawable/slatico_shield_regular");
     expect(
       existsSync(
         path.join(
@@ -511,21 +529,21 @@ describe("Slatico Phase 4A — Premium Icon Explorer Website Verification", () =
           "main",
           "res",
           "drawable",
-          "slatico_shield_check_regular.xml"
+          "slatico_shield_regular.xml"
         )
       )
     ).toBe(true);
 
     // Verify Flutter monochrome IconData constant matches actual generated SlaticoIcons.<camelName><PascalStyle>
     const flutterRegularSnippet = snippetWithAsset("flutter", {
-      name: "shield-check",
-      pascalName: "ShieldCheck",
+      name: "shield",
+      pascalName: "Shield",
       style: "regular",
       size: 24,
       primaryColor: "#010520",
       secondaryColor: "#FF6040"
     });
-    expect(flutterRegularSnippet).toContain("SlaticoIcons.shieldCheckRegular");
+    expect(flutterRegularSnippet).toContain("SlaticoIcons.shieldRegular");
 
     // Verify HTML snippet includes standalone SVG, programmatic @slatico/svg renderSvgMarkup, and @slatico/font class
     const htmlRegularSnippet = snippetWithAsset("html", {

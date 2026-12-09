@@ -72,7 +72,7 @@ const regularSvg = renderSvgMarkup("bell", "regular", {
 });
 
 // 2. Duotone icon with custom primary color, secondaryColor & secondaryOpacity
-const duotoneSvg = renderSvgMarkup("shield-check", "duotone", {
+const duotoneSvg = renderSvgMarkup("shield", "duotone", {
   size: 28,
   color: "#010520",
   secondaryColor: "#FF6040",
@@ -160,10 +160,10 @@ const spriteSheet = getSvgSprite("regular");`}
   // Bare package imports require a bundler (e.g. Vite) or an import map.
   import { defineSlaticoIconElement, registerSlaticoIcons } from "@slatico/web";
   import { bellIconDef } from "@slatico/web/icons/bell";
-  import { shieldCheckIconDef } from "@slatico/web/icons/shield-check";
+  import { shieldIconDef } from "@slatico/web/icons/shield";
   import { walletIconDef } from "@slatico/web/icons/wallet";
 
-  registerSlaticoIcons(bellIconDef, shieldCheckIconDef, walletIconDef);
+  registerSlaticoIcons(bellIconDef, shieldIconDef, walletIconDef);
   defineSlaticoIconElement();
 </script>
 
@@ -172,7 +172,7 @@ const spriteSheet = getSvgSprite("regular");`}
 
 <!-- 2. Duotone icon with custom primary + secondary-color + secondary-opacity -->
 <slatico-icon
-  name="shield-check"
+  name="shield"
   variant="duotone"
   size="28"
   color="#010520"
@@ -269,11 +269,11 @@ const spriteSheet = getSvgSprite("regular");`}
 
 <!-- Decorative monochrome font icons (class="slatico slatico-<name>-<style>") -->
 <i class="slatico slatico-bell-regular" style="font-size: 24px; color: #010520;" aria-hidden="true"></i>
-<i class="slatico slatico-house-bold" style="font-size: 28px; color: #FF6040;" aria-hidden="true"></i>
+<i class="slatico slatico-home-bold" style="font-size: 28px; color: #FF6040;" aria-hidden="true"></i>
 <i class="slatico slatico-arrow-up-right-fill" style="font-size: 24px;" aria-hidden="true"></i>
 
 <!-- Accessible monochrome font icon -->
-<i class="slatico slatico-shield-check-regular" role="img" aria-label="Security Verified"></i>`}
+<i class="slatico slatico-shield-regular" role="img" aria-label="Security Verified"></i>`}
         />
       </section>
     </article>

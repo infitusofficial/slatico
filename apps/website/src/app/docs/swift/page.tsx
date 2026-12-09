@@ -30,7 +30,7 @@ export default function SwiftDocsPage() {
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           The <code className="font-mono text-primary">SlaticoIcons</code> Swift Package provides a zero-dependency CoreGraphics <code className="font-mono text-primary">CGPath</code> vector renderer across iOS 15+, iPadOS 15+, macOS 12+, tvOS 15+, and watchOS 8+ for all{" "}
           <strong>{SITE_CONFIG.metrics.totalFamilies} Slatico icon families</strong> and{" "}
-          <strong>{SITE_CONFIG.metrics.totalVariants} style variants</strong> (plus 189 bundled SVG resources in <code className="font-mono text-primary">Bundle.module</code>).
+          <strong>{SITE_CONFIG.metrics.totalVariants} style variants</strong> (plus {SITE_CONFIG.metrics.totalVariants} bundled SVG resources in<code className="font-mono text-primary">Bundle.module</code>).
         </p>
       </div>
 
@@ -88,7 +88,7 @@ struct ContentView: View {
 
             // 3. Duotone icon with custom primary color, secondaryColor & secondaryOpacity
             SlaticoIcon(
-                .shieldCheck,
+                .shield,
                 style: .duotone,
                 size: 28,
                 color: Color(red: 0.004, green: 0.020, blue: 0.125),
@@ -133,7 +133,7 @@ let bellTemplate = UIImage.slatico(.bell, style: .regular, size: 24)
 
 // 2. Duotone UIImage with custom primary & secondary UIColor
 let duotoneImage = UIImage.slatico(
-    .shieldCheck,
+    .shield,
     style: .duotone,
     size: 28,
     color: UIColor(red: 0.004, green: 0.020, blue: 0.125, alpha: 1.0),
@@ -187,7 +187,7 @@ let macIcon = NSImage.slatico(
                 <td className="px-4 py-3 font-mono font-semibold text-primary">_ name / icon</td>
                 <td className="px-4 py-3 font-mono">SlaticoIconName</td>
                 <td className="px-4 py-3 font-mono">required</td>
-                <td className="px-4 py-3 text-muted-foreground">CamelCase enum case (<code className="font-mono">.bell</code>, <code className="font-mono">.shieldCheck</code>, <code className="font-mono">.arrowUpRight</code>).</td>
+                <td className="px-4 py-3 text-muted-foreground">CamelCase enum case (<code className="font-mono">.bell</code>, <code className="font-mono">.shield</code>, <code className="font-mono">.arrowUpRight</code>).</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-mono font-semibold text-primary">style</td>

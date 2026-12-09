@@ -2,7 +2,7 @@
 package com.infitus.slatico
 
 /**
- * Enumeration of all 27 production Slatico icon families.
+ * Enumeration of all 1798 production Slatico icon families.
  */
 public enum class SlaticoIconName(
     /** Canonical kebab-case identifier matching `@slatico/core` and SVG filenames. */
@@ -10,86 +10,5399 @@ public enum class SlaticoIconName(
     /** Android snake_case identifier used in `R.drawable.slatico_<snakeName>_<style>`. */
     public val snakeName: String,
 ) {
-    /** The `arrow-down` Tier 1 icon family. */
+    /** The `access-denied` icon family. */
+    ACCESS_DENIED("access-denied", "access_denied"),
+
+    /** The `access-granted` icon family. */
+    ACCESS_GRANTED("access-granted", "access_granted"),
+
+    /** The `account-settings` icon family. */
+    ACCOUNT_SETTINGS("account-settings", "account_settings"),
+
+    /** The `acorn` icon family. */
+    ACORN("acorn", "acorn"),
+
+    /** The `add-reaction` icon family. */
+    ADD_REACTION("add-reaction", "add_reaction"),
+
+    /** The `add-tag` icon family. */
+    ADD_TAG("add-tag", "add_tag"),
+
+    /** The `admin` icon family. */
+    ADMIN("admin", "admin"),
+
+    /** The `ai-bot` icon family. */
+    AI_BOT("ai-bot", "ai_bot"),
+
+    /** The `ai-chat` icon family. */
+    AI_CHAT("ai-chat", "ai_chat"),
+
+    /** The `ai-code` icon family. */
+    AI_CODE("ai-code", "ai_code"),
+
+    /** The `ai-document` icon family. */
+    AI_DOCUMENT("ai-document", "ai_document"),
+
+    /** The `ai-image` icon family. */
+    AI_IMAGE("ai-image", "ai_image"),
+
+    /** The `ai-insights` icon family. */
+    AI_INSIGHTS("ai-insights", "ai_insights"),
+
+    /** The `ai-mail` icon family. */
+    AI_MAIL("ai-mail", "ai_mail"),
+
+    /** The `ai-model` icon family. */
+    AI_MODEL("ai-model", "ai_model"),
+
+    /** The `ai-music` icon family. */
+    AI_MUSIC("ai-music", "ai_music"),
+
+    /** The `ai-prompt` icon family. */
+    AI_PROMPT("ai-prompt", "ai_prompt"),
+
+    /** The `ai-safety` icon family. */
+    AI_SAFETY("ai-safety", "ai_safety"),
+
+    /** The `ai-schedule` icon family. */
+    AI_SCHEDULE("ai-schedule", "ai_schedule"),
+
+    /** The `ai-search` icon family. */
+    AI_SEARCH("ai-search", "ai_search"),
+
+    /** The `ai-sparkle` icon family. */
+    AI_SPARKLE("ai-sparkle", "ai_sparkle"),
+
+    /** The `ai-summary` icon family. */
+    AI_SUMMARY("ai-summary", "ai_summary"),
+
+    /** The `ai-translate` icon family. */
+    AI_TRANSLATE("ai-translate", "ai_translate"),
+
+    /** The `ai-video` icon family. */
+    AI_VIDEO("ai-video", "ai_video"),
+
+    /** The `ai-voice` icon family. */
+    AI_VOICE("ai-voice", "ai_voice"),
+
+    /** The `ai-workflow` icon family. */
+    AI_WORKFLOW("ai-workflow", "ai_workflow"),
+
+    /** The `ai-write` icon family. */
+    AI_WRITE("ai-write", "ai_write"),
+
+    /** The `air-conditioner` icon family. */
+    AIR_CONDITIONER("air-conditioner", "air_conditioner"),
+
+    /** The `air-purifier` icon family. */
+    AIR_PURIFIER("air-purifier", "air_purifier"),
+
+    /** The `airplane` icon family. */
+    AIRPLANE("airplane", "airplane"),
+
+    /** The `alarm` icon family. */
+    ALARM("alarm", "alarm"),
+
+    /** The `alarm-off` icon family. */
+    ALARM_OFF("alarm-off", "alarm_off"),
+
+    /** The `alarm-plus` icon family. */
+    ALARM_PLUS("alarm-plus", "alarm_plus"),
+
+    /** The `alarm-siren` icon family. */
+    ALARM_SIREN("alarm-siren", "alarm_siren"),
+
+    /** The `alert-circle` icon family. */
+    ALERT_CIRCLE("alert-circle", "alert_circle"),
+
+    /** The `alert-octagon` icon family. */
+    ALERT_OCTAGON("alert-octagon", "alert_octagon"),
+
+    /** The `alert-square` icon family. */
+    ALERT_SQUARE("alert-square", "alert_square"),
+
+    /** The `alien-face` icon family. */
+    ALIEN_FACE("alien-face", "alien_face"),
+
+    /** The `align-bottom` icon family. */
+    ALIGN_BOTTOM("align-bottom", "align_bottom"),
+
+    /** The `align-center` icon family. */
+    ALIGN_CENTER("align-center", "align_center"),
+
+    /** The `align-justify` icon family. */
+    ALIGN_JUSTIFY("align-justify", "align_justify"),
+
+    /** The `align-left` icon family. */
+    ALIGN_LEFT("align-left", "align_left"),
+
+    /** The `align-middle` icon family. */
+    ALIGN_MIDDLE("align-middle", "align_middle"),
+
+    /** The `align-right` icon family. */
+    ALIGN_RIGHT("align-right", "align_right"),
+
+    /** The `align-top` icon family. */
+    ALIGN_TOP("align-top", "align_top"),
+
+    /** The `alphabet` icon family. */
+    ALPHABET("alphabet", "alphabet"),
+
+    /** The `amazonmusic-logo` icon family. */
+    AMAZONMUSIC_LOGO("amazonmusic-logo", "amazonmusic_logo"),
+
+    /** The `ambulance` icon family. */
+    AMBULANCE("ambulance", "ambulance"),
+
+    /** The `analytics` icon family. */
+    ANALYTICS("analytics", "analytics"),
+
+    /** The `anchor` icon family. */
+    ANCHOR("anchor", "anchor"),
+
+    /** The `anthropic-logo` icon family. */
+    ANTHROPIC_LOGO("anthropic-logo", "anthropic_logo"),
+
+    /** The `antibody` icon family. */
+    ANTIBODY("antibody", "antibody"),
+
+    /** The `apartment` icon family. */
+    APARTMENT("apartment", "apartment"),
+
+    /** The `api` icon family. */
+    API("api", "api"),
+
+    /** The `api-key` icon family. */
+    API_KEY("api-key", "api_key"),
+
+    /** The `app-store` icon family. */
+    APP_STORE("app-store", "app_store"),
+
+    /** The `app-update` icon family. */
+    APP_UPDATE("app-update", "app_update"),
+
+    /** The `apparel` icon family. */
+    APPAREL("apparel", "apparel"),
+
+    /** The `applemusic-logo` icon family. */
+    APPLEMUSIC_LOGO("applemusic-logo", "applemusic_logo"),
+
+    /** The `appointment` icon family. */
+    APPOINTMENT("appointment", "appointment"),
+
+    /** The `apps-menu` icon family. */
+    APPS_MENU("apps-menu", "apps_menu"),
+
+    /** The `archive` icon family. */
+    ARCHIVE("archive", "archive"),
+
+    /** The `area-size` icon family. */
+    AREA_SIZE("area-size", "area_size"),
+
+    /** The `area-sqft` icon family. */
+    AREA_SQFT("area-sqft", "area_sqft"),
+
+    /** The `arrow-bold-down` icon family. */
+    ARROW_BOLD_DOWN("arrow-bold-down", "arrow_bold_down"),
+
+    /** The `arrow-bold-left` icon family. */
+    ARROW_BOLD_LEFT("arrow-bold-left", "arrow_bold_left"),
+
+    /** The `arrow-bold-right` icon family. */
+    ARROW_BOLD_RIGHT("arrow-bold-right", "arrow_bold_right"),
+
+    /** The `arrow-bold-up` icon family. */
+    ARROW_BOLD_UP("arrow-bold-up", "arrow_bold_up"),
+
+    /** The `arrow-circle-down` icon family. */
+    ARROW_CIRCLE_DOWN("arrow-circle-down", "arrow_circle_down"),
+
+    /** The `arrow-circle-left` icon family. */
+    ARROW_CIRCLE_LEFT("arrow-circle-left", "arrow_circle_left"),
+
+    /** The `arrow-circle-right` icon family. */
+    ARROW_CIRCLE_RIGHT("arrow-circle-right", "arrow_circle_right"),
+
+    /** The `arrow-circle-up` icon family. */
+    ARROW_CIRCLE_UP("arrow-circle-up", "arrow_circle_up"),
+
+    /** The `arrow-down` icon family. */
     ARROW_DOWN("arrow-down", "arrow_down"),
 
-    /** The `arrow-up` Tier 1 icon family. */
+    /** The `arrow-down-left` icon family. */
+    ARROW_DOWN_LEFT("arrow-down-left", "arrow_down_left"),
+
+    /** The `arrow-down-right` icon family. */
+    ARROW_DOWN_RIGHT("arrow-down-right", "arrow_down_right"),
+
+    /** The `arrow-keys` icon family. */
+    ARROW_KEYS("arrow-keys", "arrow_keys"),
+
+    /** The `arrow-left` icon family. */
+    ARROW_LEFT("arrow-left", "arrow_left"),
+
+    /** The `arrow-loop` icon family. */
+    ARROW_LOOP("arrow-loop", "arrow_loop"),
+
+    /** The `arrow-merge` icon family. */
+    ARROW_MERGE("arrow-merge", "arrow_merge"),
+
+    /** The `arrow-right` icon family. */
+    ARROW_RIGHT("arrow-right", "arrow_right"),
+
+    /** The `arrow-split` icon family. */
+    ARROW_SPLIT("arrow-split", "arrow_split"),
+
+    /** The `arrow-square-down` icon family. */
+    ARROW_SQUARE_DOWN("arrow-square-down", "arrow_square_down"),
+
+    /** The `arrow-square-left` icon family. */
+    ARROW_SQUARE_LEFT("arrow-square-left", "arrow_square_left"),
+
+    /** The `arrow-square-right` icon family. */
+    ARROW_SQUARE_RIGHT("arrow-square-right", "arrow_square_right"),
+
+    /** The `arrow-square-up` icon family. */
+    ARROW_SQUARE_UP("arrow-square-up", "arrow_square_up"),
+
+    /** The `arrow-target` icon family. */
+    ARROW_TARGET("arrow-target", "arrow_target"),
+
+    /** The `arrow-up` icon family. */
     ARROW_UP("arrow-up", "arrow_up"),
 
-    /** The `arrow-up-left` Tier 1 icon family. */
+    /** The `arrow-up-left` icon family. */
     ARROW_UP_LEFT("arrow-up-left", "arrow_up_left"),
 
-    /** The `arrow-up-right` Tier 1 icon family. */
+    /** The `arrow-up-right` icon family. */
     ARROW_UP_RIGHT("arrow-up-right", "arrow_up_right"),
 
-    /** The `bell` Tier 1 icon family. */
+    /** The `art` icon family. */
+    ART("art", "art"),
+
+    /** The `aspect-ratio` icon family. */
+    ASPECT_RATIO("aspect-ratio", "aspect_ratio"),
+
+    /** The `assignment` icon family. */
+    ASSIGNMENT("assignment", "assignment"),
+
+    /** The `at-sign` icon family. */
+    AT_SIGN("at-sign", "at_sign"),
+
+    /** The `atm` icon family. */
+    ATM("atm", "atm"),
+
+    /** The `atm-withdraw` icon family. */
+    ATM_WITHDRAW("atm-withdraw", "atm_withdraw"),
+
+    /** The `atom` icon family. */
+    ATOM("atom", "atom"),
+
+    /** The `attachment` icon family. */
+    ATTACHMENT("attachment", "attachment"),
+
+    /** The `attendance` icon family. */
+    ATTENDANCE("attendance", "attendance"),
+
+    /** The `attraction` icon family. */
+    ATTRACTION("attraction", "attraction"),
+
+    /** The `audio-jack` icon family. */
+    AUDIO_JACK("audio-jack", "audio_jack"),
+
+    /** The `audio-mixer` icon family. */
+    AUDIO_MIXER("audio-mixer", "audio_mixer"),
+
+    /** The `auto-mode` icon family. */
+    AUTO_MODE("auto-mode", "auto_mode"),
+
+    /** The `automation` icon family. */
+    AUTOMATION("automation", "automation"),
+
+    /** The `avatar-upload` icon family. */
+    AVATAR_UPLOAD("avatar-upload", "avatar_upload"),
+
+    /** The `avocado` icon family. */
+    AVOCADO("avocado", "avocado"),
+
+    /** The `awaiting-pickup` icon family. */
+    AWAITING_PICKUP("awaiting-pickup", "awaiting_pickup"),
+
+    /** The `award` icon family. */
+    AWARD("award", "award"),
+
+    /** The `awareness-ribbon` icon family. */
+    AWARENESS_RIBBON("awareness-ribbon", "awareness_ribbon"),
+
+    /** The `baby-bottle` icon family. */
+    BABY_BOTTLE("baby-bottle", "baby_bottle"),
+
+    /** The `baby-care` icon family. */
+    BABY_CARE("baby-care", "baby_care"),
+
+    /** The `baby-cradle` icon family. */
+    BABY_CRADLE("baby-cradle", "baby_cradle"),
+
+    /** The `backpack` icon family. */
+    BACKPACK("backpack", "backpack"),
+
+    /** The `backspace` icon family. */
+    BACKSPACE("backspace", "backspace"),
+
+    /** The `badminton` icon family. */
+    BADMINTON("badminton", "badminton"),
+
+    /** The `bag-add` icon family. */
+    BAG_ADD("bag-add", "bag_add"),
+
+    /** The `bag-check` icon family. */
+    BAG_CHECK("bag-check", "bag_check"),
+
+    /** The `bag-clock` icon family. */
+    BAG_CLOCK("bag-clock", "bag_clock"),
+
+    /** The `bag-heart` icon family. */
+    BAG_HEART("bag-heart", "bag_heart"),
+
+    /** The `bag-remove` icon family. */
+    BAG_REMOVE("bag-remove", "bag_remove"),
+
+    /** The `bakery` icon family. */
+    BAKERY("bakery", "bakery"),
+
+    /** The `balcony` icon family. */
+    BALCONY("balcony", "balcony"),
+
+    /** The `balloon` icon family. */
+    BALLOON("balloon", "balloon"),
+
+    /** The `ballot-box` icon family. */
+    BALLOT_BOX("ballot-box", "ballot_box"),
+
+    /** The `banana` icon family. */
+    BANANA("banana", "banana"),
+
+    /** The `bandage` icon family. */
+    BANDAGE("bandage", "bandage"),
+
+    /** The `bank` icon family. */
+    BANK("bank", "bank"),
+
+    /** The `barber-pole` icon family. */
+    BARBER_POLE("barber-pole", "barber_pole"),
+
+    /** The `barcode-label` icon family. */
+    BARCODE_LABEL("barcode-label", "barcode_label"),
+
+    /** The `barcode-scan` icon family. */
+    BARCODE_SCAN("barcode-scan", "barcode_scan"),
+
+    /** The `barn` icon family. */
+    BARN("barn", "barn"),
+
+    /** The `baseball-bat` icon family. */
+    BASEBALL_BAT("baseball-bat", "baseball_bat"),
+
+    /** The `basket` icon family. */
+    BASKET("basket", "basket"),
+
+    /** The `basketball` icon family. */
+    BASKETBALL("basketball", "basketball"),
+
+    /** The `bathroom` icon family. */
+    BATHROOM("bathroom", "bathroom"),
+
+    /** The `bathtub` icon family. */
+    BATHTUB("bathtub", "bathtub"),
+
+    /** The `battery-charging` icon family. */
+    BATTERY_CHARGING("battery-charging", "battery_charging"),
+
+    /** The `battery-empty` icon family. */
+    BATTERY_EMPTY("battery-empty", "battery_empty"),
+
+    /** The `battery-full` icon family. */
+    BATTERY_FULL("battery-full", "battery_full"),
+
+    /** The `battery-half` icon family. */
+    BATTERY_HALF("battery-half", "battery_half"),
+
+    /** The `battery-low` icon family. */
+    BATTERY_LOW("battery-low", "battery_low"),
+
+    /** The `battery-saver` icon family. */
+    BATTERY_SAVER("battery-saver", "battery_saver"),
+
+    /** The `battery-warning` icon family. */
+    BATTERY_WARNING("battery-warning", "battery_warning"),
+
+    /** The `beach-ball` icon family. */
+    BEACH_BALL("beach-ball", "beach_ball"),
+
+    /** The `beach-umbrella` icon family. */
+    BEACH_UMBRELLA("beach-umbrella", "beach_umbrella"),
+
+    /** The `beaker` icon family. */
+    BEAKER("beaker", "beaker"),
+
+    /** The `bed` icon family. */
+    BED("bed", "bed"),
+
+    /** The `beehive` icon family. */
+    BEEHIVE("beehive", "beehive"),
+
+    /** The `beer` icon family. */
+    BEER("beer", "beer"),
+
+    /** The `behance-logo` icon family. */
+    BEHANCE_LOGO("behance-logo", "behance_logo"),
+
+    /** The `bell` icon family. */
     BELL("bell", "bell"),
 
-    /** The `cloud` Tier 1 icon family. */
+    /** The `bell-check` icon family. */
+    BELL_CHECK("bell-check", "bell_check"),
+
+    /** The `bell-clock` icon family. */
+    BELL_CLOCK("bell-clock", "bell_clock"),
+
+    /** The `bell-dot` icon family. */
+    BELL_DOT("bell-dot", "bell_dot"),
+
+    /** The `bell-off` icon family. */
+    BELL_OFF("bell-off", "bell_off"),
+
+    /** The `bell-plus` icon family. */
+    BELL_PLUS("bell-plus", "bell_plus"),
+
+    /** The `bell-ring` icon family. */
+    BELL_RING("bell-ring", "bell_ring"),
+
+    /** The `bento` icon family. */
+    BENTO("bento", "bento"),
+
+    /** The `beta-badge` icon family. */
+    BETA_BADGE("beta-badge", "beta_badge"),
+
+    /** The `bicycle` icon family. */
+    BICYCLE("bicycle", "bicycle"),
+
+    /** The `bicycle-helmet` icon family. */
+    BICYCLE_HELMET("bicycle-helmet", "bicycle_helmet"),
+
+    /** The `bike-rack` icon family. */
+    BIKE_RACK("bike-rack", "bike_rack"),
+
+    /** The `bill-pay` icon family. */
+    BILL_PAY("bill-pay", "bill_pay"),
+
+    /** The `billable-hours` icon family. */
+    BILLABLE_HOURS("billable-hours", "billable_hours"),
+
+    /** The `billing-date` icon family. */
+    BILLING_DATE("billing-date", "billing_date"),
+
+    /** The `binary-code` icon family. */
+    BINARY_CODE("binary-code", "binary_code"),
+
+    /** The `binder` icon family. */
+    BINDER("binder", "binder"),
+
+    /** The `binoculars` icon family. */
+    BINOCULARS("binoculars", "binoculars"),
+
+    /** The `bird` icon family. */
+    BIRD("bird", "bird"),
+
+    /** The `bird-cage` icon family. */
+    BIRD_CAGE("bird-cage", "bird_cage"),
+
+    /** The `birdhouse` icon family. */
+    BIRDHOUSE("birdhouse", "birdhouse"),
+
+    /** The `birth-chart` icon family. */
+    BIRTH_CHART("birth-chart", "birth_chart"),
+
+    /** The `blackboard` icon family. */
+    BLACKBOARD("blackboard", "blackboard"),
+
+    /** The `blender` icon family. */
+    BLENDER("blender", "blender"),
+
+    /** The `blister-pack` icon family. */
+    BLISTER_PACK("blister-pack", "blister_pack"),
+
+    /** The `blocked` icon family. */
+    BLOCKED("blocked", "blocked"),
+
+    /** The `blood` icon family. */
+    BLOOD("blood", "blood"),
+
+    /** The `blood-bag` icon family. */
+    BLOOD_BAG("blood-bag", "blood_bag"),
+
+    /** The `blood-cell` icon family. */
+    BLOOD_CELL("blood-cell", "blood_cell"),
+
+    /** The `blood-donation` icon family. */
+    BLOOD_DONATION("blood-donation", "blood_donation"),
+
+    /** The `blood-pressure` icon family. */
+    BLOOD_PRESSURE("blood-pressure", "blood_pressure"),
+
+    /** The `blood-test` icon family. */
+    BLOOD_TEST("blood-test", "blood_test"),
+
+    /** The `bluetooth` icon family. */
+    BLUETOOTH("bluetooth", "bluetooth"),
+
+    /** The `bluetooth-off` icon family. */
+    BLUETOOTH_OFF("bluetooth-off", "bluetooth_off"),
+
+    /** The `blur-effect` icon family. */
+    BLUR_EFFECT("blur-effect", "blur_effect"),
+
+    /** The `boarding-pass` icon family. */
+    BOARDING_PASS("boarding-pass", "boarding_pass"),
+
+    /** The `body-scale` icon family. */
+    BODY_SCALE("body-scale", "body_scale"),
+
+    /** The `bold` icon family. */
+    BOLD("bold", "bold"),
+
+    /** The `bone-fracture` icon family. */
+    BONE_FRACTURE("bone-fracture", "bone_fracture"),
+
+    /** The `book` icon family. */
+    BOOK("book", "book"),
+
+    /** The `book-check` icon family. */
+    BOOK_CHECK("book-check", "book_check"),
+
+    /** The `book-clock` icon family. */
+    BOOK_CLOCK("book-clock", "book_clock"),
+
+    /** The `book-download` icon family. */
+    BOOK_DOWNLOAD("book-download", "book_download"),
+
+    /** The `book-open` icon family. */
+    BOOK_OPEN("book-open", "book_open"),
+
+    /** The `book-share` icon family. */
+    BOOK_SHARE("book-share", "book_share"),
+
+    /** The `book-star` icon family. */
+    BOOK_STAR("book-star", "book_star"),
+
+    /** The `bookmark` icon family. */
+    BOOKMARK("bookmark", "bookmark"),
+
+    /** The `bookmark-add` icon family. */
+    BOOKMARK_ADD("bookmark-add", "bookmark_add"),
+
+    /** The `bookmark-check` icon family. */
+    BOOKMARK_CHECK("bookmark-check", "bookmark_check"),
+
+    /** The `bookmark-remove` icon family. */
+    BOOKMARK_REMOVE("bookmark-remove", "bookmark_remove"),
+
+    /** The `bookshelf` icon family. */
+    BOOKSHELF("bookshelf", "bookshelf"),
+
+    /** The `boombox` icon family. */
+    BOOMBOX("boombox", "boombox"),
+
+    /** The `boot` icon family. */
+    BOOT("boot", "boot"),
+
+    /** The `bow-tie` icon family. */
+    BOW_TIE("bow-tie", "bow_tie"),
+
+    /** The `bowling` icon family. */
+    BOWLING("bowling", "bowling"),
+
+    /** The `box-clock` icon family. */
+    BOX_CLOCK("box-clock", "box_clock"),
+
+    /** The `box-lock` icon family. */
+    BOX_LOCK("box-lock", "box_lock"),
+
+    /** The `box-search` icon family. */
+    BOX_SEARCH("box-search", "box_search"),
+
+    /** The `box-x` icon family. */
+    BOX_X("box-x", "box_x"),
+
+    /** The `boxing` icon family. */
+    BOXING("boxing", "boxing"),
+
+    /** The `brain` icon family. */
+    BRAIN("brain", "brain"),
+
+    /** The `brake-disc` icon family. */
+    BRAKE_DISC("brake-disc", "brake_disc"),
+
+    /** The `breadcrumb` icon family. */
+    BREADCRUMB("breadcrumb", "breadcrumb"),
+
+    /** The `brick-wall` icon family. */
+    BRICK_WALL("brick-wall", "brick_wall"),
+
+    /** The `bridge` icon family. */
+    BRIDGE("bridge", "bridge"),
+
+    /** The `briefcase` icon family. */
+    BRIEFCASE("briefcase", "briefcase"),
+
+    /** The `brightness` icon family. */
+    BRIGHTNESS("brightness", "brightness"),
+
+    /** The `bring-front` icon family. */
+    BRING_FRONT("bring-front", "bring_front"),
+
+    /** The `broadcast` icon family. */
+    BROADCAST("broadcast", "broadcast"),
+
+    /** The `broom` icon family. */
+    BROOM("broom", "broom"),
+
+    /** The `browser` icon family. */
+    BROWSER("browser", "browser"),
+
+    /** The `bucket` icon family. */
+    BUCKET("bucket", "bucket"),
+
+    /** The `budget` icon family. */
+    BUDGET("budget", "budget"),
+
+    /** The `budget-plan` icon family. */
+    BUDGET_PLAN("budget-plan", "budget_plan"),
+
+    /** The `bug` icon family. */
+    BUG("bug", "bug"),
+
+    /** The `bug-off` icon family. */
+    BUG_OFF("bug-off", "bug_off"),
+
+    /** The `building-check` icon family. */
+    BUILDING_CHECK("building-check", "building_check"),
+
+    /** The `building-clock` icon family. */
+    BUILDING_CLOCK("building-clock", "building_clock"),
+
+    /** The `building-search` icon family. */
+    BUILDING_SEARCH("building-search", "building_search"),
+
+    /** The `bulb-off` icon family. */
+    BULB_OFF("bulb-off", "bulb_off"),
+
+    /** The `bunsen-burner` icon family. */
+    BUNSEN_BURNER("bunsen-burner", "bunsen_burner"),
+
+    /** The `burger` icon family. */
+    BURGER("burger", "burger"),
+
+    /** The `bus` icon family. */
+    BUS("bus", "bus"),
+
+    /** The `business-card` icon family. */
+    BUSINESS_CARD("business-card", "business_card"),
+
+    /** The `butterfly` icon family. */
+    BUTTERFLY("butterfly", "butterfly"),
+
+    /** The `c-clamp` icon family. */
+    C_CLAMP("c-clamp", "c_clamp"),
+
+    /** The `cabin` icon family. */
+    CABIN("cabin", "cabin"),
+
+    /** The `cable-car` icon family. */
+    CABLE_CAR("cable-car", "cable_car"),
+
+    /** The `cactus` icon family. */
+    CACTUS("cactus", "cactus"),
+
+    /** The `cake` icon family. */
+    CAKE("cake", "cake"),
+
+    /** The `cake-slice` icon family. */
+    CAKE_SLICE("cake-slice", "cake_slice"),
+
+    /** The `calculator` icon family. */
+    CALCULATOR("calculator", "calculator"),
+
+    /** The `calendar` icon family. */
+    CALENDAR("calendar", "calendar"),
+
+    /** The `calendar-add` icon family. */
+    CALENDAR_ADD("calendar-add", "calendar_add"),
+
+    /** The `calendar-alert` icon family. */
+    CALENDAR_ALERT("calendar-alert", "calendar_alert"),
+
+    /** The `calendar-clock` icon family. */
+    CALENDAR_CLOCK("calendar-clock", "calendar_clock"),
+
+    /** The `calendar-day` icon family. */
+    CALENDAR_DAY("calendar-day", "calendar_day"),
+
+    /** The `calendar-download` icon family. */
+    CALENDAR_DOWNLOAD("calendar-download", "calendar_download"),
+
+    /** The `calendar-event` icon family. */
+    CALENDAR_EVENT("calendar-event", "calendar_event"),
+
+    /** The `calendar-lock` icon family. */
+    CALENDAR_LOCK("calendar-lock", "calendar_lock"),
+
+    /** The `calendar-minus` icon family. */
+    CALENDAR_MINUS("calendar-minus", "calendar_minus"),
+
+    /** The `calendar-month` icon family. */
+    CALENDAR_MONTH("calendar-month", "calendar_month"),
+
+    /** The `calendar-off` icon family. */
+    CALENDAR_OFF("calendar-off", "calendar_off"),
+
+    /** The `calendar-range` icon family. */
+    CALENDAR_RANGE("calendar-range", "calendar_range"),
+
+    /** The `calendar-repeat` icon family. */
+    CALENDAR_REPEAT("calendar-repeat", "calendar_repeat"),
+
+    /** The `calendar-share` icon family. */
+    CALENDAR_SHARE("calendar-share", "calendar_share"),
+
+    /** The `calendar-star` icon family. */
+    CALENDAR_STAR("calendar-star", "calendar_star"),
+
+    /** The `calendar-sync` icon family. */
+    CALENDAR_SYNC("calendar-sync", "calendar_sync"),
+
+    /** The `calendar-user` icon family. */
+    CALENDAR_USER("calendar-user", "calendar_user"),
+
+    /** The `calendar-week` icon family. */
+    CALENDAR_WEEK("calendar-week", "calendar_week"),
+
+    /** The `calorie-burn` icon family. */
+    CALORIE_BURN("calorie-burn", "calorie_burn"),
+
+    /** The `camera` icon family. */
+    CAMERA("camera", "camera"),
+
+    /** The `camera-flip` icon family. */
+    CAMERA_FLIP("camera-flip", "camera_flip"),
+
+    /** The `camper-van` icon family. */
+    CAMPER_VAN("camper-van", "camper_van"),
+
+    /** The `campfire` icon family. */
+    CAMPFIRE("campfire", "campfire"),
+
+    /** The `camping` icon family. */
+    CAMPING("camping", "camping"),
+
+    /** The `candle` icon family. */
+    CANDLE("candle", "candle"),
+
+    /** The `candlestick-chart` icon family. */
+    CANDLESTICK_CHART("candlestick-chart", "candlestick_chart"),
+
+    /** The `cane` icon family. */
+    CANE("cane", "cane"),
+
+    /** The `canva-logo` icon family. */
+    CANVA_LOGO("canva-logo", "canva_logo"),
+
+    /** The `caps-lock` icon family. */
+    CAPS_LOCK("caps-lock", "caps_lock"),
+
+    /** The `capsule` icon family. */
+    CAPSULE("capsule", "capsule"),
+
+    /** The `captcha` icon family. */
+    CAPTCHA("captcha", "captcha"),
+
+    /** The `captions` icon family. */
+    CAPTIONS("captions", "captions"),
+
+    /** The `car` icon family. */
+    CAR("car", "car"),
+
+    /** The `car-alert` icon family. */
+    CAR_ALERT("car-alert", "car_alert"),
+
+    /** The `car-battery` icon family. */
+    CAR_BATTERY("car-battery", "car_battery"),
+
+    /** The `car-check` icon family. */
+    CAR_CHECK("car-check", "car_check"),
+
+    /** The `car-clock` icon family. */
+    CAR_CLOCK("car-clock", "car_clock"),
+
+    /** The `car-door` icon family. */
+    CAR_DOOR("car-door", "car_door"),
+
+    /** The `car-lock` icon family. */
+    CAR_LOCK("car-lock", "car_lock"),
+
+    /** The `car-search` icon family. */
+    CAR_SEARCH("car-search", "car_search"),
+
+    /** The `car-wash` icon family. */
+    CAR_WASH("car-wash", "car_wash"),
+
+    /** The `card-add` icon family. */
+    CARD_ADD("card-add", "card_add"),
+
+    /** The `card-alert` icon family. */
+    CARD_ALERT("card-alert", "card_alert"),
+
+    /** The `card-blocked` icon family. */
+    CARD_BLOCKED("card-blocked", "card_blocked"),
+
+    /** The `card-check` icon family. */
+    CARD_CHECK("card-check", "card_check"),
+
+    /** The `card-clock` icon family. */
+    CARD_CLOCK("card-clock", "card_clock"),
+
+    /** The `card-lock` icon family. */
+    CARD_LOCK("card-lock", "card_lock"),
+
+    /** The `card-minus` icon family. */
+    CARD_MINUS("card-minus", "card_minus"),
+
+    /** The `card-plus` icon family. */
+    CARD_PLUS("card-plus", "card_plus"),
+
+    /** The `cargo-ship` icon family. */
+    CARGO_SHIP("cargo-ship", "cargo_ship"),
+
+    /** The `carousel` icon family. */
+    CAROUSEL("carousel", "carousel"),
+
+    /** The `carrot` icon family. */
+    CARROT("carrot", "carrot"),
+
+    /** The `cart` icon family. */
+    CART("cart", "cart"),
+
+    /** The `cart-add` icon family. */
+    CART_ADD("cart-add", "cart_add"),
+
+    /** The `cart-check` icon family. */
+    CART_CHECK("cart-check", "cart_check"),
+
+    /** The `cart-clock` icon family. */
+    CART_CLOCK("cart-clock", "cart_clock"),
+
+    /** The `cart-full` icon family. */
+    CART_FULL("cart-full", "cart_full"),
+
+    /** The `cart-heart` icon family. */
+    CART_HEART("cart-heart", "cart_heart"),
+
+    /** The `cart-lock` icon family. */
+    CART_LOCK("cart-lock", "cart_lock"),
+
+    /** The `cart-remove` icon family. */
+    CART_REMOVE("cart-remove", "cart_remove"),
+
+    /** The `cart-share` icon family. */
+    CART_SHARE("cart-share", "cart_share"),
+
+    /** The `cart-x` icon family. */
+    CART_X("cart-x", "cart_x"),
+
+    /** The `cash` icon family. */
+    CASH("cash", "cash"),
+
+    /** The `cash-on-delivery` icon family. */
+    CASH_ON_DELIVERY("cash-on-delivery", "cash_on_delivery"),
+
+    /** The `cash-register` icon family. */
+    CASH_REGISTER("cash-register", "cash_register"),
+
+    /** The `cash-stack` icon family. */
+    CASH_STACK("cash-stack", "cash_stack"),
+
+    /** The `cashback` icon family. */
+    CASHBACK("cashback", "cashback"),
+
+    /** The `cassette` icon family. */
+    CASSETTE("cassette", "cassette"),
+
+    /** The `cast` icon family. */
+    CAST("cast", "cast"),
+
+    /** The `cat` icon family. */
+    CAT("cat", "cat"),
+
+    /** The `cctv` icon family. */
+    CCTV("cctv", "cctv"),
+
+    /** The `cctv-dome` icon family. */
+    CCTV_DOME("cctv-dome", "cctv_dome"),
+
+    /** The `cd-disc` icon family. */
+    CD_DISC("cd-disc", "cd_disc"),
+
+    /** The `ceiling-fan` icon family. */
+    CEILING_FAN("ceiling-fan", "ceiling_fan"),
+
+    /** The `cell` icon family. */
+    CELL("cell", "cell"),
+
+    /** The `certificate` icon family. */
+    CERTIFICATE("certificate", "certificate"),
+
+    /** The `chair` icon family. */
+    CHAIR("chair", "chair"),
+
+    /** The `charging-pad` icon family. */
+    CHARGING_PAD("charging-pad", "charging_pad"),
+
+    /** The `chart-area` icon family. */
+    CHART_AREA("chart-area", "chart_area"),
+
+    /** The `chart-bar` icon family. */
+    CHART_BAR("chart-bar", "chart_bar"),
+
+    /** The `chart-bubble` icon family. */
+    CHART_BUBBLE("chart-bubble", "chart_bubble"),
+
+    /** The `chart-decline` icon family. */
+    CHART_DECLINE("chart-decline", "chart_decline"),
+
+    /** The `chart-donut` icon family. */
+    CHART_DONUT("chart-donut", "chart_donut"),
+
+    /** The `chart-line` icon family. */
+    CHART_LINE("chart-line", "chart_line"),
+
+    /** The `chart-multiline` icon family. */
+    CHART_MULTILINE("chart-multiline", "chart_multiline"),
+
+    /** The `chart-pie` icon family. */
+    CHART_PIE("chart-pie", "chart_pie"),
+
+    /** The `chart-pie-slice` icon family. */
+    CHART_PIE_SLICE("chart-pie-slice", "chart_pie_slice"),
+
+    /** The `chart-stacked` icon family. */
+    CHART_STACKED("chart-stacked", "chart_stacked"),
+
+    /** The `chat` icon family. */
+    CHAT("chat", "chat"),
+
+    /** The `chat-add` icon family. */
+    CHAT_ADD("chat-add", "chat_add"),
+
+    /** The `chat-alert` icon family. */
+    CHAT_ALERT("chat-alert", "chat_alert"),
+
+    /** The `chat-channel` icon family. */
+    CHAT_CHANNEL("chat-channel", "chat_channel"),
+
+    /** The `chat-check` icon family. */
+    CHAT_CHECK("chat-check", "chat_check"),
+
+    /** The `chat-clock` icon family. */
+    CHAT_CLOCK("chat-clock", "chat_clock"),
+
+    /** The `chat-delete` icon family. */
+    CHAT_DELETE("chat-delete", "chat_delete"),
+
+    /** The `chat-download` icon family. */
+    CHAT_DOWNLOAD("chat-download", "chat_download"),
+
+    /** The `chat-heart` icon family. */
+    CHAT_HEART("chat-heart", "chat_heart"),
+
+    /** The `chat-lock` icon family. */
+    CHAT_LOCK("chat-lock", "chat_lock"),
+
+    /** The `chat-off` icon family. */
+    CHAT_OFF("chat-off", "chat_off"),
+
+    /** The `chat-poll` icon family. */
+    CHAT_POLL("chat-poll", "chat_poll"),
+
+    /** The `chat-search` icon family. */
+    CHAT_SEARCH("chat-search", "chat_search"),
+
+    /** The `chat-share` icon family. */
+    CHAT_SHARE("chat-share", "chat_share"),
+
+    /** The `chat-star` icon family. */
+    CHAT_STAR("chat-star", "chat_star"),
+
+    /** The `chat-typing` icon family. */
+    CHAT_TYPING("chat-typing", "chat_typing"),
+
+    /** The `chats` icon family. */
+    CHATS("chats", "chats"),
+
+    /** The `check` icon family. */
+    CHECK("check", "check"),
+
+    /** The `check-circle` icon family. */
+    CHECK_CIRCLE("check-circle", "check_circle"),
+
+    /** The `check-in` icon family. */
+    CHECK_IN("check-in", "check_in"),
+
+    /** The `checkbox` icon family. */
+    CHECKBOX("checkbox", "checkbox"),
+
+    /** The `cheese` icon family. */
+    CHEESE("cheese", "cheese"),
+
+    /** The `chef-hat` icon family. */
+    CHEF_HAT("chef-hat", "chef_hat"),
+
+    /** The `cheque` icon family. */
+    CHEQUE("cheque", "cheque"),
+
+    /** The `cherry` icon family. */
+    CHERRY("cherry", "cherry"),
+
+    /** The `chess-pawn` icon family. */
+    CHESS_PAWN("chess-pawn", "chess_pawn"),
+
+    /** The `chevron-circle-down` icon family. */
+    CHEVRON_CIRCLE_DOWN("chevron-circle-down", "chevron_circle_down"),
+
+    /** The `chevron-circle-left` icon family. */
+    CHEVRON_CIRCLE_LEFT("chevron-circle-left", "chevron_circle_left"),
+
+    /** The `chevron-circle-right` icon family. */
+    CHEVRON_CIRCLE_RIGHT("chevron-circle-right", "chevron_circle_right"),
+
+    /** The `chevron-circle-up` icon family. */
+    CHEVRON_CIRCLE_UP("chevron-circle-up", "chevron_circle_up"),
+
+    /** The `chevron-down` icon family. */
+    CHEVRON_DOWN("chevron-down", "chevron_down"),
+
+    /** The `chevron-left` icon family. */
+    CHEVRON_LEFT("chevron-left", "chevron_left"),
+
+    /** The `chevron-right` icon family. */
+    CHEVRON_RIGHT("chevron-right", "chevron_right"),
+
+    /** The `chevron-up` icon family. */
+    CHEVRON_UP("chevron-up", "chevron_up"),
+
+    /** The `chevrons-down` icon family. */
+    CHEVRONS_DOWN("chevrons-down", "chevrons_down"),
+
+    /** The `chevrons-left` icon family. */
+    CHEVRONS_LEFT("chevrons-left", "chevrons_left"),
+
+    /** The `chevrons-right` icon family. */
+    CHEVRONS_RIGHT("chevrons-right", "chevrons_right"),
+
+    /** The `chevrons-up` icon family. */
+    CHEVRONS_UP("chevrons-up", "chevrons_up"),
+
+    /** The `chili` icon family. */
+    CHILI("chili", "chili"),
+
+    /** The `chip` icon family. */
+    CHIP("chip", "chip"),
+
+    /** The `chromosome` icon family. */
+    CHROMOSOME("chromosome", "chromosome"),
+
+    /** The `circus-tent` icon family. */
+    CIRCUS_TENT("circus-tent", "circus_tent"),
+
+    /** The `citrus-juicer` icon family. */
+    CITRUS_JUICER("citrus-juicer", "citrus_juicer"),
+
+    /** The `city` icon family. */
+    CITY("city", "city"),
+
+    /** The `clapperboard` icon family. */
+    CLAPPERBOARD("clapperboard", "clapperboard"),
+
+    /** The `classroom` icon family. */
+    CLASSROOM("classroom", "classroom"),
+
+    /** The `claude-logo` icon family. */
+    CLAUDE_LOGO("claude-logo", "claude_logo"),
+
+    /** The `click` icon family. */
+    CLICK("click", "click"),
+
+    /** The `clipboard` icon family. */
+    CLIPBOARD("clipboard", "clipboard"),
+
+    /** The `clipboard-clock` icon family. */
+    CLIPBOARD_CLOCK("clipboard-clock", "clipboard_clock"),
+
+    /** The `clipboard-search` icon family. */
+    CLIPBOARD_SEARCH("clipboard-search", "clipboard_search"),
+
+    /** The `clock` icon family. */
+    CLOCK("clock", "clock"),
+
+    /** The `clock-in` icon family. */
+    CLOCK_IN("clock-in", "clock_in"),
+
+    /** The `clock-tower` icon family. */
+    CLOCK_TOWER("clock-tower", "clock_tower"),
+
+    /** The `close` icon family. */
+    CLOSE("close", "close"),
+
+    /** The `clothes-iron` icon family. */
+    CLOTHES_IRON("clothes-iron", "clothes_iron"),
+
+    /** The `cloud` icon family. */
     CLOUD("cloud", "cloud"),
 
-    /** The `cloud-check` Tier 1 icon family. */
+    /** The `cloud-alert` icon family. */
+    CLOUD_ALERT("cloud-alert", "cloud_alert"),
+
+    /** The `cloud-check` icon family. */
     CLOUD_CHECK("cloud-check", "cloud_check"),
 
-    /** The `credit-card` Tier 1 icon family. */
+    /** The `cloud-clock` icon family. */
+    CLOUD_CLOCK("cloud-clock", "cloud_clock"),
+
+    /** The `cloud-download` icon family. */
+    CLOUD_DOWNLOAD("cloud-download", "cloud_download"),
+
+    /** The `cloud-drizzle` icon family. */
+    CLOUD_DRIZZLE("cloud-drizzle", "cloud_drizzle"),
+
+    /** The `cloud-fog` icon family. */
+    CLOUD_FOG("cloud-fog", "cloud_fog"),
+
+    /** The `cloud-hail` icon family. */
+    CLOUD_HAIL("cloud-hail", "cloud_hail"),
+
+    /** The `cloud-lock` icon family. */
+    CLOUD_LOCK("cloud-lock", "cloud_lock"),
+
+    /** The `cloud-moon` icon family. */
+    CLOUD_MOON("cloud-moon", "cloud_moon"),
+
+    /** The `cloud-plus` icon family. */
+    CLOUD_PLUS("cloud-plus", "cloud_plus"),
+
+    /** The `cloud-search` icon family. */
+    CLOUD_SEARCH("cloud-search", "cloud_search"),
+
+    /** The `cloud-secure` icon family. */
+    CLOUD_SECURE("cloud-secure", "cloud_secure"),
+
+    /** The `cloud-server` icon family. */
+    CLOUD_SERVER("cloud-server", "cloud_server"),
+
+    /** The `cloud-share` icon family. */
+    CLOUD_SHARE("cloud-share", "cloud_share"),
+
+    /** The `cloud-snow` icon family. */
+    CLOUD_SNOW("cloud-snow", "cloud_snow"),
+
+    /** The `cloud-sun` icon family. */
+    CLOUD_SUN("cloud-sun", "cloud_sun"),
+
+    /** The `cloud-sun-rain` icon family. */
+    CLOUD_SUN_RAIN("cloud-sun-rain", "cloud_sun_rain"),
+
+    /** The `cloud-sync` icon family. */
+    CLOUD_SYNC("cloud-sync", "cloud_sync"),
+
+    /** The `cloud-upload` icon family. */
+    CLOUD_UPLOAD("cloud-upload", "cloud_upload"),
+
+    /** The `cocktail` icon family. */
+    COCKTAIL("cocktail", "cocktail"),
+
+    /** The `code` icon family. */
+    CODE("code", "code"),
+
+    /** The `code-block` icon family. */
+    CODE_BLOCK("code-block", "code_block"),
+
+    /** The `code-editor` icon family. */
+    CODE_EDITOR("code-editor", "code_editor"),
+
+    /** The `code-review` icon family. */
+    CODE_REVIEW("code-review", "code_review"),
+
+    /** The `coffee` icon family. */
+    COFFEE("coffee", "coffee"),
+
+    /** The `coffee-bean` icon family. */
+    COFFEE_BEAN("coffee-bean", "coffee_bean"),
+
+    /** The `coins` icon family. */
+    COINS("coins", "coins"),
+
+    /** The `cold-chain` icon family. */
+    COLD_CHAIN("cold-chain", "cold_chain"),
+
+    /** The `collapse-sidebar` icon family. */
+    COLLAPSE_SIDEBAR("collapse-sidebar", "collapse_sidebar"),
+
+    /** The `color-picker` icon family. */
+    COLOR_PICKER("color-picker", "color_picker"),
+
+    /** The `color-swatch` icon family. */
+    COLOR_SWATCH("color-swatch", "color_swatch"),
+
+    /** The `colorblind` icon family. */
+    COLORBLIND("colorblind", "colorblind"),
+
+    /** The `column-layout` icon family. */
+    COLUMN_LAYOUT("column-layout", "column_layout"),
+
+    /** The `columns` icon family. */
+    COLUMNS("columns", "columns"),
+
+    /** The `comb` icon family. */
+    COMB("comb", "comb"),
+
+    /** The `comet` icon family. */
+    COMET("comet", "comet"),
+
+    /** The `command` icon family. */
+    COMMAND("command", "command"),
+
+    /** The `command-key` icon family. */
+    COMMAND_KEY("command-key", "command_key"),
+
+    /** The `compare` icon family. */
+    COMPARE("compare", "compare"),
+
+    /** The `compare-products` icon family. */
+    COMPARE_PRODUCTS("compare-products", "compare_products"),
+
+    /** The `compass` icon family. */
+    COMPASS("compass", "compass"),
+
+    /** The `compass-drawing` icon family. */
+    COMPASS_DRAWING("compass-drawing", "compass_drawing"),
+
+    /** The `component` icon family. */
+    COMPONENT("component", "component"),
+
+    /** The `compose` icon family. */
+    COMPOSE("compose", "compose"),
+
+    /** The `compost-bin` icon family. */
+    COMPOST_BIN("compost-bin", "compost_bin"),
+
+    /** The `constellation` icon family. */
+    CONSTELLATION("constellation", "constellation"),
+
+    /** The `constraints` icon family. */
+    CONSTRAINTS("constraints", "constraints"),
+
+    /** The `construction` icon family. */
+    CONSTRUCTION("construction", "construction"),
+
+    /** The `contactless-pay` icon family. */
+    CONTACTLESS_PAY("contactless-pay", "contactless_pay"),
+
+    /** The `contacts` icon family. */
+    CONTACTS("contacts", "contacts"),
+
+    /** The `contract` icon family. */
+    CONTRACT("contract", "contract"),
+
+    /** The `contrast` icon family. */
+    CONTRAST("contrast", "contrast"),
+
+    /** The `conveyor` icon family. */
+    CONVEYOR("conveyor", "conveyor"),
+
+    /** The `cookie` icon family. */
+    COOKIE("cookie", "cookie"),
+
+    /** The `cookie-settings` icon family. */
+    COOKIE_SETTINGS("cookie-settings", "cookie_settings"),
+
+    /** The `cooking-pot` icon family. */
+    COOKING_POT("cooking-pot", "cooking_pot"),
+
+    /** The `copied` icon family. */
+    COPIED("copied", "copied"),
+
+    /** The `copilot-logo` icon family. */
+    COPILOT_LOGO("copilot-logo", "copilot_logo"),
+
+    /** The `copy` icon family. */
+    COPY("copy", "copy"),
+
+    /** The `coral` icon family. */
+    CORAL("coral", "coral"),
+
+    /** The `corn-cob` icon family. */
+    CORN_COB("corn-cob", "corn_cob"),
+
+    /** The `corner-down-left` icon family. */
+    CORNER_DOWN_LEFT("corner-down-left", "corner_down_left"),
+
+    /** The `corner-down-right` icon family. */
+    CORNER_DOWN_RIGHT("corner-down-right", "corner_down_right"),
+
+    /** The `corner-radius` icon family. */
+    CORNER_RADIUS("corner-radius", "corner_radius"),
+
+    /** The `corner-up-left` icon family. */
+    CORNER_UP_LEFT("corner-up-left", "corner_up_left"),
+
+    /** The `corner-up-right` icon family. */
+    CORNER_UP_RIGHT("corner-up-right", "corner_up_right"),
+
+    /** The `cosmetics` icon family. */
+    COSMETICS("cosmetics", "cosmetics"),
+
+    /** The `cough-syrup` icon family. */
+    COUGH_SYRUP("cough-syrup", "cough_syrup"),
+
+    /** The `coupon` icon family. */
+    COUPON("coupon", "coupon"),
+
+    /** The `course-complete` icon family. */
+    COURSE_COMPLETE("course-complete", "course_complete"),
+
+    /** The `cpu-temp` icon family. */
+    CPU_TEMP("cpu-temp", "cpu_temp"),
+
+    /** The `crab` icon family. */
+    CRAB("crab", "crab"),
+
+    /** The `crane-hook` icon family. */
+    CRANE_HOOK("crane-hook", "crane_hook"),
+
+    /** The `crayon` icon family. */
+    CRAYON("crayon", "crayon"),
+
+    /** The `credit-card` icon family. */
     CREDIT_CARD("credit-card", "credit_card"),
 
-    /** The `envelope` Tier 1 icon family. */
-    ENVELOPE("envelope", "envelope"),
+    /** The `credit-score` icon family. */
+    CREDIT_SCORE("credit-score", "credit_score"),
 
-    /** The `envelope-open` Tier 1 icon family. */
-    ENVELOPE_OPEN("envelope-open", "envelope_open"),
+    /** The `crib` icon family. */
+    CRIB("crib", "crib"),
 
-    /** The `gear` Tier 1 icon family. */
-    GEAR("gear", "gear"),
+    /** The `cricket` icon family. */
+    CRICKET("cricket", "cricket"),
 
-    /** The `house` Tier 1 icon family. */
-    HOUSE("house", "house"),
+    /** The `cricket-stumps` icon family. */
+    CRICKET_STUMPS("cricket-stumps", "cricket_stumps"),
 
-    /** The `layout-dashboard` Tier 1 icon family. */
-    LAYOUT_DASHBOARD("layout-dashboard", "layout_dashboard"),
+    /** The `cron-job` icon family. */
+    CRON_JOB("cron-job", "cron_job"),
 
-    /** The `lock` Tier 1 icon family. */
+    /** The `crop` icon family. */
+    CROP("crop", "crop"),
+
+    /** The `crosshair` icon family. */
+    CROSSHAIR("crosshair", "crosshair"),
+
+    /** The `crown` icon family. */
+    CROWN("crown", "crown"),
+
+    /** The `crutch` icon family. */
+    CRUTCH("crutch", "crutch"),
+
+    /** The `crypto-coin` icon family. */
+    CRYPTO_COIN("crypto-coin", "crypto_coin"),
+
+    /** The `crypto-token` icon family. */
+    CRYPTO_TOKEN("crypto-token", "crypto_token"),
+
+    /** The `crystal-ball` icon family. */
+    CRYSTAL_BALL("crystal-ball", "crystal_ball"),
+
+    /** The `cupcake` icon family. */
+    CUPCAKE("cupcake", "cupcake"),
+
+    /** The `currency-baht` icon family. */
+    CURRENCY_BAHT("currency-baht", "currency_baht"),
+
+    /** The `currency-bitcoin` icon family. */
+    CURRENCY_BITCOIN("currency-bitcoin", "currency_bitcoin"),
+
+    /** The `currency-cent` icon family. */
+    CURRENCY_CENT("currency-cent", "currency_cent"),
+
+    /** The `currency-dollar` icon family. */
+    CURRENCY_DOLLAR("currency-dollar", "currency_dollar"),
+
+    /** The `currency-dong` icon family. */
+    CURRENCY_DONG("currency-dong", "currency_dong"),
+
+    /** The `currency-euro` icon family. */
+    CURRENCY_EURO("currency-euro", "currency_euro"),
+
+    /** The `currency-exchange` icon family. */
+    CURRENCY_EXCHANGE("currency-exchange", "currency_exchange"),
+
+    /** The `currency-franc` icon family. */
+    CURRENCY_FRANC("currency-franc", "currency_franc"),
+
+    /** The `currency-generic` icon family. */
+    CURRENCY_GENERIC("currency-generic", "currency_generic"),
+
+    /** The `currency-guarani` icon family. */
+    CURRENCY_GUARANI("currency-guarani", "currency_guarani"),
+
+    /** The `currency-hryvnia` icon family. */
+    CURRENCY_HRYVNIA("currency-hryvnia", "currency_hryvnia"),
+
+    /** The `currency-kip` icon family. */
+    CURRENCY_KIP("currency-kip", "currency_kip"),
+
+    /** The `currency-lira` icon family. */
+    CURRENCY_LIRA("currency-lira", "currency_lira"),
+
+    /** The `currency-naira` icon family. */
+    CURRENCY_NAIRA("currency-naira", "currency_naira"),
+
+    /** The `currency-peso` icon family. */
+    CURRENCY_PESO("currency-peso", "currency_peso"),
+
+    /** The `currency-pound` icon family. */
+    CURRENCY_POUND("currency-pound", "currency_pound"),
+
+    /** The `currency-ruble` icon family. */
+    CURRENCY_RUBLE("currency-ruble", "currency_ruble"),
+
+    /** The `currency-rupee` icon family. */
+    CURRENCY_RUPEE("currency-rupee", "currency_rupee"),
+
+    /** The `currency-shekel` icon family. */
+    CURRENCY_SHEKEL("currency-shekel", "currency_shekel"),
+
+    /** The `currency-taka` icon family. */
+    CURRENCY_TAKA("currency-taka", "currency_taka"),
+
+    /** The `currency-tenge` icon family. */
+    CURRENCY_TENGE("currency-tenge", "currency_tenge"),
+
+    /** The `currency-won` icon family. */
+    CURRENCY_WON("currency-won", "currency_won"),
+
+    /** The `currency-yen` icon family. */
+    CURRENCY_YEN("currency-yen", "currency_yen"),
+
+    /** The `cursor` icon family. */
+    CURSOR("cursor", "cursor"),
+
+    /** The `curtain` icon family. */
+    CURTAIN("curtain", "curtain"),
+
+    /** The `cut` icon family. */
+    CUT("cut", "cut"),
+
+    /** The `dark-mode` icon family. */
+    DARK_MODE("dark-mode", "dark_mode"),
+
+    /** The `dart` icon family. */
+    DART("dart", "dart"),
+
+    /** The `dashboard` icon family. */
+    DASHBOARD("dashboard", "dashboard"),
+
+    /** The `data-breach` icon family. */
+    DATA_BREACH("data-breach", "data_breach"),
+
+    /** The `database` icon family. */
+    DATABASE("database", "database"),
+
+    /** The `database-alert` icon family. */
+    DATABASE_ALERT("database-alert", "database_alert"),
+
+    /** The `database-check` icon family. */
+    DATABASE_CHECK("database-check", "database_check"),
+
+    /** The `database-clock` icon family. */
+    DATABASE_CLOCK("database-clock", "database_clock"),
+
+    /** The `database-download` icon family. */
+    DATABASE_DOWNLOAD("database-download", "database_download"),
+
+    /** The `database-lock` icon family. */
+    DATABASE_LOCK("database-lock", "database_lock"),
+
+    /** The `database-plus` icon family. */
+    DATABASE_PLUS("database-plus", "database_plus"),
+
+    /** The `database-search` icon family. */
+    DATABASE_SEARCH("database-search", "database_search"),
+
+    /** The `database-sync` icon family. */
+    DATABASE_SYNC("database-sync", "database_sync"),
+
+    /** The `database-upload` icon family. */
+    DATABASE_UPLOAD("database-upload", "database_upload"),
+
+    /** The `database-x` icon family. */
+    DATABASE_X("database-x", "database_x"),
+
+    /** The `deadline` icon family. */
+    DEADLINE("deadline", "deadline"),
+
+    /** The `delete-account` icon family. */
+    DELETE_ACCOUNT("delete-account", "delete_account"),
+
+    /** The `delete-forever` icon family. */
+    DELETE_FOREVER("delete-forever", "delete_forever"),
+
+    /** The `delivered` icon family. */
+    DELIVERED("delivered", "delivered"),
+
+    /** The `delivery-delay` icon family. */
+    DELIVERY_DELAY("delivery-delay", "delivery_delay"),
+
+    /** The `delivery-failed` icon family. */
+    DELIVERY_FAILED("delivery-failed", "delivery_failed"),
+
+    /** The `delivery-time` icon family. */
+    DELIVERY_TIME("delivery-time", "delivery_time"),
+
+    /** The `dental` icon family. */
+    DENTAL("dental", "dental"),
+
+    /** The `dental-braces` icon family. */
+    DENTAL_BRACES("dental-braces", "dental_braces"),
+
+    /** The `dental-chair` icon family. */
+    DENTAL_CHAIR("dental-chair", "dental_chair"),
+
+    /** The `deposit` icon family. */
+    DEPOSIT("deposit", "deposit"),
+
+    /** The `design-shot` icon family. */
+    DESIGN_SHOT("design-shot", "design_shot"),
+
+    /** The `design-tool` icon family. */
+    DESIGN_TOOL("design-tool", "design_tool"),
+
+    /** The `desktop` icon family. */
+    DESKTOP("desktop", "desktop"),
+
+    /** The `detergent` icon family. */
+    DETERGENT("detergent", "detergent"),
+
+    /** The `diamond` icon family. */
+    DIAMOND("diamond", "diamond"),
+
+    /** The `diaper` icon family. */
+    DIAPER("diaper", "diaper"),
+
+    /** The `dice` icon family. */
+    DICE("dice", "dice"),
+
+    /** The `dictionary` icon family. */
+    DICTIONARY("dictionary", "dictionary"),
+
+    /** The `dineorbit-logo` icon family. */
+    DINEORBIT_LOGO("dineorbit-logo", "dineorbit_logo"),
+
+    /** The `dineorbiticon-logo` icon family. */
+    DINEORBITICON_LOGO("dineorbiticon-logo", "dineorbiticon_logo"),
+
+    /** The `dining-table` icon family. */
+    DINING_TABLE("dining-table", "dining_table"),
+
+    /** The `direct-message` icon family. */
+    DIRECT_MESSAGE("direct-message", "direct_message"),
+
+    /** The `directions` icon family. */
+    DIRECTIONS("directions", "directions"),
+
+    /** The `discord-logo` icon family. */
+    DISCORD_LOGO("discord-logo", "discord_logo"),
+
+    /** The `discount` icon family. */
+    DISCOUNT("discount", "discount"),
+
+    /** The `discover-logo` icon family. */
+    DISCOVER_LOGO("discover-logo", "discover_logo"),
+
+    /** The `dishwasher` icon family. */
+    DISHWASHER("dishwasher", "dishwasher"),
+
+    /** The `dislike` icon family. */
+    DISLIKE("dislike", "dislike"),
+
+    /** The `dispatch` icon family. */
+    DISPATCH("dispatch", "dispatch"),
+
+    /** The `distribute-horizontal` icon family. */
+    DISTRIBUTE_HORIZONTAL("distribute-horizontal", "distribute_horizontal"),
+
+    /** The `distribute-vertical` icon family. */
+    DISTRIBUTE_VERTICAL("distribute-vertical", "distribute_vertical"),
+
+    /** The `diya` icon family. */
+    DIYA("diya", "diya"),
+
+    /** The `dna` icon family. */
+    DNA("dna", "dna"),
+
+    /** The `doctor` icon family. */
+    DOCTOR("doctor", "doctor"),
+
+    /** The `doctor-bag` icon family. */
+    DOCTOR_BAG("doctor-bag", "doctor_bag"),
+
+    /** The `document-pending` icon family. */
+    DOCUMENT_PENDING("document-pending", "document_pending"),
+
+    /** The `dog-bone` icon family. */
+    DOG_BONE("dog-bone", "dog_bone"),
+
+    /** The `dog-house` icon family. */
+    DOG_HOUSE("dog-house", "dog_house"),
+
+    /** The `dollar-circle` icon family. */
+    DOLLAR_CIRCLE("dollar-circle", "dollar_circle"),
+
+    /** The `donation` icon family. */
+    DONATION("donation", "donation"),
+
+    /** The `donut` icon family. */
+    DONUT("donut", "donut"),
+
+    /** The `door` icon family. */
+    DOOR("door", "door"),
+
+    /** The `door-open` icon family. */
+    DOOR_OPEN("door-open", "door_open"),
+
+    /** The `doorbell` icon family. */
+    DOORBELL("doorbell", "doorbell"),
+
+    /** The `double-check` icon family. */
+    DOUBLE_CHECK("double-check", "double_check"),
+
+    /** The `download` icon family. */
+    DOWNLOAD("download", "download"),
+
+    /** The `download-simple` icon family. */
+    DOWNLOAD_SIMPLE("download-simple", "download_simple"),
+
+    /** The `drag-handle` icon family. */
+    DRAG_HANDLE("drag-handle", "drag_handle"),
+
+    /** The `drag-horizontal` icon family. */
+    DRAG_HORIZONTAL("drag-horizontal", "drag_horizontal"),
+
+    /** The `dress` icon family. */
+    DRESS("dress", "dress"),
+
+    /** The `dribbble-logo` icon family. */
+    DRIBBBLE_LOGO("dribbble-logo", "dribbble_logo"),
+
+    /** The `drink` icon family. */
+    DRINK("drink", "drink"),
+
+    /** The `drive` icon family. */
+    DRIVE("drive", "drive"),
+
+    /** The `drone-delivery` icon family. */
+    DRONE_DELIVERY("drone-delivery", "drone_delivery"),
+
+    /** The `dropper-bottle` icon family. */
+    DROPPER_BOTTLE("dropper-bottle", "dropper_bottle"),
+
+    /** The `drum` icon family. */
+    DRUM("drum", "drum"),
+
+    /** The `dumbbell` icon family. */
+    DUMBBELL("dumbbell", "dumbbell"),
+
+    /** The `dumpling` icon family. */
+    DUMPLING("dumpling", "dumpling"),
+
+    /** The `earring` icon family. */
+    EARRING("earring", "earring"),
+
+    /** The `earthquake` icon family. */
+    EARTHQUAKE("earthquake", "earthquake"),
+
+    /** The `easel` icon family. */
+    EASEL("easel", "easel"),
+
+    /** The `eco-leaf` icon family. */
+    ECO_LEAF("eco-leaf", "eco_leaf"),
+
+    /** The `edit` icon family. */
+    EDIT("edit", "edit"),
+
+    /** The `edit-profile` icon family. */
+    EDIT_PROFILE("edit-profile", "edit_profile"),
+
+    /** The `egg` icon family. */
+    EGG("egg", "egg"),
+
+    /** The `eject` icon family. */
+    EJECT("eject", "eject"),
+
+    /** The `electric-car` icon family. */
+    ELECTRIC_CAR("electric-car", "electric_car"),
+
+    /** The `elevator` icon family. */
+    ELEVATOR("elevator", "elevator"),
+
+    /** The `ellipse-tool` icon family. */
+    ELLIPSE_TOOL("ellipse-tool", "ellipse_tool"),
+
+    /** The `email-attachment` icon family. */
+    EMAIL_ATTACHMENT("email-attachment", "email_attachment"),
+
+    /** The `email-verified` icon family. */
+    EMAIL_VERIFIED("email-verified", "email_verified"),
+
+    /** The `emergency-call` icon family. */
+    EMERGENCY_CALL("emergency-call", "emergency_call"),
+
+    /** The `emoji` icon family. */
+    EMOJI("emoji", "emoji"),
+
+    /** The `engine` icon family. */
+    ENGINE("engine", "engine"),
+
+    /** The `enroll` icon family. */
+    ENROLL("enroll", "enroll"),
+
+    /** The `eraser` icon family. */
+    ERASER("eraser", "eraser"),
+
+    /** The `eraser-tool` icon family. */
+    ERASER_TOOL("eraser-tool", "eraser_tool"),
+
+    /** The `ethernet-port` icon family. */
+    ETHERNET_PORT("ethernet-port", "ethernet_port"),
+
+    /** The `ev-charging` icon family. */
+    EV_CHARGING("ev-charging", "ev_charging"),
+
+    /** The `event-ticket` icon family. */
+    EVENT_TICKET("event-ticket", "event_ticket"),
+
+    /** The `evil-eye` icon family. */
+    EVIL_EYE("evil-eye", "evil_eye"),
+
+    /** The `exam` icon family. */
+    EXAM("exam", "exam"),
+
+    /** The `expand-diagonal` icon family. */
+    EXPAND_DIAGONAL("expand-diagonal", "expand_diagonal"),
+
+    /** The `expand-sidebar` icon family. */
+    EXPAND_SIDEBAR("expand-sidebar", "expand_sidebar"),
+
+    /** The `expense` icon family. */
+    EXPENSE("expense", "expense"),
+
+    /** The `exposure` icon family. */
+    EXPOSURE("exposure", "exposure"),
+
+    /** The `express-delivery` icon family. */
+    EXPRESS_DELIVERY("express-delivery", "express_delivery"),
+
+    /** The `extension-board` icon family. */
+    EXTENSION_BOARD("extension-board", "extension_board"),
+
+    /** The `external-link` icon family. */
+    EXTERNAL_LINK("external-link", "external_link"),
+
+    /** The `eye` icon family. */
+    EYE("eye", "eye"),
+
+    /** The `eye-care` icon family. */
+    EYE_CARE("eye-care", "eye_care"),
+
+    /** The `eye-chart` icon family. */
+    EYE_CHART("eye-chart", "eye_chart"),
+
+    /** The `eye-drop` icon family. */
+    EYE_DROP("eye-drop", "eye_drop"),
+
+    /** The `eye-off` icon family. */
+    EYE_OFF("eye-off", "eye_off"),
+
+    /** The `eye-surgery` icon family. */
+    EYE_SURGERY("eye-surgery", "eye_surgery"),
+
+    /** The `eyedropper` icon family. */
+    EYEDROPPER("eyedropper", "eyedropper"),
+
+    /** The `eyewear` icon family. */
+    EYEWEAR("eyewear", "eyewear"),
+
+    /** The `face-angry` icon family. */
+    FACE_ANGRY("face-angry", "face_angry"),
+
+    /** The `face-confused` icon family. */
+    FACE_CONFUSED("face-confused", "face_confused"),
+
+    /** The `face-cool` icon family. */
+    FACE_COOL("face-cool", "face_cool"),
+
+    /** The `face-cry` icon family. */
+    FACE_CRY("face-cry", "face_cry"),
+
+    /** The `face-dizzy` icon family. */
+    FACE_DIZZY("face-dizzy", "face_dizzy"),
+
+    /** The `face-id` icon family. */
+    FACE_ID("face-id", "face_id"),
+
+    /** The `face-laugh` icon family. */
+    FACE_LAUGH("face-laugh", "face_laugh"),
+
+    /** The `face-love` icon family. */
+    FACE_LOVE("face-love", "face_love"),
+
+    /** The `face-mask` icon family. */
+    FACE_MASK("face-mask", "face_mask"),
+
+    /** The `face-neutral` icon family. */
+    FACE_NEUTRAL("face-neutral", "face_neutral"),
+
+    /** The `face-sad` icon family. */
+    FACE_SAD("face-sad", "face_sad"),
+
+    /** The `face-scan` icon family. */
+    FACE_SCAN("face-scan", "face_scan"),
+
+    /** The `face-silent` icon family. */
+    FACE_SILENT("face-silent", "face_silent"),
+
+    /** The `face-sleepy` icon family. */
+    FACE_SLEEPY("face-sleepy", "face_sleepy"),
+
+    /** The `face-starstruck` icon family. */
+    FACE_STARSTRUCK("face-starstruck", "face_starstruck"),
+
+    /** The `face-surprised` icon family. */
+    FACE_SURPRISED("face-surprised", "face_surprised"),
+
+    /** The `face-tongue` icon family. */
+    FACE_TONGUE("face-tongue", "face_tongue"),
+
+    /** The `face-wink` icon family. */
+    FACE_WINK("face-wink", "face_wink"),
+
+    /** The `facebook-logo` icon family. */
+    FACEBOOK_LOGO("facebook-logo", "facebook_logo"),
+
+    /** The `factory` icon family. */
+    FACTORY("factory", "factory"),
+
+    /** The `faq-book` icon family. */
+    FAQ_BOOK("faq-book", "faq_book"),
+
+    /** The `fast-forward` icon family. */
+    FAST_FORWARD("fast-forward", "fast_forward"),
+
+    /** The `faucet` icon family. */
+    FAUCET("faucet", "faucet"),
+
+    /** The `fax` icon family. */
+    FAX("fax", "fax"),
+
+    /** The `feather` icon family. */
+    FEATHER("feather", "feather"),
+
+    /** The `feature-flag` icon family. */
+    FEATURE_FLAG("feature-flag", "feature_flag"),
+
+    /** The `featured-product` icon family. */
+    FEATURED_PRODUCT("featured-product", "featured_product"),
+
+    /** The `feedback` icon family. */
+    FEEDBACK("feedback", "feedback"),
+
+    /** The `female-symbol` icon family. */
+    FEMALE_SYMBOL("female-symbol", "female_symbol"),
+
+    /** The `fence` icon family. */
+    FENCE("fence", "fence"),
+
+    /** The `ferris-wheel` icon family. */
+    FERRIS_WHEEL("ferris-wheel", "ferris_wheel"),
+
+    /** The `ferry` icon family. */
+    FERRY("ferry", "ferry"),
+
+    /** The `figma-logo` icon family. */
+    FIGMA_LOGO("figma-logo", "figma_logo"),
+
+    /** The `file` icon family. */
+    FILE("file", "file"),
+
+    /** The `file-add` icon family. */
+    FILE_ADD("file-add", "file_add"),
+
+    /** The `file-alert` icon family. */
+    FILE_ALERT("file-alert", "file_alert"),
+
+    /** The `file-audio` icon family. */
+    FILE_AUDIO("file-audio", "file_audio"),
+
+    /** The `file-chart` icon family. */
+    FILE_CHART("file-chart", "file_chart"),
+
+    /** The `file-check` icon family. */
+    FILE_CHECK("file-check", "file_check"),
+
+    /** The `file-clock` icon family. */
+    FILE_CLOCK("file-clock", "file_clock"),
+
+    /** The `file-code` icon family. */
+    FILE_CODE("file-code", "file_code"),
+
+    /** The `file-download` icon family. */
+    FILE_DOWNLOAD("file-download", "file_download"),
+
+    /** The `file-image` icon family. */
+    FILE_IMAGE("file-image", "file_image"),
+
+    /** The `file-json` icon family. */
+    FILE_JSON("file-json", "file_json"),
+
+    /** The `file-lock` icon family. */
+    FILE_LOCK("file-lock", "file_lock"),
+
+    /** The `file-remove` icon family. */
+    FILE_REMOVE("file-remove", "file_remove"),
+
+    /** The `file-search` icon family. */
+    FILE_SEARCH("file-search", "file_search"),
+
+    /** The `file-share` icon family. */
+    FILE_SHARE("file-share", "file_share"),
+
+    /** The `file-spreadsheet` icon family. */
+    FILE_SPREADSHEET("file-spreadsheet", "file_spreadsheet"),
+
+    /** The `file-star` icon family. */
+    FILE_STAR("file-star", "file_star"),
+
+    /** The `file-sync` icon family. */
+    FILE_SYNC("file-sync", "file_sync"),
+
+    /** The `file-text` icon family. */
+    FILE_TEXT("file-text", "file_text"),
+
+    /** The `file-upload` icon family. */
+    FILE_UPLOAD("file-upload", "file_upload"),
+
+    /** The `file-video` icon family. */
+    FILE_VIDEO("file-video", "file_video"),
+
+    /** The `file-x` icon family. */
+    FILE_X("file-x", "file_x"),
+
+    /** The `file-zip` icon family. */
+    FILE_ZIP("file-zip", "file_zip"),
+
+    /** The `film` icon family. */
+    FILM("film", "film"),
+
+    /** The `film-reel` icon family. */
+    FILM_REEL("film-reel", "film_reel"),
+
+    /** The `filter` icon family. */
+    FILTER("filter", "filter"),
+
+    /** The `filter-add` icon family. */
+    FILTER_ADD("filter-add", "filter_add"),
+
+    /** The `filter-list` icon family. */
+    FILTER_LIST("filter-list", "filter_list"),
+
+    /** The `filter-off` icon family. */
+    FILTER_OFF("filter-off", "filter_off"),
+
+    /** The `fine-tune` icon family. */
+    FINE_TUNE("fine-tune", "fine_tune"),
+
+    /** The `fingerprint` icon family. */
+    FINGERPRINT("fingerprint", "fingerprint"),
+
+    /** The `fire-extinguisher` icon family. */
+    FIRE_EXTINGUISHER("fire-extinguisher", "fire_extinguisher"),
+
+    /** The `fire-hydrant` icon family. */
+    FIRE_HYDRANT("fire-hydrant", "fire_hydrant"),
+
+    /** The `fireplace` icon family. */
+    FIREPLACE("fireplace", "fireplace"),
+
+    /** The `firewall` icon family. */
+    FIREWALL("firewall", "firewall"),
+
+    /** The `fireworks` icon family. */
+    FIREWORKS("fireworks", "fireworks"),
+
+    /** The `first-aid-kit` icon family. */
+    FIRST_AID_KIT("first-aid-kit", "first_aid_kit"),
+
+    /** The `fish` icon family. */
+    FISH("fish", "fish"),
+
+    /** The `fish-bowl` icon family. */
+    FISH_BOWL("fish-bowl", "fish_bowl"),
+
+    /** The `fishing-rod` icon family. */
+    FISHING_ROD("fishing-rod", "fishing_rod"),
+
+    /** The `fitness-watch` icon family. */
+    FITNESS_WATCH("fitness-watch", "fitness_watch"),
+
+    /** The `flag` icon family. */
+    FLAG("flag", "flag"),
+
+    /** The `flag-finish` icon family. */
+    FLAG_FINISH("flag-finish", "flag_finish"),
+
+    /** The `flame` icon family. */
+    FLAME("flame", "flame"),
+
+    /** The `flash-off` icon family. */
+    FLASH_OFF("flash-off", "flash_off"),
+
+    /** The `flash-sale` icon family. */
+    FLASH_SALE("flash-sale", "flash_sale"),
+
+    /** The `flashcards` icon family. */
+    FLASHCARDS("flashcards", "flashcards"),
+
+    /** The `flashlight` icon family. */
+    FLASHLIGHT("flashlight", "flashlight"),
+
+    /** The `flight-land` icon family. */
+    FLIGHT_LAND("flight-land", "flight_land"),
+
+    /** The `flight-takeoff` icon family. */
+    FLIGHT_TAKEOFF("flight-takeoff", "flight_takeoff"),
+
+    /** The `flip-horizontal` icon family. */
+    FLIP_HORIZONTAL("flip-horizontal", "flip_horizontal"),
+
+    /** The `flip-vertical` icon family. */
+    FLIP_VERTICAL("flip-vertical", "flip_vertical"),
+
+    /** The `flood` icon family. */
+    FLOOD("flood", "flood"),
+
+    /** The `floor-lamp` icon family. */
+    FLOOR_LAMP("floor-lamp", "floor_lamp"),
+
+    /** The `floor-plan` icon family. */
+    FLOOR_PLAN("floor-plan", "floor_plan"),
+
+    /** The `flower` icon family. */
+    FLOWER("flower", "flower"),
+
+    /** The `fog` icon family. */
+    FOG("fog", "fog"),
+
+    /** The `folder` icon family. */
+    FOLDER("folder", "folder"),
+
+    /** The `folder-add` icon family. */
+    FOLDER_ADD("folder-add", "folder_add"),
+
+    /** The `folder-alert` icon family. */
+    FOLDER_ALERT("folder-alert", "folder_alert"),
+
+    /** The `folder-check` icon family. */
+    FOLDER_CHECK("folder-check", "folder_check"),
+
+    /** The `folder-clock` icon family. */
+    FOLDER_CLOCK("folder-clock", "folder_clock"),
+
+    /** The `folder-download` icon family. */
+    FOLDER_DOWNLOAD("folder-download", "folder_download"),
+
+    /** The `folder-lock` icon family. */
+    FOLDER_LOCK("folder-lock", "folder_lock"),
+
+    /** The `folder-open` icon family. */
+    FOLDER_OPEN("folder-open", "folder_open"),
+
+    /** The `folder-remove` icon family. */
+    FOLDER_REMOVE("folder-remove", "folder_remove"),
+
+    /** The `folder-search` icon family. */
+    FOLDER_SEARCH("folder-search", "folder_search"),
+
+    /** The `folder-share` icon family. */
+    FOLDER_SHARE("folder-share", "folder_share"),
+
+    /** The `folder-star` icon family. */
+    FOLDER_STAR("folder-star", "folder_star"),
+
+    /** The `folder-sync` icon family. */
+    FOLDER_SYNC("folder-sync", "folder_sync"),
+
+    /** The `folder-upload` icon family. */
+    FOLDER_UPLOAD("folder-upload", "folder_upload"),
+
+    /** The `follower` icon family. */
+    FOLLOWER("follower", "follower"),
+
+    /** The `follower-growth` icon family. */
+    FOLLOWER_GROWTH("follower-growth", "follower_growth"),
+
+    /** The `font-size` icon family. */
+    FONT_SIZE("font-size", "font_size"),
+
+    /** The `food-delivery` icon family. */
+    FOOD_DELIVERY("food-delivery", "food_delivery"),
+
+    /** The `football` icon family. */
+    FOOTBALL("football", "football"),
+
+    /** The `footsteps` icon family. */
+    FOOTSTEPS("footsteps", "footsteps"),
+
+    /** The `for-rent-sign` icon family. */
+    FOR_RENT_SIGN("for-rent-sign", "for_rent_sign"),
+
+    /** The `for-sale-sign` icon family. */
+    FOR_SALE_SIGN("for-sale-sign", "for_sale_sign"),
+
+    /** The `forklift` icon family. */
+    FORKLIFT("forklift", "forklift"),
+
+    /** The `forward` icon family. */
+    FORWARD("forward", "forward"),
+
+    /** The `forward-10` icon family. */
+    FORWARD_10("forward-10", "forward_10"),
+
+    /** The `fountain` icon family. */
+    FOUNTAIN("fountain", "fountain"),
+
+    /** The `fragile` icon family. */
+    FRAGILE("fragile", "fragile"),
+
+    /** The `frame-tool` icon family. */
+    FRAME_TOOL("frame-tool", "frame_tool"),
+
+    /** The `free-shipping` icon family. */
+    FREE_SHIPPING("free-shipping", "free_shipping"),
+
+    /** The `fries` icon family. */
+    FRIES("fries", "fries"),
+
+    /** The `fruit` icon family. */
+    FRUIT("fruit", "fruit"),
+
+    /** The `frying-pan` icon family. */
+    FRYING_PAN("frying-pan", "frying_pan"),
+
+    /** The `fuel-can` icon family. */
+    FUEL_CAN("fuel-can", "fuel_can"),
+
+    /** The `fuel-station` icon family. */
+    FUEL_STATION("fuel-station", "fuel_station"),
+
+    /** The `fullscreen` icon family. */
+    FULLSCREEN("fullscreen", "fullscreen"),
+
+    /** The `function` icon family. */
+    FUNCTION("function", "function"),
+
+    /** The `funnel-chart` icon family. */
+    FUNNEL_CHART("funnel-chart", "funnel_chart"),
+
+    /** The `gallery` icon family. */
+    GALLERY("gallery", "gallery"),
+
+    /** The `gamepad` icon family. */
+    GAMEPAD("gamepad", "gamepad"),
+
+    /** The `gantt-chart` icon family. */
+    GANTT_CHART("gantt-chart", "gantt_chart"),
+
+    /** The `garage` icon family. */
+    GARAGE("garage", "garage"),
+
+    /** The `garden-hose` icon family. */
+    GARDEN_HOSE("garden-hose", "garden_hose"),
+
+    /** The `gas-cylinder` icon family. */
+    GAS_CYLINDER("gas-cylinder", "gas_cylinder"),
+
+    /** The `gas-stove` icon family. */
+    GAS_STOVE("gas-stove", "gas_stove"),
+
+    /** The `gavel` icon family. */
+    GAVEL("gavel", "gavel"),
+
+    /** The `gemini-logo` icon family. */
+    GEMINI_LOGO("gemini-logo", "gemini_logo"),
+
+    /** The `geography` icon family. */
+    GEOGRAPHY("geography", "geography"),
+
+    /** The `geometry` icon family. */
+    GEOMETRY("geometry", "geometry"),
+
+    /** The `gift` icon family. */
+    GIFT("gift", "gift"),
+
+    /** The `gift-card` icon family. */
+    GIFT_CARD("gift-card", "gift_card"),
+
+    /** The `git-branch` icon family. */
+    GIT_BRANCH("git-branch", "git_branch"),
+
+    /** The `git-commit` icon family. */
+    GIT_COMMIT("git-commit", "git_commit"),
+
+    /** The `git-compare` icon family. */
+    GIT_COMPARE("git-compare", "git_compare"),
+
+    /** The `git-fork` icon family. */
+    GIT_FORK("git-fork", "git_fork"),
+
+    /** The `git-merge` icon family. */
+    GIT_MERGE("git-merge", "git_merge"),
+
+    /** The `git-pull-request` icon family. */
+    GIT_PULL_REQUEST("git-pull-request", "git_pull_request"),
+
+    /** The `github-logo` icon family. */
+    GITHUB_LOGO("github-logo", "github_logo"),
+
+    /** The `global-shipping` icon family. */
+    GLOBAL_SHIPPING("global-shipping", "global_shipping"),
+
+    /** The `globe` icon family. */
+    GLOBE("globe", "globe"),
+
+    /** The `globe-check` icon family. */
+    GLOBE_CHECK("globe-check", "globe_check"),
+
+    /** The `globe-clock` icon family. */
+    GLOBE_CLOCK("globe-clock", "globe_clock"),
+
+    /** The `globe-download` icon family. */
+    GLOBE_DOWNLOAD("globe-download", "globe_download"),
+
+    /** The `globe-lock` icon family. */
+    GLOBE_LOCK("globe-lock", "globe_lock"),
+
+    /** The `globe-off` icon family. */
+    GLOBE_OFF("globe-off", "globe_off"),
+
+    /** The `globe-search` icon family. */
+    GLOBE_SEARCH("globe-search", "globe_search"),
+
+    /** The `globe-share` icon family. */
+    GLOBE_SHARE("globe-share", "globe_share"),
+
+    /** The `globe-stand` icon family. */
+    GLOBE_STAND("globe-stand", "globe_stand"),
+
+    /** The `glucose-meter` icon family. */
+    GLUCOSE_METER("glucose-meter", "glucose_meter"),
+
+    /** The `gmail-logo` icon family. */
+    GMAIL_LOGO("gmail-logo", "gmail_logo"),
+
+    /** The `gmb-logo` icon family. */
+    GMB_LOGO("gmb-logo", "gmb_logo"),
+
+    /** The `goal` icon family. */
+    GOAL("goal", "goal"),
+
+    /** The `gold` icon family. */
+    GOLD("gold", "gold"),
+
+    /** The `golf` icon family. */
+    GOLF("golf", "golf"),
+
+    /** The `google-logo` icon family. */
+    GOOGLE_LOGO("google-logo", "google_logo"),
+
+    /** The `googledrive-logo` icon family. */
+    GOOGLEDRIVE_LOGO("googledrive-logo", "googledrive_logo"),
+
+    /** The `googlemap-logo` icon family. */
+    GOOGLEMAP_LOGO("googlemap-logo", "googlemap_logo"),
+
+    /** The `googlemeet-logo` icon family. */
+    GOOGLEMEET_LOGO("googlemeet-logo", "googlemeet_logo"),
+
+    /** The `googlepay-logo` icon family. */
+    GOOGLEPAY_LOGO("googlepay-logo", "googlepay_logo"),
+
+    /** The `googletranslate-logo` icon family. */
+    GOOGLETRANSLATE_LOGO("googletranslate-logo", "googletranslate_logo"),
+
+    /** The `gps-tracker` icon family. */
+    GPS_TRACKER("gps-tracker", "gps_tracker"),
+
+    /** The `gpu` icon family. */
+    GPU("gpu", "gpu"),
+
+    /** The `graduation-cap` icon family. */
+    GRADUATION_CAP("graduation-cap", "graduation_cap"),
+
+    /** The `grapes` icon family. */
+    GRAPES("grapes", "grapes"),
+
+    /** The `greenhouse` icon family. */
+    GREENHOUSE("greenhouse", "greenhouse"),
+
+    /** The `grid` icon family. */
+    GRID("grid", "grid"),
+
+    /** The `grill` icon family. */
+    GRILL("grill", "grill"),
+
+    /** The `grok-logo` icon family. */
+    GROK_LOGO("grok-logo", "grok_logo"),
+
+    /** The `group-objects` icon family. */
+    GROUP_OBJECTS("group-objects", "group_objects"),
+
+    /** The `gym-bag` icon family. */
+    GYM_BAG("gym-bag", "gym_bag"),
+
+    /** The `hacker` icon family. */
+    HACKER("hacker", "hacker"),
+
+    /** The `hail` icon family. */
+    HAIL("hail", "hail"),
+
+    /** The `hair-dryer` icon family. */
+    HAIR_DRYER("hair-dryer", "hair_dryer"),
+
+    /** The `hammer` icon family. */
+    HAMMER("hammer", "hammer"),
+
+    /** The `hand-saw` icon family. */
+    HAND_SAW("hand-saw", "hand_saw"),
+
+    /** The `hand-soap` icon family. */
+    HAND_SOAP("hand-soap", "hand_soap"),
+
+    /** The `hand-truck` icon family. */
+    HAND_TRUCK("hand-truck", "hand_truck"),
+
+    /** The `handbag` icon family. */
+    HANDBAG("handbag", "handbag"),
+
+    /** The `handbook` icon family. */
+    HANDBOOK("handbook", "handbook"),
+
+    /** The `hanger` icon family. */
+    HANGER("hanger", "hanger"),
+
+    /** The `hard-hat` icon family. */
+    HARD_HAT("hard-hat", "hard_hat"),
+
+    /** The `hashtag` icon family. */
+    HASHTAG("hashtag", "hashtag"),
+
+    /** The `hay-bale` icon family. */
+    HAY_BALE("hay-bale", "hay_bale"),
+
+    /** The `heading` icon family. */
+    HEADING("heading", "heading"),
+
+    /** The `headlight` icon family. */
+    HEADLIGHT("headlight", "headlight"),
+
+    /** The `headphones` icon family. */
+    HEADPHONES("headphones", "headphones"),
+
+    /** The `health-check` icon family. */
+    HEALTH_CHECK("health-check", "health_check"),
+
+    /** The `health-insurance` icon family. */
+    HEALTH_INSURANCE("health-insurance", "health_insurance"),
+
+    /** The `hearing` icon family. */
+    HEARING("hearing", "hearing"),
+
+    /** The `heart` icon family. */
+    HEART("heart", "heart"),
+
+    /** The `heart-monitor` icon family. */
+    HEART_MONITOR("heart-monitor", "heart_monitor"),
+
+    /** The `heart-off` icon family. */
+    HEART_OFF("heart-off", "heart_off"),
+
+    /** The `heart-plus` icon family. */
+    HEART_PLUS("heart-plus", "heart_plus"),
+
+    /** The `heart-pulse` icon family. */
+    HEART_PULSE("heart-pulse", "heart_pulse"),
+
+    /** The `heatmap` icon family. */
+    HEATMAP("heatmap", "heatmap"),
+
+    /** The `height-measure` icon family. */
+    HEIGHT_MEASURE("height-measure", "height_measure"),
+
+    /** The `helmet` icon family. */
+    HELMET("helmet", "helmet"),
+
+    /** The `help-circle` icon family. */
+    HELP_CIRCLE("help-circle", "help_circle"),
+
+    /** The `help-square` icon family. */
+    HELP_SQUARE("help-square", "help_square"),
+
+    /** The `hex-nut` icon family. */
+    HEX_NUT("hex-nut", "hex_nut"),
+
+    /** The `highlighter` icon family. */
+    HIGHLIGHTER("highlighter", "highlighter"),
+
+    /** The `histogram` icon family. */
+    HISTOGRAM("histogram", "histogram"),
+
+    /** The `history` icon family. */
+    HISTORY("history", "history"),
+
+    /** The `hockey` icon family. */
+    HOCKEY("hockey", "hockey"),
+
+    /** The `home` icon family. */
+    HOME("home", "home"),
+
+    /** The `home-alert` icon family. */
+    HOME_ALERT("home-alert", "home_alert"),
+
+    /** The `home-check` icon family. */
+    HOME_CHECK("home-check", "home_check"),
+
+    /** The `home-insurance` icon family. */
+    HOME_INSURANCE("home-insurance", "home_insurance"),
+
+    /** The `home-loan` icon family. */
+    HOME_LOAN("home-loan", "home_loan"),
+
+    /** The `home-lock` icon family. */
+    HOME_LOCK("home-lock", "home_lock"),
+
+    /** The `home-plus` icon family. */
+    HOME_PLUS("home-plus", "home_plus"),
+
+    /** The `home-star` icon family. */
+    HOME_STAR("home-star", "home_star"),
+
+    /** The `homework` icon family. */
+    HOMEWORK("homework", "homework"),
+
+    /** The `honey-jar` icon family. */
+    HONEY_JAR("honey-jar", "honey_jar"),
+
+    /** The `horseshoe` icon family. */
+    HORSESHOE("horseshoe", "horseshoe"),
+
+    /** The `hospital` icon family. */
+    HOSPITAL("hospital", "hospital"),
+
+    /** The `hospital-bed` icon family. */
+    HOSPITAL_BED("hospital-bed", "hospital_bed"),
+
+    /** The `hospital-sign` icon family. */
+    HOSPITAL_SIGN("hospital-sign", "hospital_sign"),
+
+    /** The `hot-air-balloon` icon family. */
+    HOT_AIR_BALLOON("hot-air-balloon", "hot_air_balloon"),
+
+    /** The `hot-deal` icon family. */
+    HOT_DEAL("hot-deal", "hot_deal"),
+
+    /** The `hotdog` icon family. */
+    HOTDOG("hotdog", "hotdog"),
+
+    /** The `hotel` icon family. */
+    HOTEL("hotel", "hotel"),
+
+    /** The `hotel-bed` icon family. */
+    HOTEL_BED("hotel-bed", "hotel_bed"),
+
+    /** The `hotel-rating` icon family. */
+    HOTEL_RATING("hotel-rating", "hotel_rating"),
+
+    /** The `hourglass` icon family. */
+    HOURGLASS("hourglass", "hourglass"),
+
+    /** The `hourglass-end` icon family. */
+    HOURGLASS_END("hourglass-end", "hourglass_end"),
+
+    /** The `hourglass-start` icon family. */
+    HOURGLASS_START("hourglass-start", "hourglass_start"),
+
+    /** The `house-key` icon family. */
+    HOUSE_KEY("house-key", "house_key"),
+
+    /** The `humidity` icon family. */
+    HUMIDITY("humidity", "humidity"),
+
+    /** The `hurricane` icon family. */
+    HURRICANE("hurricane", "hurricane"),
+
+    /** The `ice-cream` icon family. */
+    ICE_CREAM("ice-cream", "ice_cream"),
+
+    /** The `ice-skate` icon family. */
+    ICE_SKATE("ice-skate", "ice_skate"),
+
+    /** The `icicle` icon family. */
+    ICICLE("icicle", "icicle"),
+
+    /** The `id-badge` icon family. */
+    ID_BADGE("id-badge", "id_badge"),
+
+    /** The `igloo` icon family. */
+    IGLOO("igloo", "igloo"),
+
+    /** The `image` icon family. */
+    IMAGE("image", "image"),
+
+    /** The `image-add` icon family. */
+    IMAGE_ADD("image-add", "image_add"),
+
+    /** The `image-off` icon family. */
+    IMAGE_OFF("image-off", "image_off"),
+
+    /** The `imessage-logo` icon family. */
+    IMESSAGE_LOGO("imessage-logo", "imessage_logo"),
+
+    /** The `inbox` icon family. */
+    INBOX("inbox", "inbox"),
+
+    /** The `incense` icon family. */
+    INCENSE("incense", "incense"),
+
+    /** The `incognito` icon family. */
+    INCOGNITO("incognito", "incognito"),
+
+    /** The `income` icon family. */
+    INCOME("income", "income"),
+
+    /** The `indent` icon family. */
+    INDENT("indent", "indent"),
+
+    /** The `induction-cooktop` icon family. */
+    INDUCTION_COOKTOP("induction-cooktop", "induction_cooktop"),
+
+    /** The `infinity` icon family. */
+    INFINITY("infinity", "infinity"),
+
+    /** The `infitusicon-logo` icon family. */
+    INFITUSICON_LOGO("infitusicon-logo", "infitusicon_logo"),
+
+    /** The `infituswordmark-logo` icon family. */
+    INFITUSWORDMARK_LOGO("infituswordmark-logo", "infituswordmark_logo"),
+
+    /** The `info` icon family. */
+    INFO("info", "info"),
+
+    /** The `info-square` icon family. */
+    INFO_SQUARE("info-square", "info_square"),
+
+    /** The `inhaler` icon family. */
+    INHALER("inhaler", "inhaler"),
+
+    /** The `instagram-logo` icon family. */
+    INSTAGRAM_LOGO("instagram-logo", "instagram_logo"),
+
+    /** The `installment-plan` icon family. */
+    INSTALLMENT_PLAN("installment-plan", "installment_plan"),
+
+    /** The `insurance` icon family. */
+    INSURANCE("insurance", "insurance"),
+
+    /** The `integration` icon family. */
+    INTEGRATION("integration", "integration"),
+
+    /** The `interest-rate` icon family. */
+    INTEREST_RATE("interest-rate", "interest_rate"),
+
+    /** The `interview` icon family. */
+    INTERVIEW("interview", "interview"),
+
+    /** The `inventory` icon family. */
+    INVENTORY("inventory", "inventory"),
+
+    /** The `investment` icon family. */
+    INVESTMENT("investment", "investment"),
+
+    /** The `invoice` icon family. */
+    INVOICE("invoice", "invoice"),
+
+    /** The `invoice-overdue` icon family. */
+    INVOICE_OVERDUE("invoice-overdue", "invoice_overdue"),
+
+    /** The `iris-scan` icon family. */
+    IRIS_SCAN("iris-scan", "iris_scan"),
+
+    /** The `ironing-board` icon family. */
+    IRONING_BOARD("ironing-board", "ironing_board"),
+
+    /** The `island` icon family. */
+    ISLAND("island", "island"),
+
+    /** The `italic` icon family. */
+    ITALIC("italic", "italic"),
+
+    /** The `iv-drip` icon family. */
+    IV_DRIP("iv-drip", "iv_drip"),
+
+    /** The `jacket` icon family. */
+    JACKET("jacket", "jacket"),
+
+    /** The `jacuzzi` icon family. */
+    JACUZZI("jacuzzi", "jacuzzi"),
+
+    /** The `jellyfish` icon family. */
+    JELLYFISH("jellyfish", "jellyfish"),
+
+    /** The `jersey` icon family. */
+    JERSEY("jersey", "jersey"),
+
+    /** The `jiosaavn-logo` icon family. */
+    JIOSAAVN_LOGO("jiosaavn-logo", "jiosaavn_logo"),
+
+    /** The `job-search` icon family. */
+    JOB_SEARCH("job-search", "job_search"),
+
+    /** The `juice` icon family. */
+    JUICE("juice", "juice"),
+
+    /** The `justdial-logo` icon family. */
+    JUSTDIAL_LOGO("justdial-logo", "justdial_logo"),
+
+    /** The `kanban` icon family. */
+    KANBAN("kanban", "kanban"),
+
+    /** The `kanban-board` icon family. */
+    KANBAN_BOARD("kanban-board", "kanban_board"),
+
+    /** The `keep-dry` icon family. */
+    KEEP_DRY("keep-dry", "keep_dry"),
+
+    /** The `kettle` icon family. */
+    KETTLE("kettle", "kettle"),
+
+    /** The `kettlebell` icon family. */
+    KETTLEBELL("kettlebell", "kettlebell"),
+
+    /** The `key` icon family. */
+    KEY("key", "key"),
+
+    /** The `key-card` icon family. */
+    KEY_CARD("key-card", "key_card"),
+
+    /** The `keyboard` icon family. */
+    KEYBOARD("keyboard", "keyboard"),
+
+    /** The `keyframe` icon family. */
+    KEYFRAME("keyframe", "keyframe"),
+
+    /** The `kidney` icon family. */
+    KIDNEY("kidney", "kidney"),
+
+    /** The `kitchen` icon family. */
+    KITCHEN("kitchen", "kitchen"),
+
+    /** The `kitchen-chimney` icon family. */
+    KITCHEN_CHIMNEY("kitchen-chimney", "kitchen_chimney"),
+
+    /** The `kitchen-sink` icon family. */
+    KITCHEN_SINK("kitchen-sink", "kitchen_sink"),
+
+    /** The `kite` icon family. */
+    KITE("kite", "kite"),
+
+    /** The `knife-chef` icon family. */
+    KNIFE_CHEF("knife-chef", "knife_chef"),
+
+    /** The `knowledge-base` icon family. */
+    KNOWLEDGE_BASE("knowledge-base", "knowledge_base"),
+
+    /** The `kpi-card` icon family. */
+    KPI_CARD("kpi-card", "kpi_card"),
+
+    /** The `lab-coat` icon family. */
+    LAB_COAT("lab-coat", "lab_coat"),
+
+    /** The `lab-report` icon family. */
+    LAB_REPORT("lab-report", "lab_report"),
+
+    /** The `label` icon family. */
+    LABEL("label", "label"),
+
+    /** The `ladder` icon family. */
+    LADDER("ladder", "ladder"),
+
+    /** The `ladle` icon family. */
+    LADLE("ladle", "ladle"),
+
+    /** The `ladybug` icon family. */
+    LADYBUG("ladybug", "ladybug"),
+
+    /** The `lamp` icon family. */
+    LAMP("lamp", "lamp"),
+
+    /** The `landscape` icon family. */
+    LANDSCAPE("landscape", "landscape"),
+
+    /** The `lantern` icon family. */
+    LANTERN("lantern", "lantern"),
+
+    /** The `laptop` icon family. */
+    LAPTOP("laptop", "laptop"),
+
+    /** The `lasso` icon family. */
+    LASSO("lasso", "lasso"),
+
+    /** The `late-checkout` icon family. */
+    LATE_CHECKOUT("late-checkout", "late_checkout"),
+
+    /** The `laundry-basket` icon family. */
+    LAUNDRY_BASKET("laundry-basket", "laundry_basket"),
+
+    /** The `lawn-mower` icon family. */
+    LAWN_MOWER("lawn-mower", "lawn_mower"),
+
+    /** The `layers` icon family. */
+    LAYERS("layers", "layers"),
+
+    /** The `layout-grid` icon family. */
+    LAYOUT_GRID("layout-grid", "layout_grid"),
+
+    /** The `leaderboard` icon family. */
+    LEADERBOARD("leaderboard", "leaderboard"),
+
+    /** The `lease-contract` icon family. */
+    LEASE_CONTRACT("lease-contract", "lease_contract"),
+
+    /** The `leave-request` icon family. */
+    LEAVE_REQUEST("leave-request", "leave_request"),
+
+    /** The `lemon` icon family. */
+    LEMON("lemon", "lemon"),
+
+    /** The `letter-spacing` icon family. */
+    LETTER_SPACING("letter-spacing", "letter_spacing"),
+
+    /** The `library` icon family. */
+    LIBRARY("library", "library"),
+
+    /** The `license-plate` icon family. */
+    LICENSE_PLATE("license-plate", "license_plate"),
+
+    /** The `life-jacket` icon family. */
+    LIFE_JACKET("life-jacket", "life_jacket"),
+
+    /** The `lifebuoy` icon family. */
+    LIFEBUOY("lifebuoy", "lifebuoy"),
+
+    /** The `light-mode` icon family. */
+    LIGHT_MODE("light-mode", "light_mode"),
+
+    /** The `light-switch` icon family. */
+    LIGHT_SWITCH("light-switch", "light_switch"),
+
+    /** The `lightbulb` icon family. */
+    LIGHTBULB("lightbulb", "lightbulb"),
+
+    /** The `lighthouse` icon family. */
+    LIGHTHOUSE("lighthouse", "lighthouse"),
+
+    /** The `lightning` icon family. */
+    LIGHTNING("lightning", "lightning"),
+
+    /** The `like` icon family. */
+    LIKE("like", "like"),
+
+    /** The `line-height` icon family. */
+    LINE_HEIGHT("line-height", "line_height"),
+
+    /** The `line-logo` icon family. */
+    LINE_LOGO("line-logo", "line_logo"),
+
+    /** The `line-tool` icon family. */
+    LINE_TOOL("line-tool", "line_tool"),
+
+    /** The `link` icon family. */
+    LINK("link", "link"),
+
+    /** The `link-in-bio` icon family. */
+    LINK_IN_BIO("link-in-bio", "link_in_bio"),
+
+    /** The `link-off` icon family. */
+    LINK_OFF("link-off", "link_off"),
+
+    /** The `linkedin-logo` icon family. */
+    LINKEDIN_LOGO("linkedin-logo", "linkedin_logo"),
+
+    /** The `lipstick` icon family. */
+    LIPSTICK("lipstick", "lipstick"),
+
+    /** The `list` icon family. */
+    LIST("list", "list"),
+
+    /** The `list-add` icon family. */
+    LIST_ADD("list-add", "list_add"),
+
+    /** The `list-ordered` icon family. */
+    LIST_ORDERED("list-ordered", "list_ordered"),
+
+    /** The `list-view` icon family. */
+    LIST_VIEW("list-view", "list_view"),
+
+    /** The `litter-box` icon family. */
+    LITTER_BOX("litter-box", "litter_box"),
+
+    /** The `live-stream` icon family. */
+    LIVE_STREAM("live-stream", "live_stream"),
+
+    /** The `living-room` icon family. */
+    LIVING_ROOM("living-room", "living_room"),
+
+    /** The `load-balancer` icon family. */
+    LOAD_BALANCER("load-balancer", "load_balancer"),
+
+    /** The `loading` icon family. */
+    LOADING("loading", "loading"),
+
+    /** The `loan` icon family. */
+    LOAN("loan", "loan"),
+
+    /** The `location` icon family. */
+    LOCATION("location", "location"),
+
+    /** The `location-add` icon family. */
+    LOCATION_ADD("location-add", "location_add"),
+
+    /** The `location-check` icon family. */
+    LOCATION_CHECK("location-check", "location_check"),
+
+    /** The `location-clock` icon family. */
+    LOCATION_CLOCK("location-clock", "location_clock"),
+
+    /** The `location-download` icon family. */
+    LOCATION_DOWNLOAD("location-download", "location_download"),
+
+    /** The `location-lock` icon family. */
+    LOCATION_LOCK("location-lock", "location_lock"),
+
+    /** The `location-off` icon family. */
+    LOCATION_OFF("location-off", "location_off"),
+
+    /** The `location-search` icon family. */
+    LOCATION_SEARCH("location-search", "location_search"),
+
+    /** The `location-share` icon family. */
+    LOCATION_SHARE("location-share", "location_share"),
+
+    /** The `location-star` icon family. */
+    LOCATION_STAR("location-star", "location_star"),
+
+    /** The `lock` icon family. */
     LOCK("lock", "lock"),
 
-    /** The `lock-open` Tier 1 icon family. */
-    LOCK_OPEN("lock-open", "lock_open"),
+    /** The `locker-pickup` icon family. */
+    LOCKER_PICKUP("locker-pickup", "locker_pickup"),
 
-    /** The `magnifying-glass` Tier 1 icon family. */
-    MAGNIFYING_GLASS("magnifying-glass", "magnifying_glass"),
+    /** The `lockers` icon family. */
+    LOCKERS("lockers", "lockers"),
 
-    /** The `minus` Tier 1 icon family. */
+    /** The `log-file` icon family. */
+    LOG_FILE("log-file", "log_file"),
+
+    /** The `login` icon family. */
+    LOGIN("login", "login"),
+
+    /** The `logout` icon family. */
+    LOGOUT("logout", "logout"),
+
+    /** The `lollipop` icon family. */
+    LOLLIPOP("lollipop", "lollipop"),
+
+    /** The `loyalty` icon family. */
+    LOYALTY("loyalty", "loyalty"),
+
+    /** The `loyalty-points` icon family. */
+    LOYALTY_POINTS("loyalty-points", "loyalty_points"),
+
+    /** The `luggage` icon family. */
+    LUGGAGE("luggage", "luggage"),
+
+    /** The `luggage-storage` icon family. */
+    LUGGAGE_STORAGE("luggage-storage", "luggage_storage"),
+
+    /** The `luggage-tag` icon family. */
+    LUGGAGE_TAG("luggage-tag", "luggage_tag"),
+
+    /** The `lunch-box` icon family. */
+    LUNCH_BOX("lunch-box", "lunch_box"),
+
+    /** The `lungs` icon family. */
+    LUNGS("lungs", "lungs"),
+
+    /** The `magic-edit` icon family. */
+    MAGIC_EDIT("magic-edit", "magic_edit"),
+
+    /** The `magnet` icon family. */
+    MAGNET("magnet", "magnet"),
+
+    /** The `magnetic-stirrer` icon family. */
+    MAGNETIC_STIRRER("magnetic-stirrer", "magnetic_stirrer"),
+
+    /** The `mail` icon family. */
+    MAIL("mail", "mail"),
+
+    /** The `mail-alert` icon family. */
+    MAIL_ALERT("mail-alert", "mail_alert"),
+
+    /** The `mail-clock` icon family. */
+    MAIL_CLOCK("mail-clock", "mail_clock"),
+
+    /** The `mail-lock` icon family. */
+    MAIL_LOCK("mail-lock", "mail_lock"),
+
+    /** The `mail-open` icon family. */
+    MAIL_OPEN("mail-open", "mail_open"),
+
+    /** The `mail-search` icon family. */
+    MAIL_SEARCH("mail-search", "mail_search"),
+
+    /** The `mail-send` icon family. */
+    MAIL_SEND("mail-send", "mail_send"),
+
+    /** The `mail-starred` icon family. */
+    MAIL_STARRED("mail-starred", "mail_starred"),
+
+    /** The `mail-sync` icon family. */
+    MAIL_SYNC("mail-sync", "mail_sync"),
+
+    /** The `mail-unread` icon family. */
+    MAIL_UNREAD("mail-unread", "mail_unread"),
+
+    /** The `mail-x` icon family. */
+    MAIL_X("mail-x", "mail_x"),
+
+    /** The `mailbox` icon family. */
+    MAILBOX("mailbox", "mailbox"),
+
+    /** The `maintenance` icon family. */
+    MAINTENANCE("maintenance", "maintenance"),
+
+    /** The `malware` icon family. */
+    MALWARE("malware", "malware"),
+
+    /** The `manifest` icon family. */
+    MANIFEST("manifest", "manifest"),
+
+    /** The `map` icon family. */
+    MAP("map", "map"),
+
+    /** The `mars-rover` icon family. */
+    MARS_ROVER("mars-rover", "mars_rover"),
+
+    /** The `mastercard-logo` icon family. */
+    MASTERCARD_LOGO("mastercard-logo", "mastercard_logo"),
+
+    /** The `math` icon family. */
+    MATH("math", "math"),
+
+    /** The `maximize` icon family. */
+    MAXIMIZE("maximize", "maximize"),
+
+    /** The `mcp-server` icon family. */
+    MCP_SERVER("mcp-server", "mcp_server"),
+
+    /** The `measure-distance` icon family. */
+    MEASURE_DISTANCE("measure-distance", "measure_distance"),
+
+    /** The `measuring-cup` icon family. */
+    MEASURING_CUP("measuring-cup", "measuring_cup"),
+
+    /** The `meat` icon family. */
+    MEAT("meat", "meat"),
+
+    /** The `medal` icon family. */
+    MEDAL("medal", "medal"),
+
+    /** The `medical-appointment` icon family. */
+    MEDICAL_APPOINTMENT("medical-appointment", "medical_appointment"),
+
+    /** The `medical-cross` icon family. */
+    MEDICAL_CROSS("medical-cross", "medical_cross"),
+
+    /** The `medical-record` icon family. */
+    MEDICAL_RECORD("medical-record", "medical_record"),
+
+    /** The `medicine-reminder` icon family. */
+    MEDICINE_REMINDER("medicine-reminder", "medicine_reminder"),
+
+    /** The `meditation` icon family. */
+    MEDITATION("meditation", "meditation"),
+
+    /** The `medium-logo` icon family. */
+    MEDIUM_LOGO("medium-logo", "medium_logo"),
+
+    /** The `meeting` icon family. */
+    MEETING("meeting", "meeting"),
+
+    /** The `megaphone` icon family. */
+    MEGAPHONE("megaphone", "megaphone"),
+
+    /** The `mention` icon family. */
+    MENTION("mention", "mention"),
+
+    /** The `menu` icon family. */
+    MENU("menu", "menu"),
+
+    /** The `menu-card` icon family. */
+    MENU_CARD("menu-card", "menu_card"),
+
+    /** The `message-read` icon family. */
+    MESSAGE_READ("message-read", "message_read"),
+
+    /** The `messenger-logo` icon family. */
+    MESSENGER_LOGO("messenger-logo", "messenger_logo"),
+
+    /** The `meta-logo` icon family. */
+    META_LOGO("meta-logo", "meta_logo"),
+
+    /** The `metronome` icon family. */
+    METRONOME("metronome", "metronome"),
+
+    /** The `microphone` icon family. */
+    MICROPHONE("microphone", "microphone"),
+
+    /** The `microphone-off` icon family. */
+    MICROPHONE_OFF("microphone-off", "microphone_off"),
+
+    /** The `microscope` icon family. */
+    MICROSCOPE("microscope", "microscope"),
+
+    /** The `microsoftteams-logo` icon family. */
+    MICROSOFTTEAMS_LOGO("microsoftteams-logo", "microsoftteams_logo"),
+
+    /** The `microwave` icon family. */
+    MICROWAVE("microwave", "microwave"),
+
+    /** The `milestone` icon family. */
+    MILESTONE("milestone", "milestone"),
+
+    /** The `milk-carton` icon family. */
+    MILK_CARTON("milk-carton", "milk_carton"),
+
+    /** The `minimize` icon family. */
+    MINIMIZE("minimize", "minimize"),
+
+    /** The `minus` icon family. */
     MINUS("minus", "minus"),
 
-    /** The `pencil` Tier 1 icon family. */
-    PENCIL("pencil", "pencil"),
+    /** The `minus-circle` icon family. */
+    MINUS_CIRCLE("minus-circle", "minus_circle"),
 
-    /** The `plus` Tier 1 icon family. */
+    /** The `mirror` icon family. */
+    MIRROR("mirror", "mirror"),
+
+    /** The `missed-call` icon family. */
+    MISSED_CALL("missed-call", "missed_call"),
+
+    /** The `mobile-banking` icon family. */
+    MOBILE_BANKING("mobile-banking", "mobile_banking"),
+
+    /** The `mobile-payment` icon family. */
+    MOBILE_PAYMENT("mobile-payment", "mobile_payment"),
+
+    /** The `molecule` icon family. */
+    MOLECULE("molecule", "molecule"),
+
+    /** The `money-bag` icon family. */
+    MONEY_BAG("money-bag", "money_bag"),
+
+    /** The `money-receive` icon family. */
+    MONEY_RECEIVE("money-receive", "money_receive"),
+
+    /** The `money-send` icon family. */
+    MONEY_SEND("money-send", "money_send"),
+
+    /** The `moon` icon family. */
+    MOON("moon", "moon"),
+
+    /** The `moon-flag` icon family. */
+    MOON_FLAG("moon-flag", "moon_flag"),
+
+    /** The `moon-full` icon family. */
+    MOON_FULL("moon-full", "moon_full"),
+
+    /** The `more-circle` icon family. */
+    MORE_CIRCLE("more-circle", "more_circle"),
+
+    /** The `more-horizontal` icon family. */
+    MORE_HORIZONTAL("more-horizontal", "more_horizontal"),
+
+    /** The `more-vertical` icon family. */
+    MORE_VERTICAL("more-vertical", "more_vertical"),
+
+    /** The `mortar-pestle` icon family. */
+    MORTAR_PESTLE("mortar-pestle", "mortar_pestle"),
+
+    /** The `mortgage` icon family. */
+    MORTGAGE("mortgage", "mortgage"),
+
+    /** The `mountain` icon family. */
+    MOUNTAIN("mountain", "mountain"),
+
+    /** The `mountain-flag` icon family. */
+    MOUNTAIN_FLAG("mountain-flag", "mountain_flag"),
+
+    /** The `mouse` icon family. */
+    MOUSE("mouse", "mouse"),
+
+    /** The `move` icon family. */
+    MOVE("move", "move"),
+
+    /** The `mri-scanner` icon family. */
+    MRI_SCANNER("mri-scanner", "mri_scanner"),
+
+    /** The `mug` icon family. */
+    MUG("mug", "mug"),
+
+    /** The `multimeter` icon family. */
+    MULTIMETER("multimeter", "multimeter"),
+
+    /** The `mushroom` icon family. */
+    MUSHROOM("mushroom", "mushroom"),
+
+    /** The `music` icon family. */
+    MUSIC("music", "music"),
+
+    /** The `music-note` icon family. */
+    MUSIC_NOTE("music-note", "music_note"),
+
+    /** The `music-queue` icon family. */
+    MUSIC_QUEUE("music-queue", "music_queue"),
+
+    /** The `nail-polish` icon family. */
+    NAIL_POLISH("nail-polish", "nail_polish"),
+
+    /** The `navigation` icon family. */
+    NAVIGATION("navigation", "navigation"),
+
+    /** The `necklace` icon family. */
+    NECKLACE("necklace", "necklace"),
+
+    /** The `necktie` icon family. */
+    NECKTIE("necktie", "necktie"),
+
+    /** The `neighborhood` icon family. */
+    NEIGHBORHOOD("neighborhood", "neighborhood"),
+
+    /** The `network` icon family. */
+    NETWORK("network", "network"),
+
+    /** The `network-switch` icon family. */
+    NETWORK_SWITCH("network-switch", "network_switch"),
+
+    /** The `neural-net` icon family. */
+    NEURAL_NET("neural-net", "neural_net"),
+
+    /** The `new-badge` icon family. */
+    NEW_BADGE("new-badge", "new_badge"),
+
+    /** The `news` icon family. */
+    NEWS("news", "news"),
+
+    /** The `nfc` icon family. */
+    NFC("nfc", "nfc"),
+
+    /** The `night-clear` icon family. */
+    NIGHT_CLEAR("night-clear", "night_clear"),
+
+    /** The `no-results` icon family. */
+    NO_RESULTS("no-results", "no_results"),
+
+    /** The `non-smoking` icon family. */
+    NON_SMOKING("non-smoking", "non_smoking"),
+
+    /** The `noodles` icon family. */
+    NOODLES("noodles", "noodles"),
+
+    /** The `notebook` icon family. */
+    NOTEBOOK("notebook", "notebook"),
+
+    /** The `notes` icon family. */
+    NOTES("notes", "notes"),
+
+    /** The `nurse` icon family. */
+    NURSE("nurse", "nurse"),
+
+    /** The `nurse-cap` icon family. */
+    NURSE_CAP("nurse-cap", "nurse_cap"),
+
+    /** The `observatory` icon family. */
+    OBSERVATORY("observatory", "observatory"),
+
+    /** The `offboarding` icon family. */
+    OFFBOARDING("offboarding", "offboarding"),
+
+    /** The `office` icon family. */
+    OFFICE("office", "office"),
+
+    /** The `offline` icon family. */
+    OFFLINE("offline", "offline"),
+
+    /** The `oil-barrel` icon family. */
+    OIL_BARREL("oil-barrel", "oil_barrel"),
+
+    /** The `oil-change` icon family. */
+    OIL_CHANGE("oil-change", "oil_change"),
+
+    /** The `ointment` icon family. */
+    OINTMENT("ointment", "ointment"),
+
+    /** The `onboarding` icon family. */
+    ONBOARDING("onboarding", "onboarding"),
+
+    /** The `online-class` icon family. */
+    ONLINE_CLASS("online-class", "online_class"),
+
+    /** The `online-course` icon family. */
+    ONLINE_COURSE("online-course", "online_course"),
+
+    /** The `online-store` icon family. */
+    ONLINE_STORE("online-store", "online_store"),
+
+    /** The `open-box` icon family. */
+    OPEN_BOX("open-box", "open_box"),
+
+    /** The `openai-logo` icon family. */
+    OPENAI_LOGO("openai-logo", "openai_logo"),
+
+    /** The `option-key` icon family. */
+    OPTION_KEY("option-key", "option_key"),
+
+    /** The `order-cancel` icon family. */
+    ORDER_CANCEL("order-cancel", "order_cancel"),
+
+    /** The `order-packed` icon family. */
+    ORDER_PACKED("order-packed", "order_packed"),
+
+    /** The `order-tracking` icon family. */
+    ORDER_TRACKING("order-tracking", "order_tracking"),
+
+    /** The `org-chart` icon family. */
+    ORG_CHART("org-chart", "org_chart"),
+
+    /** The `orthopedic` icon family. */
+    ORTHOPEDIC("orthopedic", "orthopedic"),
+
+    /** The `otoscope` icon family. */
+    OTOSCOPE("otoscope", "otoscope"),
+
+    /** The `otp` icon family. */
+    OTP("otp", "otp"),
+
+    /** The `outbox` icon family. */
+    OUTBOX("outbox", "outbox"),
+
+    /** The `outdent` icon family. */
+    OUTDENT("outdent", "outdent"),
+
+    /** The `oven-mitt` icon family. */
+    OVEN_MITT("oven-mitt", "oven_mitt"),
+
+    /** The `owner` icon family. */
+    OWNER("owner", "owner"),
+
+    /** The `pacifier` icon family. */
+    PACIFIER("pacifier", "pacifier"),
+
+    /** The `package` icon family. */
+    PACKAGE("package", "package"),
+
+    /** The `page-not-found` icon family. */
+    PAGE_NOT_FOUND("page-not-found", "page_not_found"),
+
+    /** The `paint-brush` icon family. */
+    PAINT_BRUSH("paint-brush", "paint_brush"),
+
+    /** The `paint-bucket` icon family. */
+    PAINT_BUCKET("paint-bucket", "paint_bucket"),
+
+    /** The `paint-palette` icon family. */
+    PAINT_PALETTE("paint-palette", "paint_palette"),
+
+    /** The `paint-roller` icon family. */
+    PAINT_ROLLER("paint-roller", "paint_roller"),
+
+    /** The `pallet` icon family. */
+    PALLET("pallet", "pallet"),
+
+    /** The `pallet-jack` icon family. */
+    PALLET_JACK("pallet-jack", "pallet_jack"),
+
+    /** The `palm-tree` icon family. */
+    PALM_TREE("palm-tree", "palm_tree"),
+
+    /** The `palmistry` icon family. */
+    PALMISTRY("palmistry", "palmistry"),
+
+    /** The `panel-bottom` icon family. */
+    PANEL_BOTTOM("panel-bottom", "panel_bottom"),
+
+    /** The `paragraph` icon family. */
+    PARAGRAPH("paragraph", "paragraph"),
+
+    /** The `parcel` icon family. */
+    PARCEL("parcel", "parcel"),
+
+    /** The `parcel-locker` icon family. */
+    PARCEL_LOCKER("parcel-locker", "parcel_locker"),
+
+    /** The `park-bench` icon family. */
+    PARK_BENCH("park-bench", "park_bench"),
+
+    /** The `parking` icon family. */
+    PARKING("parking", "parking"),
+
+    /** The `parking-meter` icon family. */
+    PARKING_METER("parking-meter", "parking_meter"),
+
+    /** The `party-popper` icon family. */
+    PARTY_POPPER("party-popper", "party_popper"),
+
+    /** The `passport` icon family. */
+    PASSPORT("passport", "passport"),
+
+    /** The `password` icon family. */
+    PASSWORD("password", "password"),
+
+    /** The `password-reset` icon family. */
+    PASSWORD_RESET("password-reset", "password_reset"),
+
+    /** The `patient-chart` icon family. */
+    PATIENT_CHART("patient-chart", "patient_chart"),
+
+    /** The `pause` icon family. */
+    PAUSE("pause", "pause"),
+
+    /** The `pause-circle` icon family. */
+    PAUSE_CIRCLE("pause-circle", "pause_circle"),
+
+    /** The `paw` icon family. */
+    PAW("paw", "paw"),
+
+    /** The `payment-pending` icon family. */
+    PAYMENT_PENDING("payment-pending", "payment_pending"),
+
+    /** The `payment-success` icon family. */
+    PAYMENT_SUCCESS("payment-success", "payment_success"),
+
+    /** The `payroll` icon family. */
+    PAYROLL("payroll", "payroll"),
+
+    /** The `paytm-logo` icon family. */
+    PAYTM_LOGO("paytm-logo", "paytm_logo"),
+
+    /** The `pen-holder` icon family. */
+    PEN_HOLDER("pen-holder", "pen_holder"),
+
+    /** The `pen-line` icon family. */
+    PEN_LINE("pen-line", "pen_line"),
+
+    /** The `pen-tool` icon family. */
+    PEN_TOOL("pen-tool", "pen_tool"),
+
+    /** The `pencil-case` icon family. */
+    PENCIL_CASE("pencil-case", "pencil_case"),
+
+    /** The `pepper-mill` icon family. */
+    PEPPER_MILL("pepper-mill", "pepper_mill"),
+
+    /** The `percent` icon family. */
+    PERCENT("percent", "percent"),
+
+    /** The `percent-circle` icon family. */
+    PERCENT_CIRCLE("percent-circle", "percent_circle"),
+
+    /** The `performance-review` icon family. */
+    PERFORMANCE_REVIEW("performance-review", "performance_review"),
+
+    /** The `perfume` icon family. */
+    PERFUME("perfume", "perfume"),
+
+    /** The `period-tracker` icon family. */
+    PERIOD_TRACKER("period-tracker", "period_tracker"),
+
+    /** The `perplexity-logo` icon family. */
+    PERPLEXITY_LOGO("perplexity-logo", "perplexity_logo"),
+
+    /** The `pet` icon family. */
+    PET("pet", "pet"),
+
+    /** The `pet-bowl` icon family. */
+    PET_BOWL("pet-bowl", "pet_bowl"),
+
+    /** The `pet-carrier` icon family. */
+    PET_CARRIER("pet-carrier", "pet_carrier"),
+
+    /** The `pet-collar` icon family. */
+    PET_COLLAR("pet-collar", "pet_collar"),
+
+    /** The `pet-food-bag` icon family. */
+    PET_FOOD_BAG("pet-food-bag", "pet_food_bag"),
+
+    /** The `pet-friendly` icon family. */
+    PET_FRIENDLY("pet-friendly", "pet_friendly"),
+
+    /** The `petri-dish` icon family. */
+    PETRI_DISH("petri-dish", "petri_dish"),
+
+    /** The `phishing` icon family. */
+    PHISHING("phishing", "phishing"),
+
+    /** The `phone` icon family. */
+    PHONE("phone", "phone"),
+
+    /** The `phone-call` icon family. */
+    PHONE_CALL("phone-call", "phone_call"),
+
+    /** The `phone-check` icon family. */
+    PHONE_CHECK("phone-check", "phone_check"),
+
+    /** The `phone-clock` icon family. */
+    PHONE_CLOCK("phone-clock", "phone_clock"),
+
+    /** The `phone-download` icon family. */
+    PHONE_DOWNLOAD("phone-download", "phone_download"),
+
+    /** The `phone-incoming` icon family. */
+    PHONE_INCOMING("phone-incoming", "phone_incoming"),
+
+    /** The `phone-lock` icon family. */
+    PHONE_LOCK("phone-lock", "phone_lock"),
+
+    /** The `phone-off` icon family. */
+    PHONE_OFF("phone-off", "phone_off"),
+
+    /** The `phone-outgoing` icon family. */
+    PHONE_OUTGOING("phone-outgoing", "phone_outgoing"),
+
+    /** The `phone-share` icon family. */
+    PHONE_SHARE("phone-share", "phone_share"),
+
+    /** The `phone-upload` icon family. */
+    PHONE_UPLOAD("phone-upload", "phone_upload"),
+
+    /** The `phone-x` icon family. */
+    PHONE_X("phone-x", "phone_x"),
+
+    /** The `phonepe-logo` icon family. */
+    PHONEPE_LOGO("phonepe-logo", "phonepe_logo"),
+
+    /** The `photo-album` icon family. */
+    PHOTO_ALBUM("photo-album", "photo_album"),
+
+    /** The `photo-check` icon family. */
+    PHOTO_CHECK("photo-check", "photo_check"),
+
+    /** The `photo-heart` icon family. */
+    PHOTO_HEART("photo-heart", "photo_heart"),
+
+    /** The `photo-lock` icon family. */
+    PHOTO_LOCK("photo-lock", "photo_lock"),
+
+    /** The `photo-share` icon family. */
+    PHOTO_SHARE("photo-share", "photo_share"),
+
+    /** The `photo-star` icon family. */
+    PHOTO_STAR("photo-star", "photo_star"),
+
+    /** The `piano` icon family. */
+    PIANO("piano", "piano"),
+
+    /** The `pickup-truck` icon family. */
+    PICKUP_TRUCK("pickup-truck", "pickup_truck"),
+
+    /** The `picture-in-picture` icon family. */
+    PICTURE_IN_PICTURE("picture-in-picture", "picture_in_picture"),
+
+    /** The `pig` icon family. */
+    PIG("pig", "pig"),
+
+    /** The `piggy-bank` icon family. */
+    PIGGY_BANK("piggy-bank", "piggy_bank"),
+
+    /** The `pill` icon family. */
+    PILL("pill", "pill"),
+
+    /** The `pill-bottle` icon family. */
+    PILL_BOTTLE("pill-bottle", "pill_bottle"),
+
+    /** The `pill-organizer` icon family. */
+    PILL_ORGANIZER("pill-organizer", "pill_organizer"),
+
+    /** The `pin` icon family. */
+    PIN("pin", "pin"),
+
+    /** The `pin-post` icon family. */
+    PIN_POST("pin-post", "pin_post"),
+
+    /** The `pine-tree` icon family. */
+    PINE_TREE("pine-tree", "pine_tree"),
+
+    /** The `pinned-message` icon family. */
+    PINNED_MESSAGE("pinned-message", "pinned_message"),
+
+    /** The `pinterest-logo` icon family. */
+    PINTEREST_LOGO("pinterest-logo", "pinterest_logo"),
+
+    /** The `pipeline` icon family. */
+    PIPELINE("pipeline", "pipeline"),
+
+    /** The `pipette` icon family. */
+    PIPETTE("pipette", "pipette"),
+
+    /** The `pitchfork` icon family. */
+    PITCHFORK("pitchfork", "pitchfork"),
+
+    /** The `pizza` icon family. */
+    PIZZA("pizza", "pizza"),
+
+    /** The `planet` icon family. */
+    PLANET("planet", "planet"),
+
+    /** The `plant-pot` icon family. */
+    PLANT_POT("plant-pot", "plant_pot"),
+
+    /** The `plaster` icon family. */
+    PLASTER("plaster", "plaster"),
+
+    /** The `play` icon family. */
+    PLAY("play", "play"),
+
+    /** The `play-circle` icon family. */
+    PLAY_CIRCLE("play-circle", "play_circle"),
+
+    /** The `playing-cards` icon family. */
+    PLAYING_CARDS("playing-cards", "playing_cards"),
+
+    /** The `playlist` icon family. */
+    PLAYLIST("playlist", "playlist"),
+
+    /** The `playstore-logo` icon family. */
+    PLAYSTORE_LOGO("playstore-logo", "playstore_logo"),
+
+    /** The `pliers` icon family. */
+    PLIERS("pliers", "pliers"),
+
+    /** The `plus` icon family. */
     PLUS("plus", "plus"),
 
-    /** The `shield` Tier 1 icon family. */
+    /** The `plus-circle` icon family. */
+    PLUS_CIRCLE("plus-circle", "plus_circle"),
+
+    /** The `plus-minus` icon family. */
+    PLUS_MINUS("plus-minus", "plus_minus"),
+
+    /** The `plus-square` icon family. */
+    PLUS_SQUARE("plus-square", "plus_square"),
+
+    /** The `pocket-watch` icon family. */
+    POCKET_WATCH("pocket-watch", "pocket_watch"),
+
+    /** The `podcast` icon family. */
+    PODCAST("podcast", "podcast"),
+
+    /** The `podium` icon family. */
+    PODIUM("podium", "podium"),
+
+    /** The `police-badge` icon family. */
+    POLICE_BADGE("police-badge", "police_badge"),
+
+    /** The `polygon-tool` icon family. */
+    POLYGON_TOOL("polygon-tool", "polygon_tool"),
+
+    /** The `popcorn` icon family. */
+    POPCORN("popcorn", "popcorn"),
+
+    /** The `popsicle` icon family. */
+    POPSICLE("popsicle", "popsicle"),
+
+    /** The `portfolio` icon family. */
+    PORTFOLIO("portfolio", "portfolio"),
+
+    /** The `pos` icon family. */
+    POS("pos", "pos"),
+
+    /** The `postcard` icon family. */
+    POSTCARD("postcard", "postcard"),
+
+    /** The `power` icon family. */
+    POWER("power", "power"),
+
+    /** The `power-bank` icon family. */
+    POWER_BANK("power-bank", "power_bank"),
+
+    /** The `power-drill` icon family. */
+    POWER_DRILL("power-drill", "power_drill"),
+
+    /** The `power-inverter` icon family. */
+    POWER_INVERTER("power-inverter", "power_inverter"),
+
+    /** The `power-plug` icon family. */
+    POWER_PLUG("power-plug", "power_plug"),
+
+    /** The `power-pylon` icon family. */
+    POWER_PYLON("power-pylon", "power_pylon"),
+
+    /** The `power-socket` icon family. */
+    POWER_SOCKET("power-socket", "power_socket"),
+
+    /** The `prayer-beads` icon family. */
+    PRAYER_BEADS("prayer-beads", "prayer_beads"),
+
+    /** The `pre-order` icon family. */
+    PRE_ORDER("pre-order", "pre_order"),
+
+    /** The `pregnancy-test` icon family. */
+    PREGNANCY_TEST("pregnancy-test", "pregnancy_test"),
+
+    /** The `prescription` icon family. */
+    PRESCRIPTION("prescription", "prescription"),
+
+    /** The `presentation` icon family. */
+    PRESENTATION("presentation", "presentation"),
+
+    /** The `pressure-cooker` icon family. */
+    PRESSURE_COOKER("pressure-cooker", "pressure_cooker"),
+
+    /** The `price-drop` icon family. */
+    PRICE_DROP("price-drop", "price_drop"),
+
+    /** The `price-rise` icon family. */
+    PRICE_RISE("price-rise", "price_rise"),
+
+    /** The `price-tag` icon family. */
+    PRICE_TAG("price-tag", "price_tag"),
+
+    /** The `print` icon family. */
+    PRINT("print", "print"),
+
+    /** The `printer-3d` icon family. */
+    PRINTER_3D("printer-3d", "printer_3d"),
+
+    /** The `prism` icon family. */
+    PRISM("prism", "prism"),
+
+    /** The `privacy` icon family. */
+    PRIVACY("privacy", "privacy"),
+
+    /** The `privacy-policy` icon family. */
+    PRIVACY_POLICY("privacy-policy", "privacy_policy"),
+
+    /** The `pro-badge` icon family. */
+    PRO_BADGE("pro-badge", "pro_badge"),
+
+    /** The `product-return` icon family. */
+    PRODUCT_RETURN("product-return", "product_return"),
+
+    /** The `product-review` icon family. */
+    PRODUCT_REVIEW("product-review", "product_review"),
+
+    /** The `project-showcase` icon family. */
+    PROJECT_SHOWCASE("project-showcase", "project_showcase"),
+
+    /** The `projector` icon family. */
+    PROJECTOR("projector", "projector"),
+
+    /** The `promotion` icon family. */
+    PROMOTION("promotion", "promotion"),
+
+    /** The `property-location` icon family. */
+    PROPERTY_LOCATION("property-location", "property_location"),
+
+    /** The `property-search` icon family. */
+    PROPERTY_SEARCH("property-search", "property_search"),
+
+    /** The `property-value` icon family. */
+    PROPERTY_VALUE("property-value", "property_value"),
+
+    /** The `protein-shaker` icon family. */
+    PROTEIN_SHAKER("protein-shaker", "protein_shaker"),
+
+    /** The `protractor` icon family. */
+    PROTRACTOR("protractor", "protractor"),
+
+    /** The `pull-request` icon family. */
+    PULL_REQUEST("pull-request", "pull_request"),
+
+    /** The `pulse-oximeter` icon family. */
+    PULSE_OXIMETER("pulse-oximeter", "pulse_oximeter"),
+
+    /** The `pumpkin` icon family. */
+    PUMPKIN("pumpkin", "pumpkin"),
+
+    /** The `punching-bag` icon family. */
+    PUNCHING_BAG("punching-bag", "punching_bag"),
+
+    /** The `puzzle` icon family. */
+    PUZZLE("puzzle", "puzzle"),
+
+    /** The `qr-code` icon family. */
+    QR_CODE("qr-code", "qr_code"),
+
+    /** The `qr-pay` icon family. */
+    QR_PAY("qr-pay", "qr_pay"),
+
+    /** The `qr-scan` icon family. */
+    QR_SCAN("qr-scan", "qr_scan"),
+
+    /** The `queue-line` icon family. */
+    QUEUE_LINE("queue-line", "queue_line"),
+
+    /** The `quick-buy` icon family. */
+    QUICK_BUY("quick-buy", "quick_buy"),
+
+    /** The `quiz` icon family. */
+    QUIZ("quiz", "quiz"),
+
+    /** The `quote` icon family. */
+    QUOTE("quote", "quote"),
+
+    /** The `quote-block` icon family. */
+    QUOTE_BLOCK("quote-block", "quote_block"),
+
+    /** The `rabbit` icon family. */
+    RABBIT("rabbit", "rabbit"),
+
+    /** The `radio` icon family. */
+    RADIO("radio", "radio"),
+
+    /** The `radio-tower` icon family. */
+    RADIO_TOWER("radio-tower", "radio_tower"),
+
+    /** The `rain` icon family. */
+    RAIN("rain", "rain"),
+
+    /** The `rainbow` icon family. */
+    RAINBOW("rainbow", "rainbow"),
+
+    /** The `raindrops` icon family. */
+    RAINDROPS("raindrops", "raindrops"),
+
+    /** The `rake` icon family. */
+    RAKE("rake", "rake"),
+
+    /** The `ram-memory` icon family. */
+    RAM_MEMORY("ram-memory", "ram_memory"),
+
+    /** The `rapid-test` icon family. */
+    RAPID_TEST("rapid-test", "rapid_test"),
+
+    /** The `rate-app` icon family. */
+    RATE_APP("rate-app", "rate_app"),
+
+    /** The `razor` icon family. */
+    RAZOR("razor", "razor"),
+
+    /** The `reading-glasses` icon family. */
+    READING_GLASSES("reading-glasses", "reading_glasses"),
+
+    /** The `receipt` icon family. */
+    RECEIPT("receipt", "receipt"),
+
+    /** The `receipt-amount` icon family. */
+    RECEIPT_AMOUNT("receipt-amount", "receipt_amount"),
+
+    /** The `receipt-check` icon family. */
+    RECEIPT_CHECK("receipt-check", "receipt_check"),
+
+    /** The `receipt-clock` icon family. */
+    RECEIPT_CLOCK("receipt-clock", "receipt_clock"),
+
+    /** The `receipt-search` icon family. */
+    RECEIPT_SEARCH("receipt-search", "receipt_search"),
+
+    /** The `receipt-void` icon family. */
+    RECEIPT_VOID("receipt-void", "receipt_void"),
+
+    /** The `reception-bell` icon family. */
+    RECEPTION_BELL("reception-bell", "reception_bell"),
+
+    /** The `record` icon family. */
+    RECORD("record", "record"),
+
+    /** The `rectangle-tool` icon family. */
+    RECTANGLE_TOOL("rectangle-tool", "rectangle_tool"),
+
+    /** The `reddit-logo` icon family. */
+    REDDIT_LOGO("reddit-logo", "reddit_logo"),
+
+    /** The `redo` icon family. */
+    REDO("redo", "redo"),
+
+    /** The `reels` icon family. */
+    REELS("reels", "reels"),
+
+    /** The `refresh` icon family. */
+    REFRESH("refresh", "refresh"),
+
+    /** The `refrigerator` icon family. */
+    REFRIGERATOR("refrigerator", "refrigerator"),
+
+    /** The `refund` icon family. */
+    REFUND("refund", "refund"),
+
+    /** The `regex` icon family. */
+    REGEX("regex", "regex"),
+
+    /** The `region` icon family. */
+    REGION("region", "region"),
+
+    /** The `reminder-add` icon family. */
+    REMINDER_ADD("reminder-add", "reminder_add"),
+
+    /** The `remote-work` icon family. */
+    REMOTE_WORK("remote-work", "remote_work"),
+
+    /** The `rental` icon family. */
+    RENTAL("rental", "rental"),
+
+    /** The `repeat` icon family. */
+    REPEAT("repeat", "repeat"),
+
+    /** The `repeat-one` icon family. */
+    REPEAT_ONE("repeat-one", "repeat_one"),
+
+    /** The `reply` icon family. */
+    REPLY("reply", "reply"),
+
+    /** The `reply-all` icon family. */
+    REPLY_ALL("reply-all", "reply_all"),
+
+    /** The `report-bug` icon family. */
+    REPORT_BUG("report-bug", "report_bug"),
+
+    /** The `report-card` icon family. */
+    REPORT_CARD("report-card", "report_card"),
+
+    /** The `report-content` icon family. */
+    REPORT_CONTENT("report-content", "report_content"),
+
+    /** The `reserved-table` icon family. */
+    RESERVED_TABLE("reserved-table", "reserved_table"),
+
+    /** The `resize-horizontal` icon family. */
+    RESIZE_HORIZONTAL("resize-horizontal", "resize_horizontal"),
+
+    /** The `resize-vertical` icon family. */
+    RESIZE_VERTICAL("resize-vertical", "resize_vertical"),
+
+    /** The `responsive` icon family. */
+    RESPONSIVE("responsive", "responsive"),
+
+    /** The `restaurant` icon family. */
+    RESTAURANT("restaurant", "restaurant"),
+
+    /** The `restore` icon family. */
+    RESTORE("restore", "restore"),
+
+    /** The `resume` icon family. */
+    RESUME("resume", "resume"),
+
+    /** The `return-box` icon family. */
+    RETURN_BOX("return-box", "return_box"),
+
+    /** The `reviewed` icon family. */
+    REVIEWED("reviewed", "reviewed"),
+
+    /** The `rewind` icon family. */
+    REWIND("rewind", "rewind"),
+
+    /** The `rewind-10` icon family. */
+    REWIND_10("rewind-10", "rewind_10"),
+
+    /** The `rice-bowl` icon family. */
+    RICE_BOWL("rice-bowl", "rice_bowl"),
+
+    /** The `rice-cooker` icon family. */
+    RICE_COOKER("rice-cooker", "rice_cooker"),
+
+    /** The `rickshaw` icon family. */
+    RICKSHAW("rickshaw", "rickshaw"),
+
+    /** The `ring` icon family. */
+    RING("ring", "ring"),
+
+    /** The `road` icon family. */
+    ROAD("road", "road"),
+
+    /** The `road-barrier` icon family. */
+    ROAD_BARRIER("road-barrier", "road_barrier"),
+
+    /** The `rocket` icon family. */
+    ROCKET("rocket", "rocket"),
+
+    /** The `role-admin` icon family. */
+    ROLE_ADMIN("role-admin", "role_admin"),
+
+    /** The `roller-skate` icon family. */
+    ROLLER_SKATE("roller-skate", "roller_skate"),
+
+    /** The `rolling-pin` icon family. */
+    ROLLING_PIN("rolling-pin", "rolling_pin"),
+
+    /** The `room-service` icon family. */
+    ROOM_SERVICE("room-service", "room_service"),
+
+    /** The `root-canal` icon family. */
+    ROOT_CANAL("root-canal", "root_canal"),
+
+    /** The `rotate-left` icon family. */
+    ROTATE_LEFT("rotate-left", "rotate_left"),
+
+    /** The `rotate-right` icon family. */
+    ROTATE_RIGHT("rotate-right", "rotate_right"),
+
+    /** The `route` icon family. */
+    ROUTE("route", "route"),
+
+    /** The `router` icon family. */
+    ROUTER("router", "router"),
+
+    /** The `rows` icon family. */
+    ROWS("rows", "rows"),
+
+    /** The `rss-feed` icon family. */
+    RSS_FEED("rss-feed", "rss_feed"),
+
+    /** The `rugby-ball` icon family. */
+    RUGBY_BALL("rugby-ball", "rugby_ball"),
+
+    /** The `ruler` icon family. */
+    RULER("ruler", "ruler"),
+
+    /** The `ruler-guide` icon family. */
+    RULER_GUIDE("ruler-guide", "ruler_guide"),
+
+    /** The `running-shoe` icon family. */
+    RUNNING_SHOE("running-shoe", "running_shoe"),
+
+    /** The `rupay-logo` icon family. */
+    RUPAY_LOGO("rupay-logo", "rupay_logo"),
+
+    /** The `safe` icon family. */
+    SAFE("safe", "safe"),
+
+    /** The `safe-box` icon family. */
+    SAFE_BOX("safe-box", "safe_box"),
+
+    /** The `sailboat` icon family. */
+    SAILBOAT("sailboat", "sailboat"),
+
+    /** The `salad` icon family. */
+    SALAD("salad", "salad"),
+
+    /** The `sale-badge` icon family. */
+    SALE_BADGE("sale-badge", "sale_badge"),
+
+    /** The `salt-shaker` icon family. */
+    SALT_SHAKER("salt-shaker", "salt_shaker"),
+
+    /** The `sandcastle` icon family. */
+    SANDCASTLE("sandcastle", "sandcastle"),
+
+    /** The `sanitary-pad` icon family. */
+    SANITARY_PAD("sanitary-pad", "sanitary_pad"),
+
+    /** The `sanitizer` icon family. */
+    SANITIZER("sanitizer", "sanitizer"),
+
+    /** The `sass-logo` icon family. */
+    SASS_LOGO("sass-logo", "sass_logo"),
+
+    /** The `satellite-dish` icon family. */
+    SATELLITE_DISH("satellite-dish", "satellite_dish"),
+
+    /** The `saturation` icon family. */
+    SATURATION("saturation", "saturation"),
+
+    /** The `sauna` icon family. */
+    SAUNA("sauna", "sauna"),
+
+    /** The `save` icon family. */
+    SAVE("save", "save"),
+
+    /** The `saved-property` icon family. */
+    SAVED_PROPERTY("saved-property", "saved_property"),
+
+    /** The `savings-jar` icon family. */
+    SAVINGS_JAR("savings-jar", "savings_jar"),
+
+    /** The `scales-justice` icon family. */
+    SCALES_JUSTICE("scales-justice", "scales_justice"),
+
+    /** The `scalpel` icon family. */
+    SCALPEL("scalpel", "scalpel"),
+
+    /** The `scan` icon family. */
+    SCAN("scan", "scan"),
+
+    /** The `scan-document` icon family. */
+    SCAN_DOCUMENT("scan-document", "scan_document"),
+
+    /** The `scan-pay` icon family. */
+    SCAN_PAY("scan-pay", "scan_pay"),
+
+    /** The `scatter-plot` icon family. */
+    SCATTER_PLOT("scatter-plot", "scatter_plot"),
+
+    /** The `schedule` icon family. */
+    SCHEDULE("schedule", "schedule"),
+
+    /** The `schedule-post` icon family. */
+    SCHEDULE_POST("schedule-post", "schedule_post"),
+
+    /** The `scholarship` icon family. */
+    SCHOLARSHIP("scholarship", "scholarship"),
+
+    /** The `school` icon family. */
+    SCHOOL("school", "school"),
+
+    /** The `science-flask` icon family. */
+    SCIENCE_FLASK("science-flask", "science_flask"),
+
+    /** The `scooter` icon family. */
+    SCOOTER("scooter", "scooter"),
+
+    /** The `scoreboard` icon family. */
+    SCOREBOARD("scoreboard", "scoreboard"),
+
+    /** The `scratching-post` icon family. */
+    SCRATCHING_POST("scratching-post", "scratching_post"),
+
+    /** The `screen-reader` icon family. */
+    SCREEN_READER("screen-reader", "screen_reader"),
+
+    /** The `screen-share` icon family. */
+    SCREEN_SHARE("screen-share", "screen_share"),
+
+    /** The `screw` icon family. */
+    SCREW("screw", "screw"),
+
+    /** The `screwdriver` icon family. */
+    SCREWDRIVER("screwdriver", "screwdriver"),
+
+    /** The `scroll` icon family. */
+    SCROLL("scroll", "scroll"),
+
+    /** The `scuba-mask` icon family. */
+    SCUBA_MASK("scuba-mask", "scuba_mask"),
+
+    /** The `sd-card` icon family. */
+    SD_CARD("sd-card", "sd_card"),
+
+    /** The `seafood` icon family. */
+    SEAFOOD("seafood", "seafood"),
+
+    /** The `search` icon family. */
+    SEARCH("search", "search"),
+
+    /** The `search-check` icon family. */
+    SEARCH_CHECK("search-check", "search_check"),
+
+    /** The `search-x` icon family. */
+    SEARCH_X("search-x", "search_x"),
+
+    /** The `seashell` icon family. */
+    SEASHELL("seashell", "seashell"),
+
+    /** The `seatbelt` icon family. */
+    SEATBELT("seatbelt", "seatbelt"),
+
+    /** The `secure-chat` icon family. */
+    SECURE_CHAT("secure-chat", "secure_chat"),
+
+    /** The `secure-lock` icon family. */
+    SECURE_LOCK("secure-lock", "secure_lock"),
+
+    /** The `secure-payment` icon family. */
+    SECURE_PAYMENT("secure-payment", "secure_payment"),
+
+    /** The `sedan` icon family. */
+    SEDAN("sedan", "sedan"),
+
+    /** The `seed-bag` icon family. */
+    SEED_BAG("seed-bag", "seed_bag"),
+
+    /** The `select` icon family. */
+    SELECT("select", "select"),
+
+    /** The `send` icon family. */
+    SEND("send", "send"),
+
+    /** The `send-back` icon family. */
+    SEND_BACK("send-back", "send_back"),
+
+    /** The `send-message` icon family. */
+    SEND_MESSAGE("send-message", "send_message"),
+
+    /** The `server` icon family. */
+    SERVER("server", "server"),
+
+    /** The `server-alert` icon family. */
+    SERVER_ALERT("server-alert", "server_alert"),
+
+    /** The `server-check` icon family. */
+    SERVER_CHECK("server-check", "server_check"),
+
+    /** The `server-clock` icon family. */
+    SERVER_CLOCK("server-clock", "server_clock"),
+
+    /** The `server-download` icon family. */
+    SERVER_DOWNLOAD("server-download", "server_download"),
+
+    /** The `server-error` icon family. */
+    SERVER_ERROR("server-error", "server_error"),
+
+    /** The `server-lock` icon family. */
+    SERVER_LOCK("server-lock", "server_lock"),
+
+    /** The `server-off` icon family. */
+    SERVER_OFF("server-off", "server_off"),
+
+    /** The `server-plus` icon family. */
+    SERVER_PLUS("server-plus", "server_plus"),
+
+    /** The `server-rack` icon family. */
+    SERVER_RACK("server-rack", "server_rack"),
+
+    /** The `server-sync` icon family. */
+    SERVER_SYNC("server-sync", "server_sync"),
+
+    /** The `server-upload` icon family. */
+    SERVER_UPLOAD("server-upload", "server_upload"),
+
+    /** The `session-expired` icon family. */
+    SESSION_EXPIRED("session-expired", "session_expired"),
+
+    /** The `set-square` icon family. */
+    SET_SQUARE("set-square", "set_square"),
+
+    /** The `settings` icon family. */
+    SETTINGS("settings", "settings"),
+
+    /** The `sewing-button` icon family. */
+    SEWING_BUTTON("sewing-button", "sewing_button"),
+
+    /** The `shape-cone` icon family. */
+    SHAPE_CONE("shape-cone", "shape_cone"),
+
+    /** The `shape-pyramid` icon family. */
+    SHAPE_PYRAMID("shape-pyramid", "shape_pyramid"),
+
+    /** The `shape-sphere` icon family. */
+    SHAPE_SPHERE("shape-sphere", "shape_sphere"),
+
+    /** The `share` icon family. */
+    SHARE("share", "share"),
+
+    /** The `shared-folder` icon family. */
+    SHARED_FOLDER("shared-folder", "shared_folder"),
+
+    /** The `shark` icon family. */
+    SHARK("shark", "shark"),
+
+    /** The `shield` icon family. */
     SHIELD("shield", "shield"),
 
-    /** The `shield-check` Tier 1 icon family. */
-    SHIELD_CHECK("shield-check", "shield_check"),
+    /** The `shield-alert` icon family. */
+    SHIELD_ALERT("shield-alert", "shield_alert"),
 
-    /** The `sliders-horizontal` Tier 1 icon family. */
-    SLIDERS_HORIZONTAL("sliders-horizontal", "sliders_horizontal"),
+    /** The `shield-clock` icon family. */
+    SHIELD_CLOCK("shield-clock", "shield_clock"),
 
-    /** The `trash` Tier 1 icon family. */
+    /** The `shield-off` icon family. */
+    SHIELD_OFF("shield-off", "shield_off"),
+
+    /** The `shield-search` icon family. */
+    SHIELD_SEARCH("shield-search", "shield_search"),
+
+    /** The `shield-star` icon family. */
+    SHIELD_STAR("shield-star", "shield_star"),
+
+    /** The `shield-x` icon family. */
+    SHIELD_X("shield-x", "shield_x"),
+
+    /** The `shift-key` icon family. */
+    SHIFT_KEY("shift-key", "shift_key"),
+
+    /** The `shift-schedule` icon family. */
+    SHIFT_SCHEDULE("shift-schedule", "shift_schedule"),
+
+    /** The `ship-wheel` icon family. */
+    SHIP_WHEEL("ship-wheel", "ship_wheel"),
+
+    /** The `shipping-container` icon family. */
+    SHIPPING_CONTAINER("shipping-container", "shipping_container"),
+
+    /** The `shipping-label` icon family. */
+    SHIPPING_LABEL("shipping-label", "shipping_label"),
+
+    /** The `shoe-rack` icon family. */
+    SHOE_RACK("shoe-rack", "shoe_rack"),
+
+    /** The `shopping-bag` icon family. */
+    SHOPPING_BAG("shopping-bag", "shopping_bag"),
+
+    /** The `shovel` icon family. */
+    SHOVEL("shovel", "shovel"),
+
+    /** The `shower-head` icon family. */
+    SHOWER_HEAD("shower-head", "shower_head"),
+
+    /** The `shredder` icon family. */
+    SHREDDER("shredder", "shredder"),
+
+    /** The `shuffle` icon family. */
+    SHUFFLE("shuffle", "shuffle"),
+
+    /** The `shuttlecock` icon family. */
+    SHUTTLECOCK("shuttlecock", "shuttlecock"),
+
+    /** The `sidebar` icon family. */
+    SIDEBAR("sidebar", "sidebar"),
+
+    /** The `sidebar-right` icon family. */
+    SIDEBAR_RIGHT("sidebar-right", "sidebar_right"),
+
+    /** The `signal` icon family. */
+    SIGNAL("signal", "signal"),
+
+    /** The `signal-logo` icon family. */
+    SIGNAL_LOGO("signal-logo", "signal_logo"),
+
+    /** The `signal-medium` icon family. */
+    SIGNAL_MEDIUM("signal-medium", "signal_medium"),
+
+    /** The `signal-weak` icon family. */
+    SIGNAL_WEAK("signal-weak", "signal_weak"),
+
+    /** The `signpost` icon family. */
+    SIGNPOST("signpost", "signpost"),
+
+    /** The `silo` icon family. */
+    SILO("silo", "silo"),
+
+    /** The `sim-card` icon family. */
+    SIM_CARD("sim-card", "sim_card"),
+
+    /** The `siren` icon family. */
+    SIREN("siren", "siren"),
+
+    /** The `size-guide` icon family. */
+    SIZE_GUIDE("size-guide", "size_guide"),
+
+    /** The `skateboard` icon family. */
+    SKATEBOARD("skateboard", "skateboard"),
+
+    /** The `skip-back` icon family. */
+    SKIP_BACK("skip-back", "skip_back"),
+
+    /** The `skip-forward` icon family. */
+    SKIP_FORWARD("skip-forward", "skip_forward"),
+
+    /** The `skyscraper` icon family. */
+    SKYSCRAPER("skyscraper", "skyscraper"),
+
+    /** The `slack-logo` icon family. */
+    SLACK_LOGO("slack-logo", "slack_logo"),
+
+    /** The `slatico-logo` icon family. */
+    SLATICO_LOGO("slatico-logo", "slatico_logo"),
+
+    /** The `slaticoicon-logo` icon family. */
+    SLATICOICON_LOGO("slaticoicon-logo", "slaticoicon_logo"),
+
+    /** The `sled` icon family. */
+    SLED("sled", "sled"),
+
+    /** The `sleep` icon family. */
+    SLEEP("sleep", "sleep"),
+
+    /** The `sleep-tracker` icon family. */
+    SLEEP_TRACKER("sleep-tracker", "sleep_tracker"),
+
+    /** The `sliders` icon family. */
+    SLIDERS("sliders", "sliders"),
+
+    /** The `slideshow` icon family. */
+    SLIDESHOW("slideshow", "slideshow"),
+
+    /** The `smart-home` icon family. */
+    SMART_HOME("smart-home", "smart_home"),
+
+    /** The `smart-speaker` icon family. */
+    SMART_SPEAKER("smart-speaker", "smart_speaker"),
+
+    /** The `smartphone` icon family. */
+    SMARTPHONE("smartphone", "smartphone"),
+
+    /** The `smartwatch` icon family. */
+    SMARTWATCH("smartwatch", "smartwatch"),
+
+    /** The `smoke-detector` icon family. */
+    SMOKE_DETECTOR("smoke-detector", "smoke_detector"),
+
+    /** The `smoking-area` icon family. */
+    SMOKING_AREA("smoking-area", "smoking_area"),
+
+    /** The `snapchat-logo` icon family. */
+    SNAPCHAT_LOGO("snapchat-logo", "snapchat_logo"),
+
+    /** The `sneaker` icon family. */
+    SNEAKER("sneaker", "sneaker"),
+
+    /** The `snow-globe` icon family. */
+    SNOW_GLOBE("snow-globe", "snow_globe"),
+
+    /** The `snowflake` icon family. */
+    SNOWFLAKE("snowflake", "snowflake"),
+
+    /** The `snowman` icon family. */
+    SNOWMAN("snowman", "snowman"),
+
+    /** The `soap-bar` icon family. */
+    SOAP_BAR("soap-bar", "soap_bar"),
+
+    /** The `social-share` icon family. */
+    SOCIAL_SHARE("social-share", "social_share"),
+
+    /** The `sock` icon family. */
+    SOCK("sock", "sock"),
+
+    /** The `soda-can` icon family. */
+    SODA_CAN("soda-can", "soda_can"),
+
+    /** The `sofa` icon family. */
+    SOFA("sofa", "sofa"),
+
+    /** The `solar-panel` icon family. */
+    SOLAR_PANEL("solar-panel", "solar_panel"),
+
+    /** The `sold-sign` icon family. */
+    SOLD_SIGN("sold-sign", "sold_sign"),
+
+    /** The `sort` icon family. */
+    SORT("sort", "sort"),
+
+    /** The `sort-ascending` icon family. */
+    SORT_ASCENDING("sort-ascending", "sort_ascending"),
+
+    /** The `sort-descending` icon family. */
+    SORT_DESCENDING("sort-descending", "sort_descending"),
+
+    /** The `spa` icon family. */
+    SPA("spa", "spa"),
+
+    /** The `space-bar` icon family. */
+    SPACE_BAR("space-bar", "space_bar"),
+
+    /** The `space-heater` icon family. */
+    SPACE_HEATER("space-heater", "space_heater"),
+
+    /** The `space-station` icon family. */
+    SPACE_STATION("space-station", "space_station"),
+
+    /** The `spam` icon family. */
+    SPAM("spam", "spam"),
+
+    /** The `spark-plug` icon family. */
+    SPARK_PLUG("spark-plug", "spark_plug"),
+
+    /** The `spatula` icon family. */
+    SPATULA("spatula", "spatula"),
+
+    /** The `speaker` icon family. */
+    SPEAKER("speaker", "speaker"),
+
+    /** The `speed-limit` icon family. */
+    SPEED_LIMIT("speed-limit", "speed_limit"),
+
+    /** The `speedometer` icon family. */
+    SPEEDOMETER("speedometer", "speedometer"),
+
+    /** The `spinning-top` icon family. */
+    SPINNING_TOP("spinning-top", "spinning_top"),
+
+    /** The `spirit-level` icon family. */
+    SPIRIT_LEVEL("spirit-level", "spirit_level"),
+
+    /** The `split-bill` icon family. */
+    SPLIT_BILL("split-bill", "split_bill"),
+
+    /** The `sports-field` icon family. */
+    SPORTS_FIELD("sports-field", "sports_field"),
+
+    /** The `spotify-logo` icon family. */
+    SPOTIFY_LOGO("spotify-logo", "spotify_logo"),
+
+    /** The `spray-bottle` icon family. */
+    SPRAY_BOTTLE("spray-bottle", "spray_bottle"),
+
+    /** The `spreadsheet` icon family. */
+    SPREADSHEET("spreadsheet", "spreadsheet"),
+
+    /** The `sprinkler` icon family. */
+    SPRINKLER("sprinkler", "sprinkler"),
+
+    /** The `sprout` icon family. */
+    SPROUT("sprout", "sprout"),
+
+    /** The `square-minus` icon family. */
+    SQUARE_MINUS("square-minus", "square_minus"),
+
+    /** The `square-x` icon family. */
+    SQUARE_X("square-x", "square_x"),
+
+    /** The `stadium` icon family. */
+    STADIUM("stadium", "stadium"),
+
+    /** The `stairs` icon family. */
+    STAIRS("stairs", "stairs"),
+
+    /** The `stamp` icon family. */
+    STAMP("stamp", "stamp"),
+
+    /** The `star` icon family. */
+    STAR("star", "star"),
+
+    /** The `star-off` icon family. */
+    STAR_OFF("star-off", "star_off"),
+
+    /** The `starfish` icon family. */
+    STARFISH("starfish", "starfish"),
+
+    /** The `stars` icon family. */
+    STARS("stars", "stars"),
+
+    /** The `steering-wheel` icon family. */
+    STEERING_WHEEL("steering-wheel", "steering_wheel"),
+
+    /** The `step-goal` icon family. */
+    STEP_GOAL("step-goal", "step_goal"),
+
+    /** The `stethoscope` icon family. */
+    STETHOSCOPE("stethoscope", "stethoscope"),
+
+    /** The `sticky-note` icon family. */
+    STICKY_NOTE("sticky-note", "sticky_note"),
+
+    /** The `stock-chart` icon family. */
+    STOCK_CHART("stock-chart", "stock_chart"),
+
+    /** The `stomach` icon family. */
+    STOMACH("stomach", "stomach"),
+
+    /** The `stop` icon family. */
+    STOP("stop", "stop"),
+
+    /** The `stop-circle` icon family. */
+    STOP_CIRCLE("stop-circle", "stop_circle"),
+
+    /** The `stop-sign` icon family. */
+    STOP_SIGN("stop-sign", "stop_sign"),
+
+    /** The `stopwatch` icon family. */
+    STOPWATCH("stopwatch", "stopwatch"),
+
+    /** The `storage-rack` icon family. */
+    STORAGE_RACK("storage-rack", "storage_rack"),
+
+    /** The `store` icon family. */
+    STORE("store", "store"),
+
+    /** The `store-check` icon family. */
+    STORE_CHECK("store-check", "store_check"),
+
+    /** The `store-clock` icon family. */
+    STORE_CLOCK("store-clock", "store_clock"),
+
+    /** The `store-heart` icon family. */
+    STORE_HEART("store-heart", "store_heart"),
+
+    /** The `storm` icon family. */
+    STORM("storm", "storm"),
+
+    /** The `story-ring` icon family. */
+    STORY_RING("story-ring", "story_ring"),
+
+    /** The `strawberry` icon family. */
+    STRAWBERRY("strawberry", "strawberry"),
+
+    /** The `street-light` icon family. */
+    STREET_LIGHT("street-light", "street_light"),
+
+    /** The `stretcher` icon family. */
+    STRETCHER("stretcher", "stretcher"),
+
+    /** The `strikethrough` icon family. */
+    STRIKETHROUGH("strikethrough", "strikethrough"),
+
+    /** The `stroke-weight` icon family. */
+    STROKE_WEIGHT("stroke-weight", "stroke_weight"),
+
+    /** The `stroller` icon family. */
+    STROLLER("stroller", "stroller"),
+
+    /** The `student` icon family. */
+    STUDENT("student", "student"),
+
+    /** The `student-card` icon family. */
+    STUDENT_CARD("student-card", "student_card"),
+
+    /** The `submarine` icon family. */
+    SUBMARINE("submarine", "submarine"),
+
+    /** The `subscription` icon family. */
+    SUBSCRIPTION("subscription", "subscription"),
+
+    /** The `sun` icon family. */
+    SUN("sun", "sun"),
+
+    /** The `sun-moon` icon family. */
+    SUN_MOON("sun-moon", "sun_moon"),
+
+    /** The `sunglasses` icon family. */
+    SUNGLASSES("sunglasses", "sunglasses"),
+
+    /** The `sunrise` icon family. */
+    SUNRISE("sunrise", "sunrise"),
+
+    /** The `sunset` icon family. */
+    SUNSET("sunset", "sunset"),
+
+    /** The `support-agent` icon family. */
+    SUPPORT_AGENT("support-agent", "support_agent"),
+
+    /** The `surfboard` icon family. */
+    SURFBOARD("surfboard", "surfboard"),
+
+    /** The `surgeon` icon family. */
+    SURGEON("surgeon", "surgeon"),
+
+    /** The `surgical-light` icon family. */
+    SURGICAL_LIGHT("surgical-light", "surgical_light"),
+
+    /** The `sushi` icon family. */
+    SUSHI("sushi", "sushi"),
+
+    /** The `swab-test` icon family. */
+    SWAB_TEST("swab-test", "swab_test"),
+
+    /** The `swimming-pool` icon family. */
+    SWIMMING_POOL("swimming-pool", "swimming_pool"),
+
+    /** The `syringe` icon family. */
+    SYRINGE("syringe", "syringe"),
+
+    /** The `t-shirt` icon family. */
+    T_SHIRT("t-shirt", "t_shirt"),
+
+    /** The `tab-key` icon family. */
+    TAB_KEY("tab-key", "tab_key"),
+
+    /** The `table-booking` icon family. */
+    TABLE_BOOKING("table-booking", "table_booking"),
+
+    /** The `tablet` icon family. */
+    TABLET("tablet", "tablet"),
+
+    /** The `tag-clock` icon family. */
+    TAG_CLOCK("tag-clock", "tag_clock"),
+
+    /** The `tag-star` icon family. */
+    TAG_STAR("tag-star", "tag_star"),
+
+    /** The `tap` icon family. */
+    TAP("tap", "tap"),
+
+    /** The `tape-measure` icon family. */
+    TAPE_MEASURE("tape-measure", "tape_measure"),
+
+    /** The `target` icon family. */
+    TARGET("target", "target"),
+
+    /** The `tarot-card` icon family. */
+    TAROT_CARD("tarot-card", "tarot_card"),
+
+    /** The `task-complete` icon family. */
+    TASK_COMPLETE("task-complete", "task_complete"),
+
+    /** The `task-failed` icon family. */
+    TASK_FAILED("task-failed", "task_failed"),
+
+    /** The `tax` icon family. */
+    TAX("tax", "tax"),
+
+    /** The `tax-document` icon family. */
+    TAX_DOCUMENT("tax-document", "tax_document"),
+
+    /** The `taxi` icon family. */
+    TAXI("taxi", "taxi"),
+
+    /** The `teacher` icon family. */
+    TEACHER("teacher", "teacher"),
+
+    /** The `team` icon family. */
+    TEAM("team", "team"),
+
+    /** The `teddy-bear` icon family. */
+    TEDDY_BEAR("teddy-bear", "teddy_bear"),
+
+    /** The `telegram-logo` icon family. */
+    TELEGRAM_LOGO("telegram-logo", "telegram_logo"),
+
+    /** The `telemedicine` icon family. */
+    TELEMEDICINE("telemedicine", "telemedicine"),
+
+    /** The `telescope` icon family. */
+    TELESCOPE("telescope", "telescope"),
+
+    /** The `temperature-high` icon family. */
+    TEMPERATURE_HIGH("temperature-high", "temperature_high"),
+
+    /** The `temperature-low` icon family. */
+    TEMPERATURE_LOW("temperature-low", "temperature_low"),
+
+    /** The `tennis` icon family. */
+    TENNIS("tennis", "tennis"),
+
+    /** The `tennis-ball` icon family. */
+    TENNIS_BALL("tennis-ball", "tennis_ball"),
+
+    /** The `terminal` icon family. */
+    TERMINAL("terminal", "terminal"),
+
+    /** The `terms` icon family. */
+    TERMS("terms", "terms"),
+
+    /** The `test-tube` icon family. */
+    TEST_TUBE("test-tube", "test_tube"),
+
+    /** The `test-tube-rack` icon family. */
+    TEST_TUBE_RACK("test-tube-rack", "test_tube_rack"),
+
+    /** The `text` icon family. */
+    TEXT("text", "text"),
+
+    /** The `text-case` icon family. */
+    TEXT_CASE("text-case", "text_case"),
+
+    /** The `text-columns` icon family. */
+    TEXT_COLUMNS("text-columns", "text_columns"),
+
+    /** The `text-cursor` icon family. */
+    TEXT_CURSOR("text-cursor", "text_cursor"),
+
+    /** The `text-strike` icon family. */
+    TEXT_STRIKE("text-strike", "text_strike"),
+
+    /** The `text-subscript` icon family. */
+    TEXT_SUBSCRIPT("text-subscript", "text_subscript"),
+
+    /** The `text-superscript` icon family. */
+    TEXT_SUPERSCRIPT("text-superscript", "text_superscript"),
+
+    /** The `text-wrap` icon family. */
+    TEXT_WRAP("text-wrap", "text_wrap"),
+
+    /** The `theme` icon family. */
+    THEME("theme", "theme"),
+
+    /** The `thermometer` icon family. */
+    THERMOMETER("thermometer", "thermometer"),
+
+    /** The `thermostat` icon family. */
+    THERMOSTAT("thermostat", "thermostat"),
+
+    /** The `this-side-up` icon family. */
+    THIS_SIDE_UP("this-side-up", "this_side_up"),
+
+    /** The `thread-spool` icon family. */
+    THREAD_SPOOL("thread-spool", "thread_spool"),
+
+    /** The `threads-logo` icon family. */
+    THREADS_LOGO("threads-logo", "threads_logo"),
+
+    /** The `ticket-check` icon family. */
+    TICKET_CHECK("ticket-check", "ticket_check"),
+
+    /** The `ticket-download` icon family. */
+    TICKET_DOWNLOAD("ticket-download", "ticket_download"),
+
+    /** The `ticket-share` icon family. */
+    TICKET_SHARE("ticket-share", "ticket_share"),
+
+    /** The `ticket-star` icon family. */
+    TICKET_STAR("ticket-star", "ticket_star"),
+
+    /** The `ticket-x` icon family. */
+    TICKET_X("ticket-x", "ticket_x"),
+
+    /** The `tiktok-logo` icon family. */
+    TIKTOK_LOGO("tiktok-logo", "tiktok_logo"),
+
+    /** The `time-off` icon family. */
+    TIME_OFF("time-off", "time_off"),
+
+    /** The `timeline` icon family. */
+    TIMELINE("timeline", "timeline"),
+
+    /** The `timer-off` icon family. */
+    TIMER_OFF("timer-off", "timer_off"),
+
+    /** The `timesheet` icon family. */
+    TIMESHEET("timesheet", "timesheet"),
+
+    /** The `timetable` icon family. */
+    TIMETABLE("timetable", "timetable"),
+
+    /** The `tire` icon family. */
+    TIRE("tire", "tire"),
+
+    /** The `toaster` icon family. */
+    TOASTER("toaster", "toaster"),
+
+    /** The `todo-list` icon family. */
+    TODO_LIST("todo-list", "todo_list"),
+
+    /** The `toggle` icon family. */
+    TOGGLE("toggle", "toggle"),
+
+    /** The `toggle-off` icon family. */
+    TOGGLE_OFF("toggle-off", "toggle_off"),
+
+    /** The `toilet` icon family. */
+    TOILET("toilet", "toilet"),
+
+    /** The `tone-curve` icon family. */
+    TONE_CURVE("tone-curve", "tone_curve"),
+
+    /** The `tooltip-help` icon family. */
+    TOOLTIP_HELP("tooltip-help", "tooltip_help"),
+
+    /** The `tooth-cavity` icon family. */
+    TOOTH_CAVITY("tooth-cavity", "tooth_cavity"),
+
+    /** The `tooth-extraction` icon family. */
+    TOOTH_EXTRACTION("tooth-extraction", "tooth_extraction"),
+
+    /** The `tooth-implant` icon family. */
+    TOOTH_IMPLANT("tooth-implant", "tooth_implant"),
+
+    /** The `tooth-whitening` icon family. */
+    TOOTH_WHITENING("tooth-whitening", "tooth_whitening"),
+
+    /** The `toothbrush` icon family. */
+    TOOTHBRUSH("toothbrush", "toothbrush"),
+
+    /** The `top-hat` icon family. */
+    TOP_HAT("top-hat", "top_hat"),
+
+    /** The `top-performer` icon family. */
+    TOP_PERFORMER("top-performer", "top_performer"),
+
+    /** The `tornado` icon family. */
+    TORNADO("tornado", "tornado"),
+
+    /** The `tow-truck` icon family. */
+    TOW_TRUCK("tow-truck", "tow_truck"),
+
+    /** The `towel-rail` icon family. */
+    TOWEL_RAIL("towel-rail", "towel_rail"),
+
+    /** The `toy-blocks` icon family. */
+    TOY_BLOCKS("toy-blocks", "toy_blocks"),
+
+    /** The `track-parcel` icon family. */
+    TRACK_PARCEL("track-parcel", "track_parcel"),
+
+    /** The `tractor` icon family. */
+    TRACTOR("tractor", "tractor"),
+
+    /** The `traffic-cone` icon family. */
+    TRAFFIC_CONE("traffic-cone", "traffic_cone"),
+
+    /** The `traffic-light` icon family. */
+    TRAFFIC_LIGHT("traffic-light", "traffic_light"),
+
+    /** The `train` icon family. */
+    TRAIN("train", "train"),
+
+    /** The `transfer` icon family. */
+    TRANSFER("transfer", "transfer"),
+
+    /** The `translate` icon family. */
+    TRANSLATE("translate", "translate"),
+
+    /** The `trash` icon family. */
     TRASH("trash", "trash"),
 
-    /** The `trash-x` Tier 1 icon family. */
-    TRASH_X("trash-x", "trash_x"),
+    /** The `treadmill` icon family. */
+    TREADMILL("treadmill", "treadmill"),
 
-    /** The `trend-up` Tier 1 icon family. */
+    /** The `tree` icon family. */
+    TREE("tree", "tree"),
+
+    /** The `treemap` icon family. */
+    TREEMAP("treemap", "treemap"),
+
+    /** The `trend-down` icon family. */
+    TREND_DOWN("trend-down", "trend_down"),
+
+    /** The `trend-up` icon family. */
     TREND_UP("trend-up", "trend_up"),
 
-    /** The `user` Tier 1 icon family. */
+    /** The `trending-fire` icon family. */
+    TRENDING_FIRE("trending-fire", "trending_fire"),
+
+    /** The `trolley-bag` icon family. */
+    TROLLEY_BAG("trolley-bag", "trolley_bag"),
+
+    /** The `trophy` icon family. */
+    TROPHY("trophy", "trophy"),
+
+    /** The `truck` icon family. */
+    TRUCK("truck", "truck"),
+
+    /** The `truck-alert` icon family. */
+    TRUCK_ALERT("truck-alert", "truck_alert"),
+
+    /** The `truck-check` icon family. */
+    TRUCK_CHECK("truck-check", "truck_check"),
+
+    /** The `truck-clock` icon family. */
+    TRUCK_CLOCK("truck-clock", "truck_clock"),
+
+    /** The `truck-lock` icon family. */
+    TRUCK_LOCK("truck-lock", "truck_lock"),
+
+    /** The `truck-search` icon family. */
+    TRUCK_SEARCH("truck-search", "truck_search"),
+
+    /** The `truck-x` icon family. */
+    TRUCK_X("truck-x", "truck_x"),
+
+    /** The `tsunami` icon family. */
+    TSUNAMI("tsunami", "tsunami"),
+
+    /** The `tunnel` icon family. */
+    TUNNEL("tunnel", "tunnel"),
+
+    /** The `turntable` icon family. */
+    TURNTABLE("turntable", "turntable"),
+
+    /** The `tv` icon family. */
+    TV("tv", "tv"),
+
+    /** The `tv-remote` icon family. */
+    TV_REMOTE("tv-remote", "tv_remote"),
+
+    /** The `twin-bed` icon family. */
+    TWIN_BED("twin-bed", "twin_bed"),
+
+    /** The `twitch-logo` icon family. */
+    TWITCH_LOGO("twitch-logo", "twitch_logo"),
+
+    /** The `two-factor` icon family. */
+    TWO_FACTOR("two-factor", "two_factor"),
+
+    /** The `u-turn` icon family. */
+    U_TURN("u-turn", "u_turn"),
+
+    /** The `ufo` icon family. */
+    UFO("ufo", "ufo"),
+
+    /** The `ultrasound` icon family. */
+    ULTRASOUND("ultrasound", "ultrasound"),
+
+    /** The `unarchive` icon family. */
+    UNARCHIVE("unarchive", "unarchive"),
+
+    /** The `underline` icon family. */
+    UNDERLINE("underline", "underline"),
+
+    /** The `undo` icon family. */
+    UNDO("undo", "undo"),
+
+    /** The `unlock` icon family. */
+    UNLOCK("unlock", "unlock"),
+
+    /** The `unpin` icon family. */
+    UNPIN("unpin", "unpin"),
+
+    /** The `upi-logo` icon family. */
+    UPI_LOGO("upi-logo", "upi_logo"),
+
+    /** The `upload` icon family. */
+    UPLOAD("upload", "upload"),
+
+    /** The `upload-simple` icon family. */
+    UPLOAD_SIMPLE("upload-simple", "upload_simple"),
+
+    /** The `urine-sample` icon family. */
+    URINE_SAMPLE("urine-sample", "urine_sample"),
+
+    /** The `usb` icon family. */
+    USB("usb", "usb"),
+
+    /** The `usb-c` icon family. */
+    USB_C("usb-c", "usb_c"),
+
+    /** The `user` icon family. */
     USER("user", "user"),
 
-    /** The `wallet` Tier 1 icon family. */
-    WALLET("wallet", "wallet");
+    /** The `user-add` icon family. */
+    USER_ADD("user-add", "user_add"),
+
+    /** The `user-alert` icon family. */
+    USER_ALERT("user-alert", "user_alert"),
+
+    /** The `user-away` icon family. */
+    USER_AWAY("user-away", "user_away"),
+
+    /** The `user-blocked` icon family. */
+    USER_BLOCKED("user-blocked", "user_blocked"),
+
+    /** The `user-check` icon family. */
+    USER_CHECK("user-check", "user_check"),
+
+    /** The `user-circle` icon family. */
+    USER_CIRCLE("user-circle", "user_circle"),
+
+    /** The `user-clock` icon family. */
+    USER_CLOCK("user-clock", "user_clock"),
+
+    /** The `user-dnd` icon family. */
+    USER_DND("user-dnd", "user_dnd"),
+
+    /** The `user-download` icon family. */
+    USER_DOWNLOAD("user-download", "user_download"),
+
+    /** The `user-heart` icon family. */
+    USER_HEART("user-heart", "user_heart"),
+
+    /** The `user-lock` icon family. */
+    USER_LOCK("user-lock", "user_lock"),
+
+    /** The `user-online` icon family. */
+    USER_ONLINE("user-online", "user_online"),
+
+    /** The `user-remove` icon family. */
+    USER_REMOVE("user-remove", "user_remove"),
+
+    /** The `user-search` icon family. */
+    USER_SEARCH("user-search", "user_search"),
+
+    /** The `user-share` icon family. */
+    USER_SHARE("user-share", "user_share"),
+
+    /** The `user-square` icon family. */
+    USER_SQUARE("user-square", "user_square"),
+
+    /** The `user-star` icon family. */
+    USER_STAR("user-star", "user_star"),
+
+    /** The `user-sync` icon family. */
+    USER_SYNC("user-sync", "user_sync"),
+
+    /** The `users` icon family. */
+    USERS("users", "users"),
+
+    /** The `uterus` icon family. */
+    UTERUS("uterus", "uterus"),
+
+    /** The `vaccine-vial` icon family. */
+    VACCINE_VIAL("vaccine-vial", "vaccine_vial"),
+
+    /** The `vacuum-cleaner` icon family. */
+    VACUUM_CLEANER("vacuum-cleaner", "vacuum_cleaner"),
+
+    /** The `valve` icon family. */
+    VALVE("valve", "valve"),
+
+    /** The `van` icon family. */
+    VAN("van", "van"),
+
+    /** The `variable` icon family. */
+    VARIABLE("variable", "variable"),
+
+    /** The `vastu` icon family. */
+    VASTU("vastu", "vastu"),
+
+    /** The `vegetable` icon family. */
+    VEGETABLE("vegetable", "vegetable"),
+
+    /** The `vending-machine` icon family. */
+    VENDING_MACHINE("vending-machine", "vending_machine"),
+
+    /** The `verified` icon family. */
+    VERIFIED("verified", "verified"),
+
+    /** The `verified-badge` icon family. */
+    VERIFIED_BADGE("verified-badge", "verified_badge"),
+
+    /** The `verified-property` icon family. */
+    VERIFIED_PROPERTY("verified-property", "verified_property"),
+
+    /** The `vibrate` icon family. */
+    VIBRATE("vibrate", "vibrate"),
+
+    /** The `video` icon family. */
+    VIDEO("video", "video"),
+
+    /** The `video-call` icon family. */
+    VIDEO_CALL("video-call", "video_call"),
+
+    /** The `video-clock` icon family. */
+    VIDEO_CLOCK("video-clock", "video_clock"),
+
+    /** The `video-download` icon family. */
+    VIDEO_DOWNLOAD("video-download", "video_download"),
+
+    /** The `video-heart` icon family. */
+    VIDEO_HEART("video-heart", "video_heart"),
+
+    /** The `video-lesson` icon family. */
+    VIDEO_LESSON("video-lesson", "video_lesson"),
+
+    /** The `video-lock` icon family. */
+    VIDEO_LOCK("video-lock", "video_lock"),
+
+    /** The `video-meeting` icon family. */
+    VIDEO_MEETING("video-meeting", "video_meeting"),
+
+    /** The `video-message` icon family. */
+    VIDEO_MESSAGE("video-message", "video_message"),
+
+    /** The `video-off` icon family. */
+    VIDEO_OFF("video-off", "video_off"),
+
+    /** The `video-playlist` icon family. */
+    VIDEO_PLAYLIST("video-playlist", "video_playlist"),
+
+    /** The `video-share` icon family. */
+    VIDEO_SHARE("video-share", "video_share"),
+
+    /** The `video-star` icon family. */
+    VIDEO_STAR("video-star", "video_star"),
+
+    /** The `video-trim` icon family. */
+    VIDEO_TRIM("video-trim", "video_trim"),
+
+    /** The `video-upload` icon family. */
+    VIDEO_UPLOAD("video-upload", "video_upload"),
+
+    /** The `vignette` icon family. */
+    VIGNETTE("vignette", "vignette"),
+
+    /** The `villa` icon family. */
+    VILLA("villa", "villa"),
+
+    /** The `vimeo-logo` icon family. */
+    VIMEO_LOGO("vimeo-logo", "vimeo_logo"),
+
+    /** The `vinyl` icon family. */
+    VINYL("vinyl", "vinyl"),
+
+    /** The `virus` icon family. */
+    VIRUS("virus", "virus"),
+
+    /** The `visa-logo` icon family. */
+    VISA_LOGO("visa-logo", "visa_logo"),
+
+    /** The `vital-signs` icon family. */
+    VITAL_SIGNS("vital-signs", "vital_signs"),
+
+    /** The `vk-logo` icon family. */
+    VK_LOGO("vk-logo", "vk_logo"),
+
+    /** The `voice-assistant` icon family. */
+    VOICE_ASSISTANT("voice-assistant", "voice_assistant"),
+
+    /** The `voice-message` icon family. */
+    VOICE_MESSAGE("voice-message", "voice_message"),
+
+    /** The `voicemail` icon family. */
+    VOICEMAIL("voicemail", "voicemail"),
+
+    /** The `volcano` icon family. */
+    VOLCANO("volcano", "volcano"),
+
+    /** The `volleyball` icon family. */
+    VOLLEYBALL("volleyball", "volleyball"),
+
+    /** The `volume` icon family. */
+    VOLUME("volume", "volume"),
+
+    /** The `volume-low` icon family. */
+    VOLUME_LOW("volume-low", "volume_low"),
+
+    /** The `volume-mute` icon family. */
+    VOLUME_MUTE("volume-mute", "volume_mute"),
+
+    /** The `vpn` icon family. */
+    VPN("vpn", "vpn"),
+
+    /** The `vr-headset` icon family. */
+    VR_HEADSET("vr-headset", "vr_headset"),
+
+    /** The `vulnerability` icon family. */
+    VULNERABILITY("vulnerability", "vulnerability"),
+
+    /** The `walker` icon family. */
+    WALKER("walker", "walker"),
+
+    /** The `walkie-talkie` icon family. */
+    WALKIE_TALKIE("walkie-talkie", "walkie_talkie"),
+
+    /** The `wallet` icon family. */
+    WALLET("wallet", "wallet"),
+
+    /** The `wallet-in` icon family. */
+    WALLET_IN("wallet-in", "wallet_in"),
+
+    /** The `wallet-out` icon family. */
+    WALLET_OUT("wallet-out", "wallet_out"),
+
+    /** The `wardrobe` icon family. */
+    WARDROBE("wardrobe", "wardrobe"),
+
+    /** The `warehouse` icon family. */
+    WAREHOUSE("warehouse", "warehouse"),
+
+    /** The `warning` icon family. */
+    WARNING("warning", "warning"),
+
+    /** The `washing-machine` icon family. */
+    WASHING_MACHINE("washing-machine", "washing_machine"),
+
+    /** The `water-bottle` icon family. */
+    WATER_BOTTLE("water-bottle", "water_bottle"),
+
+    /** The `water-drop` icon family. */
+    WATER_DROP("water-drop", "water_drop"),
+
+    /** The `water-heater` icon family. */
+    WATER_HEATER("water-heater", "water_heater"),
+
+    /** The `water-intake` icon family. */
+    WATER_INTAKE("water-intake", "water_intake"),
+
+    /** The `water-purifier` icon family. */
+    WATER_PURIFIER("water-purifier", "water_purifier"),
+
+    /** The `water-tank` icon family. */
+    WATER_TANK("water-tank", "water_tank"),
+
+    /** The `watering-can` icon family. */
+    WATERING_CAN("watering-can", "watering_can"),
+
+    /** The `watermelon` icon family. */
+    WATERMELON("watermelon", "watermelon"),
+
+    /** The `waveform` icon family. */
+    WAVEFORM("waveform", "waveform"),
+
+    /** The `waves` icon family. */
+    WAVES("waves", "waves"),
+
+    /** The `web-development` icon family. */
+    WEB_DEVELOPMENT("web-development", "web_development"),
+
+    /** The `webcam` icon family. */
+    WEBCAM("webcam", "webcam"),
+
+    /** The `wechat-logo` icon family. */
+    WECHAT_LOGO("wechat-logo", "wechat_logo"),
+
+    /** The `wedding-rings` icon family. */
+    WEDDING_RINGS("wedding-rings", "wedding_rings"),
+
+    /** The `weighing-scale` icon family. */
+    WEIGHING_SCALE("weighing-scale", "weighing_scale"),
+
+    /** The `weight` icon family. */
+    WEIGHT("weight", "weight"),
+
+    /** The `whale` icon family. */
+    WHALE("whale", "whale"),
+
+    /** The `whatsapp-logo` icon family. */
+    WHATSAPP_LOGO("whatsapp-logo", "whatsapp_logo"),
+
+    /** The `whatsappbusiness-logo` icon family. */
+    WHATSAPPBUSINESS_LOGO("whatsappbusiness-logo", "whatsappbusiness_logo"),
+
+    /** The `whatsappplus-logo` icon family. */
+    WHATSAPPPLUS_LOGO("whatsappplus-logo", "whatsappplus_logo"),
+
+    /** The `wheat` icon family. */
+    WHEAT("wheat", "wheat"),
+
+    /** The `wheelbarrow` icon family. */
+    WHEELBARROW("wheelbarrow", "wheelbarrow"),
+
+    /** The `wheelchair` icon family. */
+    WHEELCHAIR("wheelchair", "wheelchair"),
+
+    /** The `whisk` icon family. */
+    WHISK("whisk", "whisk"),
+
+    /** The `whistle` icon family. */
+    WHISTLE("whistle", "whistle"),
+
+    /** The `wifi` icon family. */
+    WIFI("wifi", "wifi"),
+
+    /** The `wifi-check` icon family. */
+    WIFI_CHECK("wifi-check", "wifi_check"),
+
+    /** The `wifi-lock` icon family. */
+    WIFI_LOCK("wifi-lock", "wifi_lock"),
+
+    /** The `wifi-off` icon family. */
+    WIFI_OFF("wifi-off", "wifi_off"),
+
+    /** The `wind` icon family. */
+    WIND("wind", "wind"),
+
+    /** The `windmill` icon family. */
+    WINDMILL("windmill", "windmill"),
+
+    /** The `window` icon family. */
+    WINDOW("window", "window"),
+
+    /** The `windsock` icon family. */
+    WINDSOCK("windsock", "windsock"),
+
+    /** The `wine` icon family. */
+    WINE("wine", "wine"),
+
+    /** The `wireframe` icon family. */
+    WIREFRAME("wireframe", "wireframe"),
+
+    /** The `wishlist` icon family. */
+    WISHLIST("wishlist", "wishlist"),
+
+    /** The `withdraw` icon family. */
+    WITHDRAW("withdraw", "withdraw"),
+
+    /** The `wordpress-logo` icon family. */
+    WORDPRESS_LOGO("wordpress-logo", "wordpress_logo"),
+
+    /** The `workflow` icon family. */
+    WORKFLOW("workflow", "workflow"),
+
+    /** The `wrench` icon family. */
+    WRENCH("wrench", "wrench"),
+
+    /** The `wristwatch` icon family. */
+    WRISTWATCH("wristwatch", "wristwatch"),
+
+    /** The `x-circle` icon family. */
+    X_CIRCLE("x-circle", "x_circle"),
+
+    /** The `x-logo` icon family. */
+    X_LOGO("x-logo", "x_logo"),
+
+    /** The `x-ray` icon family. */
+    X_RAY("x-ray", "x_ray"),
+
+    /** The `yarn-ball` icon family. */
+    YARN_BALL("yarn-ball", "yarn_ball"),
+
+    /** The `youtube-logo` icon family. */
+    YOUTUBE_LOGO("youtube-logo", "youtube_logo"),
+
+    /** The `youtubemusic-logo` icon family. */
+    YOUTUBEMUSIC_LOGO("youtubemusic-logo", "youtubemusic_logo"),
+
+    /** The `zodiac-aquarius` icon family. */
+    ZODIAC_AQUARIUS("zodiac-aquarius", "zodiac_aquarius"),
+
+    /** The `zodiac-aries` icon family. */
+    ZODIAC_ARIES("zodiac-aries", "zodiac_aries"),
+
+    /** The `zodiac-cancer` icon family. */
+    ZODIAC_CANCER("zodiac-cancer", "zodiac_cancer"),
+
+    /** The `zodiac-capricorn` icon family. */
+    ZODIAC_CAPRICORN("zodiac-capricorn", "zodiac_capricorn"),
+
+    /** The `zodiac-gemini` icon family. */
+    ZODIAC_GEMINI("zodiac-gemini", "zodiac_gemini"),
+
+    /** The `zodiac-leo` icon family. */
+    ZODIAC_LEO("zodiac-leo", "zodiac_leo"),
+
+    /** The `zodiac-libra` icon family. */
+    ZODIAC_LIBRA("zodiac-libra", "zodiac_libra"),
+
+    /** The `zodiac-pisces` icon family. */
+    ZODIAC_PISCES("zodiac-pisces", "zodiac_pisces"),
+
+    /** The `zodiac-sagittarius` icon family. */
+    ZODIAC_SAGITTARIUS("zodiac-sagittarius", "zodiac_sagittarius"),
+
+    /** The `zodiac-scorpio` icon family. */
+    ZODIAC_SCORPIO("zodiac-scorpio", "zodiac_scorpio"),
+
+    /** The `zodiac-taurus` icon family. */
+    ZODIAC_TAURUS("zodiac-taurus", "zodiac_taurus"),
+
+    /** The `zodiac-virgo` icon family. */
+    ZODIAC_VIRGO("zodiac-virgo", "zodiac_virgo"),
+
+    /** The `zodiac-wheel` icon family. */
+    ZODIAC_WHEEL("zodiac-wheel", "zodiac_wheel"),
+
+    /** The `zoom-in` icon family. */
+    ZOOM_IN("zoom-in", "zoom_in"),
+
+    /** The `zoom-logo` icon family. */
+    ZOOM_LOGO("zoom-logo", "zoom_logo"),
+
+    /** The `zoom-out` icon family. */
+    ZOOM_OUT("zoom-out", "zoom_out");
 
     /** Returns the Android drawable resource name (`slatico_<snakeName>_<style>`) for [style]. */
     public fun drawableResourceName(style: SlaticoStyle): String =

@@ -6,9 +6,12 @@ import { describe, expect, it } from "vitest";
 import { ICON_NAMES, SLATICO_STYLES } from "../packages/core/src/index.js";
 import {
   convertSvgToAndroidVectorDrawableXml,
-  generateKotlinDrawablesModule,
-  generateKotlinIconNameModule,
+  DRAWABLE_TABLE_CHUNK_SIZE,
+  extractAndroidPathsFromSvg,
+  generateKotlinSources,
   getAndroidDrawableResourceName,
+  VECTOR_CHUNK_MAX_ICONS,
+  type AndroidVectorPathSpec,
   toEnumConstantName,
   toKotlinPropertyName,
   toSnakeCase
@@ -134,13 +137,14 @@ describe("com.infitus.slatico Android Native Library (Phase 3B)", () => {
     expect(ciYaml).toContain(":sample:assembleDebug");
   });
 
-  it("generates exactly 189 valid Android VectorDrawable XML resources (27 families × 7 styles)", async () => {
+  it("generates exactly 12,586 valid Android VectorDrawable XML resources (1,798 families × 7 styles)", async () => {
     const files = (await fs.readdir(DRAWABLE_DIR))
       .filter((f) => f.endsWith(".xml"))
       .sort();
 
-    expect(files.length).toBe(189);
-    expect(ICON_NAMES.length * SLATICO_STYLES.length).toBe(189);
+    expect(files.length).toBe(12586);
+    expect(ICON_NAMES.length).toBe(1798);
+    expect(ICON_NAMES.length * SLATICO_STYLES.length).toBe(12586);
 
     for (const iconName of ICON_NAMES) {
       for (const style of SLATICO_STYLES) {
@@ -203,14 +207,16 @@ describe("com.infitus.slatico Android Native Library (Phase 3B)", () => {
     expect(walletDuotone).toContain('android:fillType="evenOdd"');
   });
 
-  it("preserves multi-tone semantic colors in all 23 Color style VectorDrawables without flattening", async () => {
+  it("preserves multi-tone semantic colors in every Color style VectorDrawable without flattening", async () => {
     for (const iconName of ICON_NAMES) {
       const resName = getAndroidDrawableResourceName(iconName, "color");
       const xmlContent = await fs.readFile(
         path.join(DRAWABLE_DIR, `${resName}.xml`),
         "utf8"
       );
-      expect(xmlContent).toContain("#FFFF6040");
+      expect(xmlContent).not.toContain("currentColor");
+      expect(xmlContent).toMatch(/android:fillColor="#[0-9A-F]{8}"/);
+      if (iconName === "bell") expect(xmlContent).toContain("#FFFF6040");
     }
   });
 
@@ -220,32 +226,68 @@ describe("com.infitus.slatico Android Native Library (Phase 3B)", () => {
       REPO_ROOT
     );
     expect(discovery.valid).toBe(true);
-    expect(discovery.families.length).toBe(27);
+    expect(discovery.families.length).toBe(1798);
 
-    const expectedIconNamesKt = generateKotlinIconNameModule(discovery.families);
-    const actualIconNamesKt = await fs.readFile(
-      path.join(GENERATED_KOTLIN_DIR, "SlaticoIconName.kt"),
-      "utf8"
-    );
-    expect(actualIconNamesKt).toBe(expectedIconNamesKt);
+    const layerMap = (style: "duotone" | "color") =>
+      new Map(
+        discovery.families.map((fam) => [
+          fam.name,
+          extractAndroidPathsFromSvg(fam.variants[style].optimizedSvg, fam.name, style).paths
+        ])
+      );
+    const expected = generateKotlinSources(discovery.families, layerMap("duotone"), layerMap("color"));
 
-    const expectedDrawablesKt = generateKotlinDrawablesModule(discovery.families);
-    const actualDrawablesKt = await fs.readFile(
-      path.join(GENERATED_KOTLIN_DIR, "SlaticoDrawables.kt"),
-      "utf8"
-    );
-    expect(actualDrawablesKt).toBe(expectedDrawablesKt);
+    expect((await fs.readdir(GENERATED_KOTLIN_DIR)).sort()).toEqual([...expected.keys()].sort());
+    for (const [fileName, content] of expected) {
+      expect(await fs.readFile(path.join(GENERATED_KOTLIN_DIR, fileName), "utf8"), fileName).toBe(content);
+    }
+    expect(expected.get("SlaticoDuotoneVectors.kt")).toContain("object SlaticoDuotoneVectors");
 
-    const actualDuotoneKt = await fs.readFile(
-      path.join(GENERATED_KOTLIN_DIR, "SlaticoDuotoneVectors.kt"),
-      "utf8"
-    );
-    expect(actualDuotoneKt).toContain("object SlaticoDuotoneVectors");
-
-    for (const demoSlug of ["cube", "heart", "sparkles", "sparkles-demo"]) {
+    const actualIconNamesKt = expected.get("SlaticoIconName.kt")!;
+    const actualDrawablesKt = expected.get("SlaticoDrawables.kt")!;
+    for (const demoSlug of ["cube", "sparkles", "sparkles-demo"]) {
       expect(actualIconNamesKt).not.toContain(`"${demoSlug}"`);
       expect(actualDrawablesKt).not.toContain(`slatico_${toSnakeCase(demoSlug)}_`);
     }
+  });
+
+  it("splits large catalogs into functions that stay under the JVM method size limit", () => {
+    const layer: AndroidVectorPathSpec = {
+      pathData: "M0 0h1v1z",
+      fillColor: "#FF000000",
+      fillAlpha: 1,
+      fillType: "nonZero",
+      strokeColor: null,
+      strokeWidth: null,
+      strokeAlpha: 1,
+      strokeLineCap: null,
+      strokeLineJoin: null,
+      isSecondaryLayer: false
+    };
+    const families = Array.from({ length: DRAWABLE_TABLE_CHUNK_SIZE * 2 + 1 }, (_, i) => ({
+      name: `icon-${String(i).padStart(5, "0")}`
+    })) as unknown as Parameters<typeof generateKotlinSources>[0];
+    const layers = new Map(families.map((fam) => [fam.name, [layer, layer]]));
+    const sources = generateKotlinSources(families, layers, layers);
+
+    // No single `when` over every icon remains, and the flat per-variant getters are gone.
+    expect(sources.get("SlaticoDrawables.kt")).not.toContain("when (name)");
+    expect(sources.get("SlaticoDrawables.kt")).not.toContain("val icon00000Regular");
+
+    const table = sources.get("SlaticoDrawableTableRegular.kt")!;
+    expect(table.match(/private fun fill\d{3}/g)).toHaveLength(3);
+    expect(table.match(/table\[\d+\] = R\.drawable\./g)).toHaveLength(families.length);
+    expect(table).toContain("table[1000] = R.drawable.slatico_icon_01000_regular");
+
+    for (const kind of ["Duotone", "Color"]) {
+      const chunks = [...sources].filter(([file]) => new RegExp(`^Slatico${kind}Layers\\d{3}\\.kt$`).test(file));
+      const ordinals = chunks.flatMap(([, content]) =>
+        [...content.matchAll(/^ {4}(\d+) -> listOf\($/gm)].map((m) => Number(m[1]))
+      );
+      expect(ordinals).toEqual(families.map((_, i) => i));
+      expect(chunks).toHaveLength(Math.ceil(families.length / VECTOR_CHUNK_MAX_ICONS));
+    }
+    expect(sources.get("SlaticoDuotoneVectors.kt")).toContain("in 0 until 100 -> slaticoDuotoneLayers000(index)");
   });
 
   it("safely handles Kotlin reserved identifiers and detects unsupported SVG elements", () => {

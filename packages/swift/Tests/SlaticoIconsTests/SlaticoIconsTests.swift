@@ -13,44 +13,31 @@ import AppKit
 #endif
 
 final class SlaticoIconsTests: XCTestCase {
-    private static let tier1KebabNames: [String] = [
+    /// Icons the README, website, and consumer examples refer to by name; all must exist.
+    private static let spotCheckNames: [String] = [
+        "anchor",
+        "archive",
         "arrow-down",
-        "arrow-up",
-        "arrow-up-left",
-        "arrow-up-right",
         "bell",
-        "cloud",
-        "cloud-check",
-        "credit-card",
-        "envelope",
-        "envelope-open",
-        "gear",
-        "house",
-        "layout-dashboard",
-        "lock",
-        "lock-open",
-        "magnifying-glass",
-        "minus",
-        "pencil",
-        "plus",
+        "bookmark",
+        "heart",
+        "home",
+        "search",
         "shield",
-        "shield-check",
-        "sliders-horizontal",
-        "trash",
-        "trash-x",
-        "trend-up",
+        "slack-logo",
         "user",
         "wallet",
     ]
 
-    func testExactTier1IconFamilyCountAndNames() {
-        XCTAssertEqual(SlaticoIconName.allCases.count, 27, "Slatico Tier 1 must have exactly 27 icon families")
-        XCTAssertEqual(SlaticoVectorCatalog.familyCount, 27)
+    func testExactIconFamilyCountAndNames() {
+        XCTAssertEqual(SlaticoIconName.allCases.count, 1798, "Slatico must have exactly 1,798 icon families")
+        XCTAssertEqual(SlaticoVectorCatalog.familyCount, 1798)
 
         let actualKebabNames = SlaticoIconName.allCases.map(\.rawValue)
-        XCTAssertEqual(actualKebabNames, Self.tier1KebabNames)
+        XCTAssertEqual(actualKebabNames, actualKebabNames.sorted(), "Icon names must be in alphabetical order")
+        XCTAssertEqual(Set(actualKebabNames).count, actualKebabNames.count, "Icon names must be unique")
 
-        for name in Self.tier1KebabNames {
+        for name in Self.spotCheckNames {
             let resolved = SlaticoIconName(slug: name)
             XCTAssertNotNil(resolved, "Failed to look up SlaticoIconName(slug: \(name))")
             XCTAssertEqual(resolved?.slug, name)
@@ -59,7 +46,7 @@ final class SlaticoIconsTests: XCTestCase {
     }
 
     func testNoRemovedDemoIconsExist() {
-        let removedDemoIcons = ["cube", "heart", "sparkles", "sparkle"]
+        let removedDemoIcons = ["cube", "sparkles", "sparkle", "magnifying-glass", "house", "shield-check"]
         for demo in removedDemoIcons {
             XCTAssertNil(SlaticoIconName(slug: demo), "Demo icon \(demo) must not exist in SlaticoIconName")
         }
@@ -82,8 +69,8 @@ final class SlaticoIconsTests: XCTestCase {
         XCTAssertFalse(SlaticoStyle.color.isMonochrome)
     }
 
-    func testAll189VectorCatalogEntriesAndCGPathsAreValid() {
-        XCTAssertEqual(SlaticoVectorCatalog.totalVariants, 189)
+    func testAllVectorCatalogEntriesAndCGPathsAreValid() {
+        XCTAssertEqual(SlaticoVectorCatalog.totalVariants, 12586)
 
         var verifiedCount = 0
         for icon in SlaticoIconName.allCases {
@@ -116,11 +103,10 @@ final class SlaticoIconsTests: XCTestCase {
             }
         }
 
-        XCTAssertEqual(verifiedCount, 189)
+        XCTAssertEqual(verifiedCount, 12586)
     }
 
     func testDuotoneAndColorLayerRoles() {
-        let singleLayerLineIcons: Set<SlaticoIconName> = [.minus, .plus]
         var secondaryDuotoneIconCount = 0
 
         for icon in SlaticoIconName.allCases {
@@ -134,12 +120,15 @@ final class SlaticoIconsTests: XCTestCase {
                 return false
             }
             XCTAssertTrue(hasPrimary, "Duotone \(icon.rawValue) must contain at least one .primary structural layer")
-            if singleLayerLineIcons.contains(icon) {
-                XCTAssertFalse(hasSecondary, "Open-line Duotone icon \(icon.rawValue) has no enclosed secondary fill")
-            } else {
-                XCTAssertTrue(hasSecondary, "Duotone \(icon.rawValue) must contain at least one .secondary tone layer")
-                secondaryDuotoneIconCount += 1
-            }
+            // Single-tone Duotone icons (no translucent layer) are valid; a secondary layer exists
+            // exactly when the bundled SVG carries an opacity.
+            let svg = SlaticoResources.svgString(for: icon, style: .duotone) ?? ""
+            XCTAssertEqual(
+                hasSecondary,
+                svg.contains("opacity"),
+                "Duotone \(icon.rawValue) secondary layer must match the SVG opacity"
+            )
+            if hasSecondary { secondaryDuotoneIconCount += 1 }
 
             let colorSpec = SlaticoVectorCatalog.spec(for: icon, style: .color)
             for layer in colorSpec.layers {
@@ -151,10 +140,10 @@ final class SlaticoIconsTests: XCTestCase {
             }
         }
 
-        XCTAssertEqual(secondaryDuotoneIconCount, 25)
+        XCTAssertEqual(secondaryDuotoneIconCount, 1575)
     }
 
-    func testAll189BundledSVGResourcesLoadFromBundleModule() {
+    func testAllBundledSVGResourcesLoadFromBundleModule() {
         var loadedCount = 0
         for icon in SlaticoIconName.allCases {
             for style in SlaticoStyle.allCases {
@@ -176,7 +165,7 @@ final class SlaticoIconsTests: XCTestCase {
                 loadedCount += 1
             }
         }
-        XCTAssertEqual(loadedCount, 189)
+        XCTAssertEqual(loadedCount, 12586)
     }
 
     func testCoreGraphicsRenderingProducesNonEmptyImages() {
@@ -195,8 +184,8 @@ final class SlaticoIconsTests: XCTestCase {
     }
 
     func testSwiftUIIconAndShowcaseInitialization() {
-        let monochromeIcon = SlaticoIcon(.house, style: .regular, size: 24, color: .blue)
-        XCTAssertEqual(monochromeIcon.name, .house)
+        let monochromeIcon = SlaticoIcon(.home, style: .regular, size: 24, color: .blue)
+        XCTAssertEqual(monochromeIcon.name, .home)
         XCTAssertEqual(monochromeIcon.style, .regular)
         XCTAssertEqual(monochromeIcon.size, 24)
         XCTAssertNil(monochromeIcon.accessibilityLabel)
@@ -215,8 +204,8 @@ final class SlaticoIconsTests: XCTestCase {
         XCTAssertEqual(duotoneIcon.size, 32)
         XCTAssertNotNil(duotoneIcon.accessibilityLabel)
 
-        let colorIcon = SlaticoIcon(.shieldCheck, style: .color, size: 28)
-        XCTAssertEqual(colorIcon.name, .shieldCheck)
+        let colorIcon = SlaticoIcon(.shield, style: .color, size: 28)
+        XCTAssertEqual(colorIcon.name, .shield)
         XCTAssertEqual(colorIcon.style, .color)
 
         let showcase = SlaticoShowcaseView()
@@ -227,7 +216,7 @@ final class SlaticoIconsTests: XCTestCase {
     func testUIKitRenderingAcrossStyles() {
         for style in SlaticoStyle.allCases {
             let image = UIImage.slatico(
-                .house,
+                .home,
                 style: style,
                 size: 24,
                 color: style == .color ? nil : .systemBlue,
@@ -245,7 +234,7 @@ final class SlaticoIconsTests: XCTestCase {
     func testAppKitRenderingAcrossStyles() {
         for style in SlaticoStyle.allCases {
             let image = NSImage.slatico(
-                .house,
+                .home,
                 style: style,
                 size: 24,
                 color: style == .color ? nil : .systemBlue,

@@ -3,8 +3,8 @@
 /** Catalog totals for page copy; importing this never loads icon data. */
 export const CATALOG_SUMMARY = {
   "version": "0.1.0",
-  "totalFamilies": 27,
-  "totalVariants": 189,
+  "totalFamilies": 1798,
+  "totalVariants": 12586,
   "styleCount": 7,
   "masterViewBox": "0 0 24 24"
 } as const;

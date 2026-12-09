@@ -62,7 +62,7 @@ npx expo install react-native-svg`}
           code={`import { View } from "react-native";
 import {
   BellIcon,
-  ShieldCheckDuotoneIcon,
+  ShieldDuotoneIcon,
   WalletColorIcon
 } from "@slatico/react-native";
 // Or import directly from a per-icon subpath for Metro tree-shaking:
@@ -78,7 +78,7 @@ export function MobileNavigation() {
       <ArrowUpRightBoldIcon size={32} color="#010520" />
 
       {/* 3. Duotone icon with primary color, secondaryColor & secondaryOpacity */}
-      <ShieldCheckDuotoneIcon
+      <ShieldDuotoneIcon
         size={28}
         color="#010520"
         secondaryColor="#FF6040"

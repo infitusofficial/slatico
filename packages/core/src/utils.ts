@@ -17,7 +17,7 @@ export function isValidIconName(name: string): boolean {
 }
 
 /**
- * Converts a kebab-case icon name (e.g., "shield-check") to PascalCase ("ShieldCheck").
+ * Converts a kebab-case icon name (e.g., "shield") to PascalCase ("Shield").
  */
 export function toPascalCase(name: string): string {
   return name

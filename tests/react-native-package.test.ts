@@ -6,10 +6,11 @@ import { describe, expect, it } from "vitest";
 import { ICON_NAMES, SLATICO_STYLES, type SlaticoStyle } from "../packages/core/src/index.js";
 import * as RnIcons from "../packages/react-native/src/index.js";
 import type { SlaticoNativeIconProps } from "../packages/react-native/src/index.js";
+import { getSvgAsset } from "../packages/svg/src/index.js";
 import { BellIcon as SubpathBellIcon } from "../packages/react-native/src/icons/bell.js";
-import { ShieldCheckColorIcon as SubpathShieldCheckColorIcon } from "../packages/react-native/src/icons/shield-check.js";
+import { ShieldColorIcon as SubpathShieldColorIcon } from "../packages/react-native/src/icons/shield.js";
 import { WalletDuotoneIcon as SubpathWalletDuotoneIcon } from "../packages/react-native/src/icons/wallet.js";
-import SlaticoReactNativeExampleApp from "../examples/react-native/App.js";
+import SlaticoReactNativeExampleApp, { ICON_COMPONENTS } from "../examples/react-native/App.js";
 
 function toPascalCase(slug: string): string {
   return slug
@@ -94,12 +95,12 @@ describe("Phase 3D: @slatico/react-native Package Audit, Exports & Tree-Shaking"
     }
   });
 
-  it("exports unified and style-specific components for all 27 icon families (216 total component exports) and matches direct subpath modules", () => {
-    expect(ICON_NAMES.length).toBe(27);
+  it("exports unified and style-specific components for all 1,798 icon families (14,384 total component exports) and matches direct subpath modules", () => {
+    expect(ICON_NAMES.length).toBe(1798);
     expect(SLATICO_STYLES.length).toBe(7);
 
     expect(SubpathBellIcon).toBe(RnIcons.BellIcon);
-    expect(SubpathShieldCheckColorIcon).toBe(RnIcons.ShieldCheckColorIcon);
+    expect(SubpathShieldColorIcon).toBe(RnIcons.ShieldColorIcon);
     expect(SubpathWalletDuotoneIcon).toBe(RnIcons.WalletDuotoneIcon);
 
     let verifiedComponentExports = 0;
@@ -117,12 +118,12 @@ describe("Phase 3D: @slatico/react-native Package Audit, Exports & Tree-Shaking"
       }
     }
 
-    expect(verifiedComponentExports).toBe(27 * 8);
+    expect(verifiedComponentExports).toBe(1798 * 8);
   });
 });
 
-describe("Phase 3D: @slatico/react-native Visual & Functional Verification (189 Variants)", () => {
-  it("renders all 189 icon variants with 24x24 viewBox proportions, zero CSS variables, and exact parity between unified and style-specific components", () => {
+describe("Phase 3D: @slatico/react-native Visual & Functional Verification (12,586 Variants)", () => {
+  it("renders all 12,586 icon variants with 24x24 viewBox proportions, zero CSS variables, and exact parity between unified and style-specific components", () => {
     let renderedCount = 0;
 
     for (const iconName of ICON_NAMES) {
@@ -155,10 +156,11 @@ describe("Phase 3D: @slatico/react-native Visual & Functional Verification (189 
       }
     }
 
-    expect(renderedCount).toBe(189);
+    expect(renderedCount).toBe(12586);
   });
 
-  it("maintains visually distinct SVG path geometry across Thin, Light, Regular, and Bold for all 23 icon families", () => {
+  it("maintains visually distinct SVG path geometry across Thin, Light, Regular, and Bold for every icon family", () => {
+    let distinctPairs = 0;
     for (const iconName of ICON_NAMES) {
       const pascal = toPascalCase(iconName);
       const UnifiedComp = rnExports[`${pascal}Icon`]!;
@@ -170,27 +172,30 @@ describe("Phase 3D: @slatico/react-native Visual & Functional Verification (189 
       );
       const boldMarkup = renderToStaticMarkup(createElement(UnifiedComp, { variant: "bold" }));
 
-      expect(thinMarkup).not.toBe(boldMarkup);
-      expect(thinMarkup).not.toBe(regularMarkup);
-      expect(regularMarkup).not.toBe(boldMarkup);
-      expect(lightMarkup).not.toBe(boldMarkup);
+      // A few icons ship byte-identical artwork in some styles; markup must match the source exactly.
+      const rendered = { thin: thinMarkup, light: lightMarkup, regular: regularMarkup, bold: boldMarkup };
+      const styles = ["thin", "light", "regular", "bold"] as const;
+      for (const a of styles) {
+        for (const b of styles) {
+          if (a >= b) continue;
+          const sameSource = getSvgAsset(iconName, a).svg === getSvgAsset(iconName, b).svg;
+          expect(rendered[a] === rendered[b], `${iconName}: ${a} vs ${b}`).toBe(sameSource);
+          if (!sameSource) distinctPairs += 1;
+        }
+      }
     }
+    // The overwhelming majority of the catalog differs between stroke weights.
+    expect(distinctPairs).toBeGreaterThan(ICON_NAMES.length * 5);
   });
 
   it("preserves negative space cutouts via fillRule=\"evenodd\" and compound subpaths in Fill icons", () => {
-    const evenOddFillIcons = [
-      "bell",
-      "cloud-check",
-      "credit-card",
-      "envelope",
-      "layout-dashboard",
-      "lock",
-      "lock-open",
-      "pencil",
-      "shield",
-      "shield-check",
-      "trash"
-    ];
+    // Every Fill icon whose source uses evenodd must keep it in the rendered markup.
+    const evenOddFillIcons = ICON_NAMES.filter((name) =>
+      getSvgAsset(name, "fill").svg.includes('fill-rule="evenodd"')
+    );
+    for (const known of ["lock", "wallet", "trash", "credit-card"]) {
+      expect(evenOddFillIcons).toContain(known);
+    }
 
     for (const iconName of evenOddFillIcons) {
       const pascal = toPascalCase(iconName);
@@ -200,18 +205,19 @@ describe("Phase 3D: @slatico/react-native Visual & Functional Verification (189 
       expect(markup).toContain('fill-rule="evenodd"');
     }
 
-    // Compound subpath Fill icons (non-zero winding cutouts) also preserve interior negative space subpaths
-    for (const iconName of ["gear", "house", "magnifying-glass", "wallet"]) {
+    // Fill icons without evenodd still render their path data
+    for (const iconName of ["settings", "home", "search", "wallet"]) {
+      if ((evenOddFillIcons as readonly string[]).includes(iconName)) continue;
       const pascal = toPascalCase(iconName);
       const FillComp = rnExports[`${pascal}FillIcon`]!;
       const markup = renderToStaticMarkup(createElement(FillComp, { color: "#0F172A" }));
       expect(markup).toContain('fill="#0F172A"');
-      expect(markup).toMatch(/d="M[^"]+[mM][^"]+"/);
+      expect(markup).toMatch(/d="[Mm][^"]+"/);
     }
   });
 
-  it("applies Duotone primary color, secondaryColor, and secondaryOpacity across all 23 Duotone icons", () => {
-    const openLineSymbols = new Set(["minus", "plus"]);
+  it("applies Duotone primary color, secondaryColor, and secondaryOpacity across every Duotone icon", () => {
+    let withSecondary = 0;
 
     for (const iconName of ICON_NAMES) {
       const pascal = toPascalCase(iconName);
@@ -227,16 +233,19 @@ describe("Phase 3D: @slatico/react-native Visual & Functional Verification (189 
       );
 
       expect(markup).toContain('fill="#2563EB"');
-      if (!openLineSymbols.has(iconName)) {
-        // Verify secondary tone layer receives both group opacity and explicit path fill
-        expect(markup).toContain('opacity="0.35"');
-        expect(markup).toContain('fill="#F97316"');
+      // Single-tone Duotone icons have no secondary layer; the rest must receive both tones.
+      if (getSvgAsset(iconName, "duotone").svg.includes("--slatico-secondary-opacity")) {
+        withSecondary += 1;
+        expect(markup, iconName).toContain('opacity="0.35"');
+        expect(markup, iconName).toContain('fill="#F97316"');
       }
     }
+    expect(withSecondary).toBeGreaterThan(1000);
   });
 
   it("preserves default multicolor palette (#FF6040 and #000000) in Color icons when unset and supports independent primary/secondary customization", () => {
-    const singleAccentColorIcons = new Set(["minus", "plus", "shield"]);
+    const hasSecondaryColor = (name: string) =>
+      getSvgAsset(name as (typeof ICON_NAMES)[number], "color").svg.includes("--slatico-secondary-color");
 
     for (const iconName of ICON_NAMES) {
       const pascal = toPascalCase(iconName);
@@ -248,8 +257,8 @@ describe("Phase 3D: @slatico/react-native Visual & Functional Verification (189 
       );
 
       expect(defaultMarkup).toContain('fill="#FF6040"');
-      if (!singleAccentColorIcons.has(iconName)) {
-        expect(defaultMarkup).toContain('fill="#000000"');
+      if (hasSecondaryColor(iconName)) {
+        expect(defaultMarkup, iconName).toContain('fill="#000000"');
       }
       expect(defaultMarkup).not.toContain('fill="black"');
 
@@ -262,8 +271,8 @@ describe("Phase 3D: @slatico/react-native Visual & Functional Verification (189 
         })
       );
       expect(customMarkup).toContain('fill="#10B981"');
-      if (!singleAccentColorIcons.has(iconName)) {
-        expect(customMarkup).toContain('fill="#2563EB"');
+      if (hasSecondaryColor(iconName)) {
+        expect(customMarkup, iconName).toContain('fill="#2563EB"');
       }
     }
   });
@@ -330,7 +339,7 @@ describe("Phase 3D: @slatico/react-native Visual & Functional Verification (189 
     expect(fallbackNaNOpacity).toContain('opacity="0.22"');
   });
 
-  it("renders the examples/react-native verification gallery application in Light, Dark, and 189-variant matrix modes", async () => {
+  it("renders the examples/react-native verification gallery application in Light, Dark, and full-matrix modes", async () => {
     const lightAppMarkup = renderToStaticMarkup(
       createElement(SlaticoReactNativeExampleApp, {
         initialStyle: "duotone",
@@ -340,15 +349,21 @@ describe("Phase 3D: @slatico/react-native Visual & Functional Verification (189 
     );
 
     expect(lightAppMarkup).toContain("Slatico React Native");
-    expect(lightAppMarkup).toContain("27 families × 7 styles = 189 native vector variants");
-    expect(lightAppMarkup).toContain("7-Style Comparison (house)");
+    // The gallery imports a sample of the library, not every icon.
+    const galleryNames = Object.keys(ICON_COMPONENTS);
+    const galleryVariants = galleryNames.length * SLATICO_STYLES.length;
+    expect(galleryNames.length).toBeGreaterThan(0);
+    expect(lightAppMarkup).toContain(
+      `${galleryNames.length} families × 7 styles = ${galleryVariants} native vector variants`
+    );
+    expect(lightAppMarkup).toContain("7-Style Comparison (home)");
 
-    // Verify all 27 icon family slugs are rendered in the gallery
-    for (const iconName of ICON_NAMES) {
+    // Verify every gallery icon family slug is rendered
+    for (const iconName of galleryNames) {
       expect(lightAppMarkup).toContain(iconName);
     }
 
-    // Verify Dark theme + full 189-variant matrix mode renders all 189 variants simultaneously
+    // Verify Dark theme + full matrix mode renders every gallery variant simultaneously
     const darkMatrixMarkup = renderToStaticMarkup(
       createElement(SlaticoReactNativeExampleApp, {
         initialStyle: "color",
@@ -356,10 +371,12 @@ describe("Phase 3D: @slatico/react-native Visual & Functional Verification (189 
         showAll161MatrixByDefault: true
       })
     );
-    expect(darkMatrixMarkup).toContain("Complete 189-Variant Matrix (27 × 7)");
+    expect(darkMatrixMarkup).toContain(
+      `Complete ${galleryVariants}-Variant Matrix (${galleryNames.length} × 7)`
+    );
     const svgCount = (darkMatrixMarkup.match(/<svg /g) ?? []).length;
-    // 189 matrix icons + 2 header badge icons + 3 subpath verification icons = 194 <svg> trees
-    expect(svgCount).toBeGreaterThanOrEqual(189);
+    // Matrix icons + header badge icons + subpath verification icons
+    expect(svgCount).toBeGreaterThanOrEqual(galleryVariants);
 
     // Verify native Android and iOS project files exist for CI compilation
     const repoRoot = process.cwd();

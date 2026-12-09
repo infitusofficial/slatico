@@ -1,6 +1,6 @@
 # `@slatico/web`
 
-Framework-independent Custom Element (`<slatico-icon>`) with Shadow DOM encapsulation for **Slatico by Infitus Creative Studio** (`27` icon families across all `7` official styles = `189` variants).
+Framework-independent Custom Element (`<slatico-icon>`) with Shadow DOM encapsulation for **Slatico by Infitus Creative Studio** (`1,798` icon families across all `7` official styles = `12,586` variants).
 
 Works in plain HTML, Astro, Svelte, Angular, Lit, Laravel Blade, WordPress, or any standards-compliant browser.
 
@@ -21,14 +21,14 @@ Register only the icons your page needs:
 ```ts
 import { defineSlaticoIconElement, registerSlaticoIcons } from "@slatico/web";
 import { bellIconDef } from "@slatico/web/icons/bell";
-import { shieldCheckIconDef } from "@slatico/web/icons/shield-check";
+import { shieldIconDef } from "@slatico/web/icons/shield";
 import { walletIconDef } from "@slatico/web/icons/wallet";
 
-registerSlaticoIcons(bellIconDef, shieldCheckIconDef, walletIconDef);
+registerSlaticoIcons(bellIconDef, shieldIconDef, walletIconDef);
 defineSlaticoIconElement();
 ```
 
-Or register the entire 27-icon catalog at once (this imports every icon, so prefer selective registration in production bundles):
+Or register the entire 1,798-icon catalog at once (this imports every icon, so prefer selective registration in production bundles):
 
 ```ts
 import * as slatico from "@slatico/web";
@@ -55,7 +55,7 @@ defineSlaticoIconElement();
 
 <!-- 2. Duotone icon with custom primary + secondary colors and opacity -->
 <slatico-icon
-  name="shield-check"
+  name="shield"
   variant="duotone"
   size="28"
   color="#010520"

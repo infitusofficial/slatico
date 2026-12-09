@@ -10,14 +10,14 @@ Thank you for your interest in contributing to **Slatico by Infitus Creative Stu
 
 ## Adding or Updating an Icon
 
-1. Author the 7 SVG files on a `0 0 24 24` viewBox using lowercase `kebab-case` filenames:
-   - `icons/thin/<name>.svg` (`1px` stroke, `currentColor`)
-   - `icons/light/<name>.svg` (`1.5px` stroke, `currentColor`)
-   - `icons/regular/<name>.svg` (`2px` stroke, `currentColor`)
-   - `icons/bold/<name>.svg` (`3px` stroke, `currentColor`)
-   - `icons/fill/<name>.svg` (solid silhouette, `currentColor`)
-   - `icons/duotone/<name>.svg` (layered `1.75px` primary stroke + secondary tone/opacity layer using `var(--slatico-secondary-color, currentColor)` or distinct secondary tone)
-   - `icons/color/<name>.svg` (multicolor vector paths; prefix any `<defs>` IDs with `slatico-<name>-`)
+1. Author the 7 SVG files on a `0 0 24 24` viewBox using lowercase `kebab-case` filenames. Export outlined, filled `<path>` geometry only: no other shapes, strokes, transforms, or inline styles.
+   - `icons/thin/<name>.svg` (`1px` line weight, outlined)
+   - `icons/light/<name>.svg` (`1.5px` line weight, outlined)
+   - `icons/regular/<name>.svg` (`2px` line weight, outlined)
+   - `icons/bold/<name>.svg` (`3px` line weight, outlined)
+   - `icons/fill/<name>.svg` (solid silhouette)
+   - `icons/duotone/<name>.svg` (primary layer plus a `0.2` opacity secondary layer; open line icons may be single-tone)
+   - `icons/color/<name>.svg` (flat `#FF6040` and black paths)
 2. Validate your SVG sources:
    ```bash
    pnpm icons:validate

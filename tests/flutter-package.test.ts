@@ -20,13 +20,13 @@ import { discoverAndValidateIcons } from "../scripts/icon-pipeline.js";
 
 describe("Phase 3A: slatico_icons Flutter Package Generation & Verification", () => {
   it("converts kebab-case icon names to camelCase and handles Dart reserved identifiers safely", () => {
-    expect(toCamelCase("house")).toBe("house");
-    expect(toCamelCase("shield-check")).toBe("shieldCheck");
-    expect(toCamelCase("sliders-horizontal")).toBe("slidersHorizontal");
-    expect(toCamelCase("trash-x")).toBe("trashX");
+    expect(toCamelCase("home")).toBe("home");
+    expect(toCamelCase("bell-plus")).toBe("bellPlus");
+    expect(toCamelCase("chevron-circle-down")).toBe("chevronCircleDown");
+    expect(toCamelCase("t-shirt")).toBe("tShirt");
 
-    expect(toSafeDartIdentifier("house", "regular")).toBe("houseRegular");
-    expect(toSafeDartIdentifier("shield-check", "bold")).toBe("shieldCheckBold");
+    expect(toSafeDartIdentifier("home", "regular")).toBe("homeRegular");
+    expect(toSafeDartIdentifier("bell-plus", "bold")).toBe("bellPlusBold");
 
     // Reserved Dart keywords and Enum built-in properties must be escaped safely
     expect(toSafeDartIdentifier("switch")).toBe("switchIcon");
@@ -40,7 +40,7 @@ describe("Phase 3A: slatico_icons Flutter Package Generation & Verification", ()
     expect(toSafeDartIdentifier("switch", "regular")).toBe("switchRegular");
   });
 
-  it("verifies all 23 icon families, 115 monochrome IconData entries, and exact codepoint parity with @slatico/font", async () => {
+  it("verifies all 1,798 icon families, 8,990 monochrome IconData entries, and exact codepoint parity with @slatico/font", async () => {
     const repoRoot = process.cwd();
     const flutterRoot = path.join(repoRoot, "packages/flutter");
 
@@ -50,12 +50,12 @@ describe("Phase 3A: slatico_icons Flutter Package Generation & Verification", ()
     ]);
 
     expect(iconsDart).toContain("static const String fontPackage = 'slatico_icons';");
-    expect(iconsDart).toContain("static const int familyCount = 27;");
-    expect(iconsDart).toContain("static const int monochromeGlyphCount = 135;");
+    expect(iconsDart).toContain("static const int familyCount = 1798;");
+    expect(iconsDart).toContain("static const int monochromeGlyphCount = 8990;");
 
-    // Verify all 135 static const IconData declarations exist and match FONT_CODEPOINTS
+    // Verify all 8,990 static const IconData declarations exist and match FONT_CODEPOINTS
     const iconDataMatches = [...iconsDart.matchAll(/static const IconData (\w+) = IconData\(\s*(0x[0-9a-f]{4}),/g)];
-    expect(iconDataMatches.length).toBe(135);
+    expect(iconDataMatches.length).toBe(8990);
 
     for (const iconName of ICON_NAMES) {
       const enumIdent = toSafeDartIdentifier(iconName);
@@ -74,9 +74,10 @@ describe("Phase 3A: slatico_icons Flutter Package Generation & Verification", ()
     expect(catalogDart).not.toContain("'sparkle'");
     expect(iconsDart).not.toContain("cubeRegular");
     expect(iconsDart).not.toContain("sparkleRegular");
+    expect(iconsDart).not.toContain("IconData houseRegular");
   });
 
-  it("bundles all 5 TTF font files (byte-for-byte identical to @slatico/font) and all 46 Duotone & Color SVG assets", async () => {
+  it("bundles all 5 TTF font files (byte-for-byte identical to @slatico/font) and all 3,596 Duotone & Color SVG assets", async () => {
     const repoRoot = process.cwd();
     const flutterRoot = path.join(repoRoot, "packages/flutter");
     const fontPkgFontsDir = path.join(repoRoot, "packages/font/dist/fonts");
@@ -112,7 +113,7 @@ describe("Phase 3A: slatico_icons Flutter Package Generation & Verification", ()
         .sort()
     ).toEqual(ICON_NAMES);
 
-    // Verify all 46 SVG assets are flutter_svg-compatible (valid 24x24 viewBox, no CSS var(--...) expressions)
+    // Verify all 3,596 SVG assets are flutter_svg-compatible (valid 24x24 viewBox, no CSS var(--...) expressions)
     for (const iconName of ICON_NAMES) {
       const [duotoneSvg, colorSvg] = await Promise.all([
         fs.readFile(path.join(duotoneDir, `${iconName}.svg`), "utf8"),
@@ -127,7 +128,7 @@ describe("Phase 3A: slatico_icons Flutter Package Generation & Verification", ()
       expect(colorSvg).toContain('viewBox="0 0 24 24"');
       expect(colorSvg).toContain('width="24"');
       expect(colorSvg).toContain('height="24"');
-      expect(colorSvg).toContain("#FF6040");
+      expect(colorSvg).toMatch(/fill="#[0-9A-Fa-f]{6}"/);
     }
   });
 

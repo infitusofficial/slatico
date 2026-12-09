@@ -8,22 +8,20 @@ import {
   CloudCheckIcon,
   CloudIcon,
   CreditCardIcon,
-  EnvelopeIcon,
-  EnvelopeOpenIcon,
-  GearIcon,
-  HouseIcon,
-  LayoutDashboardIcon,
+  MailIcon,
+  MailOpenIcon,
+  SettingsIcon,
+  HomeIcon,
+  DashboardIcon,
   LockIcon,
-  LockOpenIcon,
-  MagnifyingGlassIcon,
+  UnlockIcon,
+  SearchIcon,
   MinusIcon,
-  PencilIcon,
+  EditIcon,
   PlusIcon,
-  ShieldCheckIcon,
   ShieldIcon,
-  SlidersHorizontalIcon,
+  SlidersIcon,
   TrashIcon,
-  TrashXIcon,
   TrendUpIcon,
   UserIcon,
   type SlaticoIconProps
@@ -42,22 +40,20 @@ const TIER1_ICONS: readonly Tier1ShowcaseItem[] = [
   { name: "cloud", label: "Cloud", importPath: "@slatico/react", Component: CloudIcon },
   { name: "cloud-check", label: "Cloud Check", importPath: "@slatico/react", Component: CloudCheckIcon },
   { name: "credit-card", label: "Credit Card", importPath: "@slatico/react", Component: CreditCardIcon },
-  { name: "envelope", label: "Envelope", importPath: "@slatico/react", Component: EnvelopeIcon },
-  { name: "envelope-open", label: "Envelope Open", importPath: "@slatico/react", Component: EnvelopeOpenIcon },
-  { name: "gear", label: "Gear", importPath: "@slatico/react", Component: GearIcon },
-  { name: "house", label: "House", importPath: "@slatico/react", Component: HouseIcon },
-  { name: "layout-dashboard", label: "Layout Dashboard", importPath: "@slatico/react", Component: LayoutDashboardIcon },
+  { name: "mail", label: "Mail", importPath: "@slatico/react", Component: MailIcon },
+  { name: "mail-open", label: "Mail Open", importPath: "@slatico/react", Component: MailOpenIcon },
+  { name: "settings", label: "Settings", importPath: "@slatico/react", Component: SettingsIcon },
+  { name: "home", label: "Home", importPath: "@slatico/react", Component: HomeIcon },
+  { name: "dashboard", label: "Dashboard", importPath: "@slatico/react", Component: DashboardIcon },
   { name: "lock", label: "Lock", importPath: "@slatico/react", Component: LockIcon },
-  { name: "lock-open", label: "Lock Open", importPath: "@slatico/react", Component: LockOpenIcon },
-  { name: "magnifying-glass", label: "Magnifying Glass", importPath: "@slatico/react", Component: MagnifyingGlassIcon },
+  { name: "unlock", label: "Unlock", importPath: "@slatico/react", Component: UnlockIcon },
+  { name: "search", label: "Search", importPath: "@slatico/react", Component: SearchIcon },
   { name: "minus", label: "Minus", importPath: "@slatico/react", Component: MinusIcon },
-  { name: "pencil", label: "Pencil", importPath: "@slatico/react", Component: PencilIcon },
+  { name: "edit", label: "Edit", importPath: "@slatico/react", Component: EditIcon },
   { name: "plus", label: "Plus", importPath: "@slatico/react", Component: PlusIcon },
   { name: "shield", label: "Shield", importPath: "@slatico/react", Component: ShieldIcon },
-  { name: "shield-check", label: "Shield Check", importPath: "@slatico/react", Component: ShieldCheckIcon },
-  { name: "sliders-horizontal", label: "Sliders Horizontal", importPath: "@slatico/react", Component: SlidersHorizontalIcon },
+  { name: "sliders", label: "Sliders", importPath: "@slatico/react", Component: SlidersIcon },
   { name: "trash", label: "Trash", importPath: "@slatico/react", Component: TrashIcon },
-  { name: "trash-x", label: "Trash X", importPath: "@slatico/react", Component: TrashXIcon },
   { name: "trend-up", label: "Trend Up", importPath: "@slatico/react", Component: TrendUpIcon },
   { name: "user", label: "User", importPath: "@slatico/react", Component: UserIcon },
   { name: "wallet", label: "Wallet", importPath: "@slatico/react/icons/wallet", Component: WalletIcon }
@@ -85,7 +81,7 @@ export function StyleShowcase() {
         <div>
           <div className="flex items-center gap-2">
             <span className="rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
-              Tier 1 Production Collection ({CATALOG_SUMMARY.totalFamilies} Families · {CATALOG_SUMMARY.totalVariants} Variants)
+              Featured Icons ({TIER1_ICONS.length} of {CATALOG_SUMMARY.totalFamilies} Families)
             </span>
             <span className="text-xs text-zinc-500 dark:text-zinc-400">
               Rendered via <code className="font-mono">@slatico/react</code> &amp; subpath imports
@@ -200,7 +196,7 @@ export function StyleShowcase() {
                 </p>
               </div>
               <span className="shrink-0 rounded bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
-                tier-1
+                featured
               </span>
             </div>
 

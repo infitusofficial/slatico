@@ -1,15 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import type { SlaticoIconName } from "@slatico/core";
 import { CATALOG_SUMMARY } from "../generated/catalog-summary";
-import {
-  FONT_COMPATIBLE_STYLES,
-  FONT_FAMILIES,
-  getFontGlyph,
-  getFontHtmlSnippet,
-  type SlaticoFontCompatibleStyle
-} from "@slatico/font";
+// Only the featured glyphs: importing @slatico/font here would bundle the whole glyph table.
+import { FONT_DEMO } from "../generated/font-demo";
+import "../generated/font-demo.css";
+
+type FontStyle = (typeof FONT_DEMO.styles)[number];
+type FontIconName = (typeof FONT_DEMO.icons)[number]["name"];
+
+function getDemoGlyph(iconName: FontIconName, style: FontStyle) {
+  const icon = FONT_DEMO.icons.find((entry) => entry.name === iconName)!;
+  return { className: `slatico-${iconName}-${style}`, codepointHex: icon.codepointHex };
+}
+
+const glyphSnippet = (iconName: FontIconName, style: FontStyle) =>
+  `<i class="slatico slatico-${iconName}-${style}" aria-hidden="true"></i>`;
 
 const FONT_SIZE_PRESETS = [16, 24, 32, 48] as const;
 
@@ -21,37 +27,22 @@ const FONT_COLOR_PRESETS = [
   { label: "Rose", value: "#F43F5E" }
 ] as const;
 
-const FEATURED_FONT_ICONS: readonly SlaticoIconName[] = [
-  "house",
-  "bell",
-  "user",
-  "shield-check",
-  "wallet",
-  "lock",
-  "credit-card",
-  "gear",
-  "trash",
-  "pencil",
-  "cloud-check",
-  "sliders-horizontal"
-];
-
 export function IconFontDemo() {
   const [selectedStyle, setSelectedStyle] =
-    useState<SlaticoFontCompatibleStyle>("regular");
-  const [selectedIcon, setSelectedIcon] = useState<SlaticoIconName>("house");
+    useState<FontStyle>("regular");
+  const [selectedIcon, setSelectedIcon] = useState<FontIconName>("bell");
   const [fontSize, setFontSize] = useState<number>(24);
   const [fontColor, setFontColor] = useState<string>("currentColor");
 
-  const activeGlyph = getFontGlyph(selectedIcon, selectedStyle);
+  const activeGlyph = getDemoGlyph(selectedIcon, selectedStyle);
 
   const htmlUsageSnippet = `<link rel="stylesheet" href="slatico.css">
 
 <!-- Selected Icon (${selectedIcon} • ${selectedStyle} • ${activeGlyph.codepointHex}) -->
-${getFontHtmlSnippet(selectedIcon, selectedStyle)}
+${glyphSnippet(selectedIcon, selectedStyle)}
 
 <!-- Examples across styles -->
-<i class="slatico slatico-house-regular" aria-hidden="true"></i>
+<i class="slatico slatico-wallet-regular" aria-hidden="true"></i>
 <i class="slatico slatico-bell-bold" aria-hidden="true"></i>
 <i class="slatico slatico-user-fill" aria-hidden="true"></i>`;
 
@@ -73,16 +64,18 @@ ${getFontHtmlSnippet(selectedIcon, selectedStyle)}
             </span>
             <span className="min-w-0 break-words font-mono text-xs text-muted-foreground">
               WOFF2 • WOFF • TTF • CSS • 5 Monochrome Styles × {CATALOG_SUMMARY.totalFamilies} Icons ={" "}
-              {CATALOG_SUMMARY.totalFamilies * FONT_COMPATIBLE_STYLES.length} Glyphs
+              {CATALOG_SUMMARY.totalFamilies * FONT_DEMO.styles.length} Glyphs
             </span>
           </div>
           <h3 className="mt-1.5 text-base font-bold text-foreground sm:text-lg">
             Production Icon Font System (HTML, PHP, WordPress &amp; Laravel Ready)
           </h3>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Live CSS icon font glyphs rendered directly from{" "}
+            Live CSS icon font glyphs, subset to this demo, with the same classes as{" "}
             <code className="break-all font-mono text-foreground">@slatico/font/slatico.css</code>{" "}
-            with stable Unicode Private Use Area (<code className="font-mono text-foreground">U+E001–U+E01B</code>) codepoints.
+            with stable Unicode Private Use Area (<code className="font-mono text-foreground">
+              {`U+${FONT_DEMO.firstCodepoint.slice(2)}–U+${FONT_DEMO.lastCodepoint.slice(2)}`}
+            </code>) codepoints.
           </p>
         </div>
 
@@ -92,7 +85,7 @@ ${getFontHtmlSnippet(selectedIcon, selectedStyle)}
           role="group"
           aria-label="Select Icon Font Style"
         >
-          {FONT_COMPATIBLE_STYLES.map((style) => {
+          {FONT_DEMO.styles.map((style) => {
             const isSelected = selectedStyle === style;
             return (
               <button
@@ -173,13 +166,13 @@ ${getFontHtmlSnippet(selectedIcon, selectedStyle)}
                 ({activeGlyph.codepointHex})
               </span>
               <span className="font-mono text-[11px] text-muted-foreground">
-                {FONT_FAMILIES[selectedStyle]}
+                {FONT_DEMO.familyNames[selectedStyle]}
               </span>
             </div>
 
             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
-              {FONT_COMPATIBLE_STYLES.map((style) => {
-                const glyph = getFontGlyph(selectedIcon, style);
+              {FONT_DEMO.styles.map((style) => {
+                const glyph = getDemoGlyph(selectedIcon, style);
                 const isCurrent = style === selectedStyle;
                 return (
                   <button
@@ -210,19 +203,19 @@ ${getFontHtmlSnippet(selectedIcon, selectedStyle)}
             </div>
           </div>
 
-          {/* Interactive Grid of Real Tier 1 Font Glyphs */}
+          {/* Interactive grid of real font glyphs */}
           <div className="min-w-0">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-1">
               <span className="text-xs font-medium text-muted-foreground">
-                Click any Tier 1 glyph below to inspect its CSS class &amp; Unicode PUA assignment:
+                Click any glyph below to inspect its CSS class &amp; Unicode PUA assignment:
               </span>
               <span className="max-w-full truncate font-mono text-[11px] text-muted-foreground">
                 .{activeGlyph.className}
               </span>
             </div>
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-              {FEATURED_FONT_ICONS.map((iconName) => {
-                const glyph = getFontGlyph(iconName, selectedStyle);
+              {FONT_DEMO.icons.map(({ name: iconName }) => {
+                const glyph = getDemoGlyph(iconName, selectedStyle);
                 const isSelected = selectedIcon === iconName;
                 return (
                   <button

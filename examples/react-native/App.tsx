@@ -23,33 +23,32 @@ import {
   CloudCheckIcon,
   CloudIcon,
   CreditCardIcon,
-  EnvelopeIcon,
-  EnvelopeOpenIcon,
-  GearIcon,
-  HouseIcon,
-  LayoutDashboardIcon,
+  MailIcon,
+  MailOpenIcon,
+  SettingsIcon,
+  HomeIcon,
+  DashboardIcon,
   LockIcon,
-  LockOpenIcon,
-  MagnifyingGlassIcon,
+  UnlockIcon,
+  SearchIcon,
   MinusIcon,
-  PencilIcon,
+  EditIcon,
   PlusIcon,
-  ShieldCheckIcon,
   ShieldIcon,
-  SlidersHorizontalIcon,
+  SlidersIcon,
   TrashIcon,
-  TrashXIcon,
   TrendUpIcon,
   UserIcon,
   WalletIcon,
   type SlaticoNativeIconProps
 } from "@slatico/react-native";
 // Verify direct subpath tree-shakeable imports alongside barrel imports
-import { ShieldCheckColorIcon } from "@slatico/react-native/icons/shield-check";
+import { ShieldColorIcon } from "@slatico/react-native/icons/shield";
 import { WalletDuotoneIcon } from "@slatico/react-native/icons/wallet";
 
+/** The icons this gallery imports: a sample of the library, not all of it. */
 export const ICON_COMPONENTS: Readonly<
-  Record<SlaticoIconName, ComponentType<SlaticoNativeIconProps>>
+  Partial<Record<SlaticoIconName, ComponentType<SlaticoNativeIconProps>>>
 > = {
   "arrow-down": ArrowDownIcon,
   "arrow-up": ArrowUpIcon,
@@ -59,26 +58,26 @@ export const ICON_COMPONENTS: Readonly<
   cloud: CloudIcon,
   "cloud-check": CloudCheckIcon,
   "credit-card": CreditCardIcon,
-  envelope: EnvelopeIcon,
-  "envelope-open": EnvelopeOpenIcon,
-  gear: GearIcon,
-  house: HouseIcon,
-  "layout-dashboard": LayoutDashboardIcon,
+  mail: MailIcon,
+  "mail-open": MailOpenIcon,
+  settings: SettingsIcon,
+  home: HomeIcon,
+  dashboard: DashboardIcon,
   lock: LockIcon,
-  "lock-open": LockOpenIcon,
-  "magnifying-glass": MagnifyingGlassIcon,
+  unlock: UnlockIcon,
+  search: SearchIcon,
   minus: MinusIcon,
-  pencil: PencilIcon,
+  edit: EditIcon,
   plus: PlusIcon,
   shield: ShieldIcon,
-  "shield-check": ShieldCheckIcon,
-  "sliders-horizontal": SlidersHorizontalIcon,
+  sliders: SlidersIcon,
   trash: TrashIcon,
-  "trash-x": TrashXIcon,
   "trend-up": TrendUpIcon,
   user: UserIcon,
   wallet: WalletIcon
 };
+
+const SHOWCASE_NAMES = ICON_NAMES.filter((name) => ICON_COMPONENTS[name] !== undefined);
 
 const SIZE_OPTIONS = [16, 20, 24, 32, 40, 48] as const;
 
@@ -125,7 +124,7 @@ export default function App(props: SlaticoShowcaseProps): ReactElement {
   const [searchQuery, setSearchQuery] = useState<string>("");
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
-  const filteredIconNames = ICON_NAMES.filter((name) =>
+  const filteredIconNames = SHOWCASE_NAMES.filter((name) =>
     normalizedQuery.length === 0 ? true : name.includes(normalizedQuery)
   );
 
@@ -156,12 +155,12 @@ export default function App(props: SlaticoShowcaseProps): ReactElement {
                 Slatico React Native
               </Text>
               <Text style={[styles.subtitle, { color: textSecondary }]}>
-                {ICON_NAMES.length} families × {SLATICO_STYLES.length} styles ={" "}
-                {ICON_NAMES.length * SLATICO_STYLES.length} native vector variants
+                {SHOWCASE_NAMES.length} families × {SLATICO_STYLES.length} styles ={" "}
+                {SHOWCASE_NAMES.length * SLATICO_STYLES.length} native vector variants
               </Text>
             </View>
             <View style={styles.headerBadges}>
-              <ShieldCheckColorIcon size={28} title="Verified Native" />
+              <ShieldColorIcon size={28} title="Verified Native" />
               <WalletDuotoneIcon
                 size={28}
                 color={primaryColor}
@@ -178,7 +177,7 @@ export default function App(props: SlaticoShowcaseProps): ReactElement {
           <TextInput
             value={searchQuery}
             onChangeText={setSearchQuery}
-            placeholder={`Filter ${ICON_NAMES.length} icon families by name...`}
+            placeholder={`Filter ${SHOWCASE_NAMES.length} icon families by name...`}
             placeholderTextColor={textSecondary}
             style={[
               styles.searchInput,
@@ -364,7 +363,7 @@ export default function App(props: SlaticoShowcaseProps): ReactElement {
                   { color: showAll161 ? "#FFFFFF" : textPrimary }
                 ]}
               >
-                {showAll161 ? `Showing All ${ICON_NAMES.length * 7} Variants` : `Show All ${ICON_NAMES.length * 7} Matrix`}
+                {showAll161 ? `Showing All ${SHOWCASE_NAMES.length * 7} Variants` : `Show All ${SHOWCASE_NAMES.length * 7} Matrix`}
               </Text>
             </Pressable>
           </View>
@@ -373,7 +372,7 @@ export default function App(props: SlaticoShowcaseProps): ReactElement {
         {/* 7-Style Comparison Strip */}
         <View style={[styles.card, { backgroundColor: cardBg, borderColor }]}>
           <Text style={[styles.sectionTitle, { color: textPrimary }]}>
-            7-Style Comparison (house)
+            7-Style Comparison (home)
           </Text>
           <View style={styles.comparisonRow}>
             {SLATICO_STYLES.map((styleName) => (
@@ -384,13 +383,13 @@ export default function App(props: SlaticoShowcaseProps): ReactElement {
                   { borderColor, backgroundColor: surfaceBg }
                 ]}
               >
-                <HouseIcon
+                <HomeIcon
                   variant={styleName}
                   size={iconSize}
                   color={primaryColor}
                   secondaryColor={secondaryColor}
                   secondaryOpacity={secondaryOpacity}
-                  title={`house ${styleName}`}
+                  title={`home ${styleName}`}
                 />
                 <Text style={[styles.cellCaption, { color: textSecondary }]}>
                   {styleName}
@@ -404,10 +403,10 @@ export default function App(props: SlaticoShowcaseProps): ReactElement {
         {showAll161 ? (
           <View style={[styles.card, { backgroundColor: cardBg, borderColor }]}>
             <Text style={[styles.sectionTitle, { color: textPrimary }]}>
-              Complete {ICON_NAMES.length * SLATICO_STYLES.length}-Variant Matrix ({filteredIconNames.length} × 7)
+              Complete {SHOWCASE_NAMES.length * SLATICO_STYLES.length}-Variant Matrix ({filteredIconNames.length} × 7)
             </Text>
             {filteredIconNames.map((iconName) => {
-              const IconComponent = ICON_COMPONENTS[iconName];
+              const IconComponent = ICON_COMPONENTS[iconName]!;
               return (
                 <View
                   key={iconName}
@@ -438,11 +437,11 @@ export default function App(props: SlaticoShowcaseProps): ReactElement {
           <View style={[styles.card, { backgroundColor: cardBg, borderColor }]}>
             <Text style={[styles.sectionTitle, { color: textPrimary }]}>
               Icon Gallery — {selectedStyle} ({filteredIconNames.length} of{" "}
-              {ICON_NAMES.length})
+              {SHOWCASE_NAMES.length})
             </Text>
             <View style={styles.galleryGrid}>
               {filteredIconNames.map((iconName) => {
-                const IconComponent = ICON_COMPONENTS[iconName];
+                const IconComponent = ICON_COMPONENTS[iconName]!;
                 return (
                   <View
                     key={iconName}

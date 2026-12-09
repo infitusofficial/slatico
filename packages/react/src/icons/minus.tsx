@@ -12,43 +12,43 @@ function renderMinusVariant(variant: SlaticoStyle, _instanceId: string): ReactNo
     case "thin":
       return (
         <>
-        <path fill="currentColor" d="M21 11.625a.375.375 0 0 1 0 .75H3a.375.375 0 0 1 0-.75z" />
+        <path fill="currentColor" d="M19 11.625a.375.375 0 0 1 0 .75H5a.375.375 0 0 1 0-.75z" />
         </>
       );
     case "light":
       return (
         <>
-        <path fill="currentColor" d="M20 11.5a.5.5 0 0 1 0 1H2a.5.5 0 0 1 0-1z" />
+        <path fill="currentColor" d="M19 11.5a.5.5 0 0 1 0 1H5a.5.5 0 0 1 0-1z" />
         </>
       );
     case "regular":
       return (
         <>
-        <path fill="currentColor" d="M21 11.425a.575.575 0 0 1 0 1.15H3a.575.575 0 0 1 0-1.15z" />
+        <path fill="currentColor" d="M19 11.425a.575.575 0 0 1 0 1.15H5a.575.575 0 0 1 0-1.15z" />
         </>
       );
     case "bold":
       return (
         <>
-        <path fill="currentColor" d="M21 10.875a1.125 1.125 0 0 1 0 2.25H3a1.125 1.125 0 0 1 0-2.25z" />
+        <path fill="currentColor" d="M19 10.875a1.125 1.125 0 0 1 0 2.25H5a1.125 1.125 0 0 1 0-2.25z" />
         </>
       );
     case "fill":
       return (
         <>
-        <path fill="currentColor" d="M21 11.425a.575.575 0 0 1 0 1.15H3a.575.575 0 0 1 0-1.15z" />
+        <path fill="currentColor" d="M19 11.25a.75.75 0 0 1 0 1.5H5a.75.75 0 0 1 0-1.5z" />
         </>
       );
     case "duotone":
       return (
         <>
-        <path fill="currentColor" d="M21 11.425a.575.575 0 0 1 0 1.15H3a.575.575 0 0 1 0-1.15z" />
+        <path fill="currentColor" d="M19 11.425a.575.575 0 0 1 0 1.15H5a.575.575 0 0 1 0-1.15z" />
         </>
       );
     case "color":
       return (
         <>
-        <path fill="var(--slatico-primary-color, #FF6040)" d="M21 11.425a.575.575 0 0 1 0 1.15H3a.575.575 0 0 1 0-1.15z" />
+        <path fill="var(--slatico-primary-color, #FF6040)" d="M19 11.425a.575.575 0 0 1 0 1.15H5a.575.575 0 0 1 0-1.15z" />
         </>
       );
   }

@@ -3,7 +3,7 @@
 import { createElement, useEffect, useState } from "react";
 import { defineSlaticoIconElement, registerSlaticoIcons } from "@slatico/web";
 import { bellIconDef } from "@slatico/web/icons/bell";
-import { shieldCheckIconDef } from "@slatico/web/icons/shield-check";
+import { shieldIconDef } from "@slatico/web/icons/shield";
 import { walletIconDef } from "@slatico/web/icons/wallet";
 
 const FRAMEWORK_SNIPPETS = {
@@ -91,7 +91,7 @@ export function PlatformIntegrationDemo({
   const [webComponentReady, setWebComponentReady] = useState(false);
 
   useEffect(() => {
-    registerSlaticoIcons(bellIconDef, shieldCheckIconDef, walletIconDef);
+    registerSlaticoIcons(bellIconDef, shieldIconDef, walletIconDef);
     defineSlaticoIconElement();
     setWebComponentReady(true);
   }, []);
@@ -101,13 +101,13 @@ export function PlatformIntegrationDemo({
       <div className="flex flex-col justify-between gap-4 border-b border-border pb-5 lg:flex-row lg:items-center">
         <div className="min-w-0">
           <span className="inline-block rounded-md bg-primary-soft px-2.5 py-1 font-mono text-xs font-semibold text-primary">
-            Multi-Framework Tier 1 Integrations
+            Multi-Framework Integrations
           </span>
           <h3 className="mt-2 text-base font-bold text-foreground sm:text-lg">
             Live Web Component, SVG Sprite &amp; Multi-Framework Code Contracts
           </h3>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-            Inspect how the same authored 24×24 Tier 1 SVG sources compile into React, Vue 3, Native Web Components, SVG Sprites, and React Native.
+            Inspect how the same authored 24×24 SVG sources compile into React, Vue 3, Native Web Components, SVG Sprites, and React Native.
           </p>
         </div>
 

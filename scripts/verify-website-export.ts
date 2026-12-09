@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { SLATICO_STYLES } from "../packages/core/src/index.js";
 import { SVG_ASSETS } from "../packages/svg/src/generated/svg-data.js";
+import { FONT_DEMO } from "../apps/website/src/generated/font-demo.js";
 import { SITE_ICON_SVG } from "../apps/website/src/generated/site-icons.js";
 import {
   metaShardFile,
@@ -81,7 +82,7 @@ const allowed = new Set<string>(Object.values(SITE_ICON_SVG));
  * The homepage platform demo registers the published `@slatico/web` definitions of exactly these
  * families (a fixed showcase of the SDK, independent of catalog size).
  */
-const DEMO_FAMILIES = new Set(["bell", "shield-check", "wallet"]);
+const DEMO_FAMILIES = new Set(["bell", "shield", "wallet"]);
 const allowedSources = Object.entries(SVG_ASSETS).flatMap(([name, variants]) =>
   Object.values(variants)
     .map((variant) => variant.innerSvg)
@@ -95,7 +96,7 @@ for (const [name, variants] of Object.entries(SVG_ASSETS)) {
     const inner = variants[style as keyof typeof variants].innerSvg;
     if (allowed.has(inner) || DEMO_FAMILIES.has(name)) continue;
     const d = /\sd="([^"]{40,})"/.exec(inner)?.[1];
-    // Path data shared verbatim with an allowed variant (e.g. shield inside shield-check) is
+    // Path data shared verbatim with an allowed variant (e.g. shield inside shield) is
     // indistinguishable, so it is not counted.
     if (!d || allowedSources.some((svg) => svg.includes(d))) continue;
     if (jsSources.some((src) => src.includes(d))) leaked.push(`${name}:${style}`);
@@ -104,6 +105,28 @@ for (const [name, variants] of Object.entries(SVG_ASSETS)) {
 if (leaked.length > 0) {
   failures.push(`${leaked.length} icon variants are bundled into client JavaScript (e.g. ${leaked.slice(0, 5).join(", ")}).`);
 }
+
+// 5. The icon font ships as a fixed demo subset, never the full glyph table or stylesheet.
+if (jsSources.some((src) => src.includes("shorthandClassName"))) {
+  failures.push("The @slatico/font glyph table is bundled into client JavaScript.");
+}
+const fontGlyphClasses = new Set(
+  files
+    .filter((f) => f.endsWith(".css"))
+    .flatMap((f) => [
+      ...readFileSync(f, "utf8").matchAll(/\.slatico-[a-z0-9-]+-(?:thin|light|regular|bold|fill)::?before/g)
+    ])
+    .map((match) => match[0].replace(/::?before$/, ""))
+);
+const maxGlyphClasses = FONT_DEMO.icons.length * FONT_DEMO.styles.length;
+if (fontGlyphClasses.size > maxGlyphClasses) {
+  failures.push(`CSS defines ${fontGlyphClasses.size} icon font glyph classes; the demo needs ${maxGlyphClasses}.`);
+}
+const pageCssKB = (page: string) => {
+  const html = readFileSync(path.join(OUT_DIR, page), "utf8");
+  const hrefs = [...new Set([...html.matchAll(/(\/_next\/static\/[^"'\\]+\.css)/g)].map((m) => m[1]!))];
+  return +(hrefs.reduce((sum, href) => sum + statSync(path.join(OUT_DIR, href.slice(1))).size, 0) / 1024).toFixed(1);
+};
 
 // Report.
 const bytes = files.reduce((sum, f) => sum + statSync(f).size, 0);
@@ -128,6 +151,9 @@ console.log(
       catalogFiles,
       totalMB: +(bytes / 1024 / 1024).toFixed(2),
       bundledIconVariants: leaked.length,
+      fontGlyphClasses: fontGlyphClasses.size,
+      homeCssKB: pageCssKB("index.html"),
+      homeHtmlKB: +(statSync(path.join(OUT_DIR, "index.html")).size / 1024).toFixed(1),
       "/icons": pageJs("icons.html"),
       "/": pageJs("index.html"),
       "/docs": pageJs("docs.html")

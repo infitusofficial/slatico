@@ -66,7 +66,7 @@ export default function HomePage() {
                 className="inline-flex items-center gap-2 rounded-[32px] squircle bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-xs transition-colors hover:bg-primary-hover"
               >
                 <DynamicSlaticoIcon
-                  name="magnifying-glass"
+                  name="search"
                   style="bold"
                   size={16}
                 />
@@ -185,7 +185,7 @@ export default function HomePage() {
                 </div>
                 <div className="my-5 flex items-center justify-center gap-3 rounded-[20px] squircle border border-border bg-surface-subtle py-4 text-foreground">
                   <DynamicSlaticoIcon
-                    name="shield-check"
+                    name="shield"
                     style={styleSpec.id}
                     size={26}
                     secondaryColor="var(--primary)"

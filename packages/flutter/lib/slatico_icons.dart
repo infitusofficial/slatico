@@ -1,8 +1,8 @@
 /// Official Flutter icon package for **Slatico by Infitus Creative Studio**.
 ///
 /// Provides:
-/// - [SlaticoIcons]: 115 tree-shakeable monochrome `IconData` constants across
-///   `thin`, `light`, `regular`, `bold`, and `fill` styles (`23` Tier 1 icon families).
+/// - [SlaticoIcons]: 8,990 tree-shakeable monochrome `IconData` constants across
+///   `thin`, `light`, `regular`, `bold`, and `fill` styles (1,798 icon families).
 /// - [SlaticoIcon]: Universal Flutter widget supporting all 7 official styles,
 ///   including multi-layer `duotone` (custom `color`, `secondaryColor`, and
 ///   `secondaryOpacity`) and multicolor `color` vector SVGs via `flutter_svg`.

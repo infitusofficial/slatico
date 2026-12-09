@@ -19,7 +19,7 @@ import {
 } from "../packages/svg/src/index.js";
 import {
   BellColorIcon as ReactBellColorIcon,
-  ShieldCheckColorIcon as ReactShieldCheckColorIcon
+  ShieldColorIcon as ReactShieldColorIcon
 } from "../packages/react/src/index.js";
 import {
   BellBoldIcon as VueBellBoldIcon,
@@ -30,7 +30,7 @@ import {
   BellLightIcon as VueBellLightIcon,
   BellRegularIcon as VueBellRegularIcon,
   BellThinIcon as VueBellThinIcon,
-  ShieldCheckColorIcon as VueShieldCheckColorIcon,
+  ShieldColorIcon as VueShieldColorIcon,
   WalletIcon as VueWalletIcon
 } from "../packages/vue/src/index.js";
 import { BellIcon as DirectVueBellIcon } from "../packages/vue/src/icons/bell.js";
@@ -40,28 +40,28 @@ import {
   clearRegisteredSlaticoIcons,
   getRegisteredSlaticoIcon,
   registerSlaticoIcons,
-  shieldCheckIconDef
+  shieldIconDef
 } from "../packages/web/src/index.js";
 import { walletIconDef as DirectWebWalletDef } from "../packages/web/src/icons/wallet.js";
 
 const execFileAsync = promisify(execFile);
 
-describe("Phase 2A & Tier 1: @slatico/react & @slatico/svg instance ID scoping & sprites", () => {
-  it("scopes SVG gradient/mask/clipPath IDs per rendered instance and renders Tier 1 color icons cleanly", () => {
+describe("Phase 2A: @slatico/react & @slatico/svg instance ID scoping & sprites", () => {
+  it("scopes SVG gradient/mask/clipPath IDs per rendered instance and renders color icons cleanly", () => {
     const twoColorIcons = renderToStaticMarkup(
       createElement(
         "div",
         null,
         createElement(ReactBellColorIcon, { size: 24 }),
         createElement(ReactBellColorIcon, { size: 32 }),
-        createElement(ReactShieldCheckColorIcon, { size: 24 })
+        createElement(ReactShieldColorIcon, { size: 24 })
       )
     );
 
     expect(twoColorIcons).toContain('fill="var(--slatico-primary-color, #FF6040)"');
     expect(twoColorIcons).toContain('fill="var(--slatico-secondary-color, #000000)"');
     expect(twoColorIcons).toContain('data-slatico-icon="bell"');
-    expect(twoColorIcons).toContain('data-slatico-icon="shield-check"');
+    expect(twoColorIcons).toContain('data-slatico-icon="shield"');
 
     // Verify scopeSvgIds rewrites slatico-* IDs and url(#slatico-*) references deterministically
     const sampleGradSvg =
@@ -74,7 +74,7 @@ describe("Phase 2A & Tier 1: @slatico/react & @slatico/svg instance ID scoping &
     expect(scopedA).not.toBe(scopedB);
   });
 
-  it("provides variant-specific SVG sprites, stable symbol IDs, programmatic lookup, and physical dist files for all 23 Tier 1 icons", async () => {
+  it("provides variant-specific SVG sprites, stable symbol IDs, programmatic lookup, and physical dist files for all 1,798 icons", async () => {
     for (const style of SLATICO_STYLES) {
       const sprite = getSvgSprite(style);
       expect(sprite).toBe(SVG_SPRITES[style]);
@@ -127,7 +127,7 @@ describe("Phase 2A & Tier 1: @slatico/react & @slatico/svg instance ID scoping &
   });
 });
 
-describe("Phase 2A & Tier 1: @slatico/vue Vue 3 SSR & Consumer Application Verification", () => {
+describe("Phase 2A: @slatico/vue Vue 3 SSR & Consumer Application Verification", () => {
   it("renders all 7 variants, custom colors, Duotone props, and accessibility in a Vue 3 SSR app", async () => {
     expect(DirectVueBellIcon).toBe(VueBellIcon);
 
@@ -147,7 +147,7 @@ describe("Phase 2A & Tier 1: @slatico/vue Vue 3 SSR & Consumer Application Verif
             title: "Vue Duotone Bell"
           }),
           vueH(VueBellColorIcon, { size: 36 }),
-          vueH(VueShieldCheckColorIcon, { size: 28 }),
+          vueH(VueShieldColorIcon, { size: 28 }),
           vueH(VueWalletIcon, { variant: "duotone", secondaryColor: "#EC4899" })
         ]);
       }
@@ -165,12 +165,12 @@ describe("Phase 2A & Tier 1: @slatico/vue Vue 3 SSR & Consumer Application Verif
   });
 });
 
-describe("Phase 2A & Tier 1: @slatico/web Native Web Components Verification", () => {
+describe("Phase 2A: @slatico/web Native Web Components Verification", () => {
   it("supports selective icon registration, all 7 variants, Duotone attributes, and accessibility", () => {
     clearRegisteredSlaticoIcons();
     expect(getRegisteredSlaticoIcon("bell")).toBeUndefined();
 
-    registerSlaticoIcons(bellIconDef, shieldCheckIconDef, DirectWebWalletDef);
+    registerSlaticoIcons(bellIconDef, shieldIconDef, DirectWebWalletDef);
     expect(getRegisteredSlaticoIcon("bell")).toBe(bellIconDef);
     expect(getRegisteredSlaticoIcon("wallet")).toBe(DirectWebWalletDef);
 
@@ -212,7 +212,7 @@ describe("Phase 2A & Tier 1: @slatico/web Native Web Components Verification", (
   });
 });
 
-describe("Phase 2A & Tier 1: @slatico/react-native Components Verification", () => {
+describe("Phase 2A: @slatico/react-native Components Verification", () => {
   it("generates valid React Native SVG component trees across all 7 styles, Duotone props, and multicolor vectors", async () => {
     const repoRoot = process.cwd();
     const rnSrc = await import("../packages/react-native/src/index.js");
@@ -268,7 +268,7 @@ describe("Phase 2A & Tier 1: @slatico/react-native Components Verification", () 
   });
 });
 
-describe("Phase 2A & Tier 1: Isolated Tarball Packing & Consumer Installation Verification", () => {
+describe("Phase 2A: Isolated Tarball Packing & Consumer Installation Verification", () => {
   it(
     "packs @slatico/core, @slatico/svg, @slatico/react, @slatico/vue, @slatico/web, and @slatico/react-native with pnpm pack and verifies imports in an isolated consumer project",
     async () => {
@@ -344,14 +344,14 @@ import { SLATICO_STYLES, ICON_CATALOG, ICON_NAMES } from "@slatico/core";
 import { getSvgAsset, getSvgSprite, renderSvgMarkup } from "@slatico/svg";
 import { BellIcon } from "@slatico/react";
 import { WalletIcon } from "@slatico/react/icons/wallet";
-import { ShieldCheckDuotoneIcon as VueShieldDuotone } from "@slatico/vue/icons/shield-check";
+import { ShieldDuotoneIcon as VueShieldDuotone } from "@slatico/vue/icons/shield";
 import { registerSlaticoIcons, buildSlaticoWebElementMarkup } from "@slatico/web";
 import { bellIconDef } from "@slatico/web/icons/bell";
 
 assert.equal(SLATICO_STYLES.length, 7);
-assert.equal(ICON_NAMES.length, 27);
-assert.equal(ICON_CATALOG.totalIcons, 27);
-assert.equal(ICON_CATALOG.totalVariants, 189);
+assert.equal(ICON_NAMES.length, 1798);
+assert.equal(ICON_CATALOG.totalIcons, 1798);
+assert.equal(ICON_CATALOG.totalVariants, 12586);
 
 const svgAsset = getSvgAsset("bell", "thin");
 assert.ok(svgAsset.svg.includes('fill="currentColor"'));
@@ -391,6 +391,6 @@ console.log("ISOLATED_CONSUMER_OK");
         await fs.rm(tmpConsumerDir, { recursive: true, force: true });
       }
     },
-    30000
+    1_200_000
   );
 });

@@ -6,13 +6,13 @@ import type { SlaticoWebIconDefinition } from "../index.js";
 export const minusIconDef: SlaticoWebIconDefinition = {
   name: "minus",
   variants: {
-  "thin": "<path fill=\"currentColor\" d=\"M21 11.625a.375.375 0 0 1 0 .75H3a.375.375 0 0 1 0-.75z\"/>",
-  "light": "<path fill=\"currentColor\" d=\"M20 11.5a.5.5 0 0 1 0 1H2a.5.5 0 0 1 0-1z\"/>",
-  "regular": "<path fill=\"currentColor\" d=\"M21 11.425a.575.575 0 0 1 0 1.15H3a.575.575 0 0 1 0-1.15z\"/>",
-  "bold": "<path fill=\"currentColor\" d=\"M21 10.875a1.125 1.125 0 0 1 0 2.25H3a1.125 1.125 0 0 1 0-2.25z\"/>",
-  "fill": "<path fill=\"currentColor\" d=\"M21 11.425a.575.575 0 0 1 0 1.15H3a.575.575 0 0 1 0-1.15z\"/>",
-  "duotone": "<path fill=\"currentColor\" d=\"M21 11.425a.575.575 0 0 1 0 1.15H3a.575.575 0 0 1 0-1.15z\"/>",
-  "color": "<path fill=\"var(--slatico-primary-color, #FF6040)\" d=\"M21 11.425a.575.575 0 0 1 0 1.15H3a.575.575 0 0 1 0-1.15z\"/>"
+  "thin": "<path fill=\"currentColor\" d=\"M19 11.625a.375.375 0 0 1 0 .75H5a.375.375 0 0 1 0-.75z\"/>",
+  "light": "<path fill=\"currentColor\" d=\"M19 11.5a.5.5 0 0 1 0 1H5a.5.5 0 0 1 0-1z\"/>",
+  "regular": "<path fill=\"currentColor\" d=\"M19 11.425a.575.575 0 0 1 0 1.15H5a.575.575 0 0 1 0-1.15z\"/>",
+  "bold": "<path fill=\"currentColor\" d=\"M19 10.875a1.125 1.125 0 0 1 0 2.25H5a1.125 1.125 0 0 1 0-2.25z\"/>",
+  "fill": "<path fill=\"currentColor\" d=\"M19 11.25a.75.75 0 0 1 0 1.5H5a.75.75 0 0 1 0-1.5z\"/>",
+  "duotone": "<path fill=\"currentColor\" d=\"M19 11.425a.575.575 0 0 1 0 1.15H5a.575.575 0 0 1 0-1.15z\"/>",
+  "color": "<path fill=\"var(--slatico-primary-color, #FF6040)\" d=\"M19 11.425a.575.575 0 0 1 0 1.15H5a.575.575 0 0 1 0-1.15z\"/>"
 }
 } as const;
 

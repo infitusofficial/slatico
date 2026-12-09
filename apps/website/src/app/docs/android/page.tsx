@@ -88,7 +88,7 @@ fun HeaderActions() {
 
         // 2. Duotone icon with custom primary color, secondaryColor & secondaryAlpha
         SlaticoIcon(
-            name = SlaticoIconName.SHIELD_CHECK,
+            name = SlaticoIconName.SHIELD,
             style = SlaticoStyle.DUOTONE,
             size = 28.dp,
             color = Color(0xFF010520),
@@ -142,7 +142,7 @@ fun HeaderActions() {
 <ImageView
     android:layout_width="28dp"
     android:layout_height="28dp"
-    android:src="@drawable/slatico_shield_check_duotone"
+    android:src="@drawable/slatico_shield_duotone"
     android:contentDescription="@null"
     android:tint="#010520" />
 
@@ -153,6 +153,12 @@ fun HeaderActions() {
     android:src="@drawable/slatico_wallet_color"
     android:contentDescription="@string/wallet" />`}
         />
+        <p className="text-sm text-muted-foreground">
+          In code, every family has a typed entry in <code className="font-mono text-primary">SlaticoDrawables</code>:
+          read <code className="font-mono text-primary">SlaticoDrawables.Bell.regular</code> for the resource ID, or call{" "}
+          <code className="font-mono text-primary">SlaticoDrawables.of(SlaticoIconName.BELL, SlaticoStyle.REGULAR)</code> when
+          the icon and style are chosen at runtime.
+        </p>
       </section>
 
       {/* 4. Complete Composable Parameter Reference */}

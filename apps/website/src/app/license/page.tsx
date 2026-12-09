@@ -79,6 +79,17 @@ export default function LicensePage() {
           </div>
         </div>
 
+        <div className="rounded-[24px] squircle border border-border bg-surface-subtle p-5">
+          <h2 className="text-sm font-bold text-foreground">Trademark Disclaimer</h2>
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            The brand icons (every icon whose name ends in <code className="font-mono">-logo</code>) depict
+            trademarks and logos that belong to their respective owners. {SITE_CONFIG.brandName} is not affiliated
+            with, endorsed by, or sponsored by those owners. The {SITE_CONFIG.license} License covers the
+            {SITE_CONFIG.brandName} artwork and code only and does not grant any right to use a third-party name,
+            logo, or brand mark. Follow each owner&apos;s brand guidelines when you use one of these icons.
+          </p>
+        </div>
+
         <div>
           <h2 className="text-sm font-bold text-foreground uppercase">
             Full License Text

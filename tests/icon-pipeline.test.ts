@@ -27,7 +27,7 @@ import {
   BellRegularIcon,
   BellThinIcon,
   LockIcon,
-  ShieldCheckIcon,
+  ShieldIcon,
   WalletIcon
 } from "../packages/react/src/index.js";
 import { BellIcon as DirectBellIcon } from "../packages/react/src/icons/bell.js";
@@ -44,35 +44,26 @@ import {
   generateSvgDataModule
 } from "../scripts/generate-icons.js";
 
-const EXPECTED_TIER1_FAMILIES = [
+/** Icons the README, website, and examples refer to by name; every one must be in the catalog. */
+const SPOT_CHECK_FAMILIES = [
+  "anchor",
+  "archive",
   "arrow-down",
-  "arrow-up",
-  "arrow-up-left",
-  "arrow-up-right",
   "bell",
-  "cloud",
-  "cloud-check",
-  "credit-card",
-  "envelope",
-  "envelope-open",
-  "gear",
-  "house",
-  "layout-dashboard",
+  "bookmark",
+  "heart",
+  "home",
   "lock",
-  "lock-open",
-  "magnifying-glass",
-  "minus",
-  "pencil",
-  "plus",
+  "search",
   "shield",
-  "shield-check",
-  "sliders-horizontal",
+  "slack-logo",
   "trash",
-  "trash-x",
-  "trend-up",
   "user",
   "wallet"
 ] as const;
+
+/** Names of the retired demo icons and the old Tier 1 names that no longer exist. */
+const RETIRED_NAMES = ["cube", "sparkle", "house", "magnifying-glass", "shield-check"] as const;
 
 describe("@slatico/core specifications and utilities", () => {
   it("defines all 7 official Slatico styles and catalog tiers in order", () => {
@@ -127,26 +118,30 @@ describe("@slatico/core specifications and utilities", () => {
   });
 });
 
-describe("SVG discovery, validation, and Tier 1 production pipeline", () => {
-  it("validates all 27 Tier 1 production icon families (189 variants) and excludes demo icons from production exports", async () => {
+describe("SVG discovery, validation, and production pipeline", () => {
+  it("validates all 1,798 production icon families (12,586 variants) and excludes demo icons from production exports", async () => {
     const repoRoot = process.cwd();
     const iconsDir = path.join(repoRoot, "icons");
     const result = await discoverAndValidateIcons(iconsDir, repoRoot);
 
     expect(result.valid).toBe(true);
     expect(result.errors).toEqual([]);
-    expect(result.families.length).toBe(27);
-    expect(result.demoFamilies.map((f) => f.name)).toEqual(["cube", "sparkle"]);
+    expect(result.families.length).toBe(1798);
+    // The repo ships no demo icons; demo handling is covered by tests/fixtures/demo-icons below.
+    expect(result.demoFamilies).toEqual([]);
 
-    expect(ICON_NAMES).toEqual(EXPECTED_TIER1_FAMILIES);
-    expect(ICON_CATALOG.totalIcons).toBe(27);
-    expect(ICON_CATALOG.totalVariants).toBe(189);
-    expect(ICON_CATALOG.tiers["tier-1"]).toEqual(EXPECTED_TIER1_FAMILIES);
+    expect(ICON_NAMES.length).toBe(1798);
+    expect([...ICON_NAMES]).toEqual([...ICON_NAMES].sort());
+    for (const name of SPOT_CHECK_FAMILIES) expect(ICON_NAMES).toContain(name);
+    for (const name of RETIRED_NAMES) expect(ICON_NAMES).not.toContain(name);
+    expect(ICON_CATALOG.totalIcons).toBe(1798);
+    expect(ICON_CATALOG.totalVariants).toBe(12586);
+    expect(ICON_CATALOG.tiers["tier-1"]).toEqual(ICON_NAMES);
     expect(ICON_CATALOG.tiers["tier-2"]).toEqual([]);
     expect(ICON_CATALOG.tiers["tier-3"]).toEqual([]);
     expect(ICON_CATALOG.icons.every((entry) => !entry.isDemo && entry.tier === "tier-1")).toBe(true);
 
-    // Verify all 161 refined Tier 1 source SVGs are clean on disk with 0 structural fixes needed
+    // Verify all 12,586 source SVGs are clean on disk with 0 structural fixes needed
     expect(result.structuralFixes.length).toBe(0);
     for (const family of result.families) {
       for (const style of SLATICO_STYLES) {
@@ -186,7 +181,7 @@ describe("SVG discovery, validation, and Tier 1 production pipeline", () => {
     const twoToneDuotone = validateAndOptimizeSvgContent({
       rawSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
         <path d="M4 4h16v16H4z" fill="#818CF8" fill-opacity="0.35"/>
-        <path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.75"/>
+        <path d="M6 6h12v12H6z" fill="currentColor"/>
       </svg>`,
       name: "two-tone-test",
       style: "duotone",
@@ -196,18 +191,49 @@ describe("SVG discovery, validation, and Tier 1 production pipeline", () => {
     expect(twoToneDuotone.variant?.optimizedSvg).toContain("#818CF8");
     expect(twoToneDuotone.variant?.optimizedSvg).toContain('fill-opacity=".35"');
 
-    // Reject a fake single-layer Duotone icon that has no secondary tone or opacity
-    const flatFakeDuotone = validateAndOptimizeSvgContent({
-      rawSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-        <path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.75"/>
-      </svg>`,
-      name: "flat-duotone",
+    // Open line icons have nothing to shade, so a single-tone Duotone is valid
+    const singleToneDuotone = validateAndOptimizeSvgContent({
+      rawSvg:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><path d="M4 11h16v2H4z" fill="black"/></svg>',
+      name: "open-line",
       style: "duotone",
-      relativePath: "icons/duotone/flat-duotone.svg"
+      relativePath: "icons/duotone/open-line.svg"
     });
-    expect(
-      flatFakeDuotone.errors.some((e) => e.includes("Duotone style must include at least two layers"))
-    ).toBe(true);
+    expect(singleToneDuotone.errors).toEqual([]);
+    expect(singleToneDuotone.variant?.optimizedSvg).toContain('fill="currentColor"');
+  });
+
+  it("rejects non-path shapes, un-outlined strokes, transforms, and inline styles in production icons", () => {
+    const validate = (body: string, rootAttributes = "") =>
+      validateAndOptimizeSvgContent({
+        rawSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"${rootAttributes}>${body}</svg>`,
+        name: "strict",
+        style: "regular",
+        relativePath: "icons/regular/strict.svg"
+      }).errors.join("\n");
+
+    for (const shape of [
+      '<circle cx="12" cy="12" r="4" fill="black"/>',
+      '<rect width="8" height="8" fill="black"/>',
+      '<ellipse cx="12" cy="12" rx="4" ry="2" fill="black"/>',
+      '<polygon points="1,1 2,2 3,1" fill="black"/>',
+      '<polyline points="1,1 2,2 3,1" fill="black"/>',
+      '<line x1="1" y1="1" x2="2" y2="2" fill="black"/>'
+    ]) {
+      expect(validate(shape), shape).toContain("Only <path> shapes");
+    }
+    expect(validate('<path d="M4 12h16" stroke="black"/>')).toContain("Un-outlined stroke");
+    expect(validate('<path d="M4 4h16v16H4z" fill="black" stroke-width="2"/>')).toContain(
+      "Un-outlined stroke"
+    );
+    expect(validate('<g transform="rotate(45)"><path d="M4 4h16v16H4z" fill="black"/></g>')).toContain(
+      "Transforms are not allowed"
+    );
+    expect(validate('<path d="M4 4h16v16H4z" fill="black" style="stroke:red"/>')).toContain(
+      "Inline style attributes"
+    );
+    expect(validate('<g fill="black"><path d="M4 4h16v16H4z" stroke="none"/></g>')).toBe("");
+    expect(validate('<circle cx="12" cy="12" r="4" fill="black"/>', ' data-demo="true"')).toBe("");
   });
 
   it("preserves gradients, masks, clipPaths, IDs, and negative space (evenodd) in SVG optimization", () => {
@@ -215,14 +241,14 @@ describe("SVG discovery, validation, and Tier 1 production pipeline", () => {
     expect(colorBell.viewBox).toBe("0 0 24 24");
     expect(colorBell.svg).toContain("#FF6040");
 
-    // Verify negative space (fill-rule="evenodd" clip-rule="evenodd") in fill shield-check
-    const fillShield = getSvgAsset("shield-check", "fill");
-    expect(fillShield.svg).toContain('fill-rule="evenodd"');
-    expect(fillShield.svg).toContain('clip-rule="evenodd"');
+    // Verify negative space (fill-rule="evenodd" clip-rule="evenodd") in fill lock
+    const fillLock = getSvgAsset("lock", "fill");
+    expect(fillLock.svg).toContain('fill-rule="evenodd"');
+    expect(fillLock.svg).toContain('clip-rule="evenodd"');
 
     // Verify masks, clipPaths, and radialGradients with slatico-* IDs are preserved
     const complexColorSvg = validateAndOptimizeSvgContent({
-      rawSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+      rawSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" data-demo="true">
         <defs>
           <clipPath id="slatico-complex-clip">
             <rect x="2" y="2" width="20" height="20" rx="4"/>
@@ -318,7 +344,7 @@ describe("SVG discovery, validation, and Tier 1 production pipeline", () => {
       }
       await fs.writeFile(
         path.join(tmpDir, "regular", "incomplete-icon.svg"),
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 12h16" stroke="currentColor" stroke-width="2"/></svg>',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11h16v2H4z" fill="currentColor"/></svg>',
         "utf8"
       );
 
@@ -340,7 +366,7 @@ describe("@slatico/react components & real consumer package verification", () =>
     expect(DirectBellIcon).toBe(BellIcon);
     expect(DirectWalletIcon).toBe(WalletIcon);
     expect(LockIcon).toBeDefined();
-    expect(ShieldCheckIcon).toBeDefined();
+    expect(ShieldIcon).toBeDefined();
 
     const thinHtml = renderToStaticMarkup(
       createElement(BellThinIcon, {
@@ -421,10 +447,10 @@ describe("@slatico/react components & real consumer package verification", () =>
     );
 
     expect(coreDist.SLATICO_STYLES).toHaveLength(7);
-    expect(coreDist.ICON_CATALOG.totalIcons).toBe(27);
-    expect(coreDist.ICON_CATALOG.totalVariants).toBe(189);
-    expect(svgDist.getSvgAsset("shield-check", "fill").svg).toContain('fill-rule="evenodd"');
-    expect(reactDist.ShieldCheckIcon).toBeDefined();
+    expect(coreDist.ICON_CATALOG.totalIcons).toBe(1798);
+    expect(coreDist.ICON_CATALOG.totalVariants).toBe(12586);
+    expect(svgDist.getSvgAsset("lock", "fill").svg).toContain('fill-rule="evenodd"');
+    expect(reactDist.LockIcon).toBeDefined();
     expect(reactSubpathBell.BellIcon).toBeDefined();
 
     const renderedFromBuiltDist = renderToStaticMarkup(

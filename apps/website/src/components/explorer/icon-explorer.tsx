@@ -438,7 +438,7 @@ export function IconExplorer({
           {/* Search Input */}
           <div className="relative min-w-0 flex-1">
             <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-muted-foreground">
-              <SiteIcon icon="magnifying-glass:regular" size={18} />
+              <SiteIcon icon="search:regular" size={18} />
             </span>
             <input
               ref={searchInputRef}
@@ -667,7 +667,7 @@ export function IconExplorer({
       {isEmpty ? (
         <div className="mt-6 flex flex-col items-center justify-center rounded-[32px] squircle border border-dashed border-border bg-surface p-12 text-center">
           <div className="flex h-12 w-12 items-center justify-center rounded-[20px] squircle bg-primary-soft text-primary">
-            <SiteIcon icon="magnifying-glass:duotone" size={26} />
+            <SiteIcon icon="search:duotone" size={26} />
           </div>
           <h3 className="mt-4 text-base font-bold text-foreground">
             No matching icons found

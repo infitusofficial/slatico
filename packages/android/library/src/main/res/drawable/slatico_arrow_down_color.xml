@@ -6,9 +6,9 @@
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:pathData="M11.425 3v18a.575.575 0 0 0 1.15 0V3a.575.575 0 0 0-1.15 0"
+        android:pathData="M11.425 20V4a.575.575 0 0 1 1.15 0v16a.575.575 0 0 1-1.15 0"
         android:fillColor="#FF000000" />
     <path
-        android:pathData="M11.704 21.493a.575.575 0 0 0 .678-.063l9-8a.575.575 0 1 0-.764-.86L12 20.231l-8.618-7.66a.575.575 0 1 0-.764.859l9 8z"
+        android:pathData="M17.594 13.594a.574.574 0 1 1 .812.812l-6 6a.574.574 0 0 1-.812 0l-6-6a.574.574 0 1 1 .812-.812L12 19.188z"
         android:fillColor="#FFFF6040" />
 </vector>

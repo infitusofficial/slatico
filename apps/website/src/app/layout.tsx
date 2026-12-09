@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import "@slatico/font/slatico.css";
 import "./globals.css";
 import { SITE_CONFIG } from "../config/site";
 import { homeMetadata } from "../config/metadata";

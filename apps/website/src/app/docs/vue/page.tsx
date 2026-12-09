@@ -59,7 +59,7 @@ yarn add @slatico/vue`}
           code={`<script setup lang="ts">
 import {
   BellIcon,
-  ShieldCheckDuotoneIcon,
+  ShieldDuotoneIcon,
   WalletColorIcon
 } from "@slatico/vue";
 // Or import directly from a per-icon subpath for zero barrel overhead:
@@ -75,7 +75,7 @@ import { ArrowUpRightBoldIcon } from "@slatico/vue/icons/arrow-up-right";
     <ArrowUpRightBoldIcon :size="32" color="#010520" />
 
     <!-- 3. Duotone icon with custom primary color, secondary-color & secondary-opacity -->
-    <ShieldCheckDuotoneIcon
+    <ShieldDuotoneIcon
       :size="28"
       color="#010520"
       secondary-color="#FF6040"
@@ -111,14 +111,14 @@ import { ArrowUpRightBoldIcon } from "@slatico/vue/icons/arrow-up-right";
           title="Subpath & Accessible Vue Usage"
           language="vue"
           code={`<script setup lang="ts">
-import { MagnifyingGlassIcon } from "@slatico/vue/icons/magnifying-glass";
+import { SearchIcon } from "@slatico/vue/icons/search";
 import { BellDuotoneIcon } from "@slatico/vue/icons/bell";
 </script>
 
 <template>
   <!-- Decorative icon inside button -->
   <button type="button" class="inline-flex items-center gap-2">
-    <MagnifyingGlassIcon :size="18" />
+    <SearchIcon :size="18" />
     <span>Search</span>
   </button>
 

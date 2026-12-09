@@ -77,7 +77,7 @@ class ToolbarExample extends StatelessWidget {
     return const Row(
       children: [
         // 1. Native Flutter Icon with bundled monochrome TTF IconData
-        Icon(SlaticoIcons.houseRegular, size: 24, color: Color(0xFF010520)),
+        Icon(SlaticoIcons.homeRegular, size: 24, color: Color(0xFF010520)),
         Icon(SlaticoIcons.arrowUpRightBold, size: 24, color: Color(0xFF010520)),
 
         // 2. Unified SlaticoIcon widget (Monochrome — delegates to native Icon)
@@ -90,7 +90,7 @@ class ToolbarExample extends StatelessWidget {
 
         // 3. Duotone style with primary color, secondaryColor & secondaryOpacity
         SlaticoIcon(
-          name: SlaticoIconName.shieldCheck,
+          name: SlaticoIconName.shield,
           style: SlaticoStyle.duotone,
           size: 28,
           color: Color(0xFF010520),
@@ -142,7 +142,7 @@ class ToolbarExample extends StatelessWidget {
   child: const Row(
     children: [
       SlaticoIcon(name: SlaticoIconName.bell),
-      SlaticoIcon(name: SlaticoIconName.layoutDashboard),
+      SlaticoIcon(name: SlaticoIconName.dashboard),
       SlaticoIcon(name: SlaticoIconName.arrowUpRight),
     ],
   ),
