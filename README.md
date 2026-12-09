@@ -79,7 +79,7 @@ All 10 platform packages are released at `0.1.0` (see [Installation](#installati
 | **Web Icon Font** | `@slatico/font` (`packages/font`) | **Released 0.1.0** | WOFF2, WOFF, and TTF monochrome icon fonts, `slatico.css` / `slatico.min.css`, JSON glyph manifest, and stable Unicode PUA mappings across Thin, Light, Regular, Bold, and Fill (`5 × 1,798 = 8,990` glyphs). |
 | **Flutter Package** | `slatico_icons` (`packages/flutter`) | **Released 0.1.0** | Dart/Flutter package with `8,990` monochrome `IconData` constants (`SlaticoIcons`), `3,596` Duotone & Color SVG assets, `SlaticoIcon` widget, `SlaticoIconTheme`, tests, and showcase example app. |
 | **Android Native** | `dev.slatico:slatico-android` (`packages/android`) | **Released 0.1.0** | Native Android Library (`minSdk = 24`) with `12,586` `VectorDrawable` XML resources across all 7 styles, Kotlin `@DrawableRes` lookup (`SlaticoDrawables`), Jetpack Compose `SlaticoIcon` with dynamic two-color Duotone and Color support, and sample showcase app. |
-| **Apple Native (Swift)** | `SlaticoIcons` (`packages/swift`) | **Released 0.1.0** | Native Swift Package (`iOS 15+`, `macOS 12+`, `Mac Catalyst 15+`) supporting SwiftUI (`SlaticoIcon`), UIKit (`UIImage.slatico`), and AppKit (`NSImage.slatico`) with `12,586` `CGPath` vector definitions, bundled `.svg` resources, showcase target, and XCTest suite. |
+| **Apple Native (Swift)** | `SlaticoIcons` (`packages/swift`) | **Released 0.1.0** | Native Swift Package (`iOS 15+`, `macOS 12+`, `Mac Catalyst 15+`, `tvOS 15+`, `watchOS 8+`) supporting SwiftUI (`SlaticoIcon`), UIKit (`UIImage.slatico`), and AppKit (`NSImage.slatico`) with `12,586` `CGPath` vector definitions, bundled `.svg` resources, showcase target, and XCTest suite. |
 | **Technical Website** | `@slatico/website` (`apps/website`) | **Live at [slatico.dev](https://slatico.dev)** | Next.js 16 App Router + React 19 + TypeScript + Tailwind CSS v4 technical landing page, live 7-style matrix, `<slatico-icon>` & SVG sprite showcase, and interactive `@slatico/font` showcase. |
 
 ---
@@ -209,6 +209,13 @@ Icon names are lowercase kebab-case (for example `home`, `search`, `shield`, `be
 ### Trademark Disclaimer
 
 The **70 brand icons** (every icon whose name ends in `-logo`, such as `github-logo`, `visa-logo`, or `whatsapp-logo`) depict trademarks and logos that belong to their respective owners. Slatico is not affiliated with, endorsed by, or sponsored by any of those owners. The MIT license covers the Slatico artwork and code only; it **does not grant any right to use a third-party name, logo, or brand mark**. Follow each owner's brand guidelines when you use one of these icons, and remove them from your build if you cannot.
+
+**Using the 70 brand (`-logo`) icons:**
+
+- Use a logo only to refer to the company or product it represents (for example a "Sign in with GitHub" button or a list of accepted payment methods).
+- Do not use one in a way that suggests the owner endorses, sponsors, or is affiliated with your product, and do not present one as your own logo.
+- Check the owner's brand guidelines for required colors, spacing, and wording before shipping.
+- They are easy to filter out: every brand icon name ends in `-logo`, and they are all listed in the **Brands & Logos** category of the Icon Explorer.
 
 ---
 

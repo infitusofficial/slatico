@@ -28,7 +28,7 @@ export default function SwiftDocsPage() {
           Apple Native (SwiftUI, UIKit &amp; AppKit) Guide
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          The <code className="font-mono text-primary">SlaticoIcons</code> Swift Package provides a zero-dependency CoreGraphics <code className="font-mono text-primary">CGPath</code> vector renderer across iOS 15+, iPadOS 15+, macOS 12+, tvOS 15+, and watchOS 8+ for all{" "}
+          The <code className="font-mono text-primary">SlaticoIcons</code> Swift Package provides a zero-dependency CoreGraphics <code className="font-mono text-primary">CGPath</code> vector renderer across iOS 15+ (including iPadOS), macOS 12+, Mac Catalyst 15+, tvOS 15+, and watchOS 8+ for all{" "}
           <strong>{SITE_CONFIG.metrics.totalFamiliesLabel} Slatico icon families</strong> and{" "}
           <strong>{SITE_CONFIG.metrics.totalVariantsLabel} style variants</strong> (plus {SITE_CONFIG.metrics.totalVariantsLabel} bundled SVG resources in<code className="font-mono text-primary">Bundle.module</code>).
         </p>

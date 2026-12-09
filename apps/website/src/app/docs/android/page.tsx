@@ -97,7 +97,7 @@ fun HeaderActions() {
             contentDescription = "Security Verified"
         )
 
-        // 3. Color icon with default brand palette (#FF6040 primary + #000000 secondary)
+        // 3. Color icon with its built-in two-tone palette (#FF6040 accent + #000000 base)
         SlaticoIcon(
             name = SlaticoIconName.WALLET,
             style = SlaticoStyle.COLOR,
@@ -146,7 +146,7 @@ fun HeaderActions() {
     android:contentDescription="@null"
     android:tint="#010520" />
 
-<!-- 3. Color VectorDrawable (omit any tint to preserve #FF6040 + #000000 fills) -->
+<!-- 3. Color VectorDrawable (omit any tint to keep its built-in #FF6040 + #000000 fills) -->
 <ImageView
     android:layout_width="28dp"
     android:layout_height="28dp"
@@ -205,13 +205,13 @@ fun HeaderActions() {
                 <td className="px-4 py-3 font-mono font-semibold text-primary">color</td>
                 <td className="px-4 py-3 font-mono">Color</td>
                 <td className="px-4 py-3 font-mono">Color.Unspecified</td>
-                <td className="px-4 py-3 text-muted-foreground">Primary color for monochrome/Duotone (falls back to <code className="font-mono">LocalContentColor</code>) or primary fill (<code className="font-mono">0xFFFF6040</code>) for <code className="font-mono">COLOR</code>.</td>
+                <td className="px-4 py-3 text-muted-foreground">Primary color for monochrome/Duotone (falls back to <code className="font-mono">LocalContentColor</code>) or the accent fill (default <code className="font-mono">0xFFFF6040</code>) for <code className="font-mono">COLOR</code>.</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-mono font-semibold text-primary">secondaryColor</td>
                 <td className="px-4 py-3 font-mono">Color</td>
                 <td className="px-4 py-3 font-mono">Color.Unspecified</td>
-                <td className="px-4 py-3 text-muted-foreground">Secondary layer color for <code className="font-mono">DUOTONE</code> and <code className="font-mono">COLOR</code> (default <code className="font-mono">0xFF000000</code>).</td>
+                <td className="px-4 py-3 text-muted-foreground">Secondary layer color for <code className="font-mono">DUOTONE</code> and the base fill for <code className="font-mono">COLOR</code> (default <code className="font-mono">0xFF000000</code>). Every <code className="font-mono">COLOR</code> icon uses only these two fills; a few use just the <code className="font-mono">0xFFFF6040</code> accent.</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-mono font-semibold text-primary">secondaryAlpha</td>

@@ -1,6 +1,6 @@
 # `@slatico/font`
 
-Production-ready monochrome icon fonts (`WOFF2`, `WOFF`, and `TTF`), CSS stylesheet, and deterministic Unicode Private Use Area (`U+E001`–`U+E01B`) codepoint metadata for **Slatico by Infitus Creative Studio**.
+Production-ready monochrome icon fonts (`WOFF2`, `WOFF`, and `TTF`), CSS stylesheet, and deterministic Unicode Private Use Area (`U+E001`–`U+F8FF`) codepoint metadata for **Slatico by Infitus Creative Studio**.
 
 ## Included Styles (`8,990` Glyphs Total)
 
@@ -45,6 +45,24 @@ Render any monochrome icon using the `slatico` base class and `slatico-<name>-<s
 <!-- Semantic accessible icon -->
 <i class="slatico slatico-wallet-regular" role="img" aria-label="Account Wallet"></i>
 ```
+
+## Bundle Size & Production Guidance
+
+Measured on the `0.1.0` build (5 styles × 1,798 icons):
+
+| Asset | Size |
+| :--- | :--- |
+| `dist/slatico.min.css` | ~1.0 MB raw, ~67 KB gzip, ~53 KB Brotli |
+| `dist/slatico.css` | ~1.2 MB raw |
+| Each `slatico-<style>.woff2` | ~200–225 KB (`fill` ~200 KB, `thin` ~225 KB) |
+| Each `slatico-<style>.woff` / `.ttf` | ~280–330 KB / ~590–760 KB |
+
+How this behaves in a browser:
+
+- The stylesheet declares all five font families, but a browser only downloads a `.woff2` once an element actually uses that family. Using only `slatico-*-regular` icons downloads one ~225 KB font, not five.
+- The stylesheet itself is large because it contains one rule per icon and style. Always serve it compressed (gzip or Brotli); the compressed size is a small fraction of the raw size.
+- The package does not ship per-style stylesheets. In production, keep only what you use: copy `fonts/slatico-<style>.woff2` for the style(s) you need and drop the other styles' `@font-face` blocks and `.slatico-*-<style>` rules (for example with PurgeCSS or Lightning CSS, or a small build script). A Regular-only stylesheet measured ~270 KB raw / ~25 KB gzip.
+- For a handful of icons, prefer the tree-shakeable `@slatico/react`, `@slatico/vue` or `@slatico/svg` imports (each icon is its own small module) over the full icon font.
 
 ## Programmatic TypeScript Helpers
 

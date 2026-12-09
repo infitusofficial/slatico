@@ -257,7 +257,7 @@ const spriteSheet = getSvgSprite("regular");`}
         <p className="text-sm text-muted-foreground">
           The 5 monochrome styles (<code className="font-mono text-primary">thin</code>, <code className="font-mono text-primary">light</code>,{" "}
           <code className="font-mono text-primary">regular</code>, <code className="font-mono text-primary">bold</code>,{" "}
-          <code className="font-mono text-primary">fill</code> — 135 glyphs total) are compiled into WOFF2, WOFF, and TTF font families using the class pattern{" "}
+          <code className="font-mono text-primary">fill</code> — {SITE_CONFIG.metrics.totalFamiliesLabel} icons × 5 styles = 8,990 glyphs) are compiled into WOFF2, WOFF, and TTF font families using the class pattern{" "}
           <code className="font-mono text-primary">slatico slatico-&lt;name&gt;-&lt;style&gt;</code>:
         </p>
         <DocsCodeBlock
@@ -275,6 +275,23 @@ const spriteSheet = getSvgSprite("regular");`}
 <!-- Accessible monochrome font icon -->
 <i class="slatico slatico-shield-regular" role="img" aria-label="Security Verified"></i>`}
         />
+        <div className="rounded-[24px] squircle border border-border bg-surface-subtle p-4 text-sm leading-relaxed text-muted-foreground">
+          <h3 className="text-sm font-bold text-foreground">Icon font size &amp; production tips</h3>
+          <ul className="mt-2 list-disc space-y-1.5 pl-5">
+            <li>
+              <code className="font-mono text-foreground">slatico.min.css</code> is about 1.0 MB raw (~67 KB gzip, ~53 KB Brotli) because it holds a rule for every icon in every style. Serve it compressed.
+            </li>
+            <li>
+              Each style&apos;s <code className="font-mono text-foreground">.woff2</code> is about 200–225 KB, and a browser only downloads the families your page actually uses.
+            </li>
+            <li>
+              The package has no per-style stylesheet. In production, load only the style(s) you need: keep that style&apos;s <code className="font-mono text-foreground">@font-face</code> and <code className="font-mono text-foreground">.slatico-*-&lt;style&gt;</code> rules and drop the rest (for example with PurgeCSS or Lightning CSS). A Regular-only stylesheet is about 270 KB raw (~25 KB gzip).
+            </li>
+            <li>
+              For a small set of icons, inline SVG (<code className="font-mono text-foreground">@slatico/svg</code>, <code className="font-mono text-foreground">@slatico/web</code>) or the React and Vue packages ship far fewer bytes than the full font.
+            </li>
+          </ul>
+        </div>
       </section>
     </article>
   );

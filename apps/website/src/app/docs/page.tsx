@@ -467,6 +467,15 @@ pnpm build:packages`}
             {SITE_CONFIG.brandName} artwork and code only and does not grant any right to use a third-party name,
             logo, or brand mark. Follow each owner&apos;s brand guidelines when you use one of these icons.
           </p>
+          <p className="mt-3 text-xs font-semibold text-foreground">
+            Using the 70 brand (<code className="font-mono">-logo</code>) icons
+          </p>
+          <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs leading-relaxed text-muted-foreground">
+            <li>Use a logo only to refer to the company or product it represents, such as a &quot;Sign in with GitHub&quot; button or a list of accepted payment methods.</li>
+            <li>Do not suggest that the owner endorses, sponsors, or is affiliated with your product, and do not present a logo as your own.</li>
+            <li>Check the owner&apos;s brand guidelines for required colors, spacing, and wording before you ship.</li>
+            <li>All of them live in the Brands &amp; Logos category of the Icon Explorer, and every name ends in <code className="font-mono">-logo</code>, so they are easy to filter out.</li>
+          </ul>
         </div>
       </section>
     </article>

@@ -85,7 +85,7 @@ export const DOCS_GUIDES: readonly DocsGuideNavItem[] = [
     shortTitle: "Swift / Apple",
     href: "/docs/swift",
     packageName: "SlaticoIcons (Swift Package)",
-    ecosystem: "iOS 15+, iPadOS, macOS 12+ & Mac Catalyst",
+    ecosystem: "iOS 15+, macOS 12+, Mac Catalyst 15+, tvOS 15+ & watchOS 8+",
     summary:
       "Native CoreGraphics/SwiftUI vector path renderer with SwiftUI View, UIImage, and NSImage APIs."
   }

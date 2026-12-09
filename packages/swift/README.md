@@ -7,8 +7,9 @@ Supports all **1,798 production icon families** across all **7 official styles**
 ## Platform Requirements
 
 - **Swift:** `5.9+`
-- **iOS / iPadOS:** `15.0+`
+- **iOS (including iPadOS):** `15.0+`
 - **macOS:** `12.0+`
+- **Mac Catalyst:** `15.0+`
 - **tvOS:** `15.0+`
 - **watchOS:** `8.0+`
 - **Zero External Dependencies:** Pure Swift + CoreGraphics `CGPath` vector engine.

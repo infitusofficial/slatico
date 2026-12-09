@@ -58,7 +58,7 @@ Examples:
     android:contentDescription="@null"
     android:tint="#010520" />
 
-<!-- Color icon (do not set a tint so intrinsic #FF6040 + #000000 fills are preserved) -->
+<!-- Color icon (do not set a tint, so its built-in #FF6040 accent + #000000 base fills are preserved) -->
 <ImageView
     android:layout_width="28dp"
     android:layout_height="28dp"
@@ -108,7 +108,7 @@ fun HeaderIcons() = Row {
         contentDescription = "Security Verified"
     )
 
-    // 3. Color icon with default brand palette (#FF6040 primary + #000000 secondary)
+    // 3. Color icon with its built-in two-tone palette (#FF6040 accent + #000000 base)
     SlaticoIcon(
         name = SlaticoIconName.WALLET,
         style = SlaticoStyle.COLOR,
