@@ -53,7 +53,7 @@ func distinctColors(_ image: CGImage) -> Set<Int> {
 setvbuf(stdout, nil, _IOLBF, 0)
 
 // 1. Catalog shape
-check(SlaticoIconName.allCases.count == 27, "Expected 27 icon families, got \(SlaticoIconName.allCases.count)")
+check(SlaticoIconName.allCases.count == 1798, "Expected 1798 icon families, got \(SlaticoIconName.allCases.count)")
 check(SlaticoStyle.allCases.count == 7, "Expected 7 styles, got \(SlaticoStyle.allCases.count)")
 
 // 2. Every variant renders through CoreGraphics and every SVG resource loads from Bundle.module
@@ -74,8 +74,8 @@ for icon in SlaticoIconName.allCases {
         }
     }
 }
-check(renderedVariants == 189, "Expected 189 rendered variants, got \(renderedVariants)")
-check(loadedResources == 189, "Expected 189 bundled SVG resources, got \(loadedResources)")
+check(renderedVariants == 12586, "Expected 12586 rendered variants, got \(renderedVariants)")
+check(loadedResources == 12586, "Expected 12586 bundled SVG resources, got \(loadedResources)")
 
 // 3. Duotone: secondary layer honours a custom secondaryColor (two distinct colors on screen)
 let red = CGColor(srgbRed: 1, green: 0, blue: 0, alpha: 1)
@@ -139,7 +139,7 @@ if swiftUIPixelCheck, #available(macOS 13.0, *) {
 }
 
 if failures.isEmpty {
-    print("✅ SlaticoIcons consumer check passed: 27 families, 7 styles, \(renderedVariants) rendered variants, \(loadedResources) bundled SVGs, Duotone/Color, AppKit rendering, README SwiftUI views compiled\(swiftUIPixelCheck ? ", SwiftUI ImageRenderer pixels" : "").")
+    print("✅ SlaticoIcons consumer check passed: 1798 families, 7 styles, \(renderedVariants) rendered variants, \(loadedResources) bundled SVGs, Duotone/Color, AppKit rendering, README SwiftUI views compiled\(swiftUIPixelCheck ? ", SwiftUI ImageRenderer pixels" : "").")
 } else {
     print("❌ SlaticoIcons consumer check failed (\(failures.count)):")
     failures.forEach { print("  - \($0)") }
