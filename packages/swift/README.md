@@ -22,13 +22,13 @@ Supports all **1,798 production icon families** across all **7 official styles**
 
 1. **File → Add Package Dependencies…**
 2. Enter `https://github.com/infitusofficial/slatico-swift.git`
-3. Choose **Up to Next Major Version** starting at `0.1.0`, then add the `SlaticoIcons` library to your app target.
+3. Choose **Up to Next Major Version** starting at `0.2.0`, then add the `SlaticoIcons` library to your app target.
 
 ### `Package.swift`
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/infitusofficial/slatico-swift.git", from: "0.1.0")
+    .package(url: "https://github.com/infitusofficial/slatico-swift.git", from: "0.2.0")
 ],
 targets: [
     .target(

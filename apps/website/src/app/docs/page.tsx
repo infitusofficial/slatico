@@ -84,10 +84,10 @@ yarn add @slatico/react-native react-native-svg`}
 flutter pub add slatico_icons
 
 # Android (build.gradle.kts)
-implementation("dev.slatico:slatico-android:0.1.0")
+implementation("dev.slatico:slatico-android:0.2.0")
 
 # Apple Swift Package Manager (Package.swift)
-.package(url: "https://github.com/infitusofficial/slatico-swift.git", from: "0.1.0")
+.package(url: "https://github.com/infitusofficial/slatico-swift.git", from: "0.2.0")
 .product(name: "SlaticoIcons", package: "slatico-swift")`}
         />
       </section>

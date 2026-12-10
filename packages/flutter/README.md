@@ -22,7 +22,7 @@ Add `slatico_icons` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  slatico_icons: ^0.1.0
+  slatico_icons: ^0.2.0
 ```
 
 Or install via the Flutter CLI:

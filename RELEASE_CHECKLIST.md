@@ -1,8 +1,8 @@
-# Slatico — Public Release Readiness & Distribution Checklist (`v0.1.0`)
+# Slatico — Public Release Readiness & Distribution Checklist (`v0.2.0`)
 
 This document outlines the verified pre-release audit, required manual registry account steps, and exact release sequence for publishing **Slatico by Infitus Creative Studio** (`1,798` icon families, `12,586` style variants across `7` styles, `8` platform SDKs).
 
-> **Release Status (2026-11-02):** `0.1.0` is published for all 10 packages — npm (`@slatico/core`, `svg`, `font`, `react`, `vue`, `web`, `react-native`), pub.dev (`slatico_icons`, verified publisher `slatico.dev`), Maven Central (`dev.slatico:slatico-android`), and Swift Package Manager (`https://github.com/infitusofficial/slatico-swift`, tag `0.1.0`). Published versions are immutable; any fix ships as `0.1.1` or later. The steps below remain as the procedure for future releases.
+> **Release Status:** `0.1.0` was published on 2026-11-02 for all 10 packages — npm (`@slatico/core`, `svg`, `font`, `react`, `vue`, `web`, `react-native`), pub.dev (`slatico_icons`, verified publisher `slatico.dev`), Maven Central (`dev.slatico:slatico-android`), and Swift Package Manager (`https://github.com/infitusofficial/slatico-swift`). `0.2.0` is prepared and not yet published. Published versions are immutable; any fix to `0.2.0` ships as `0.2.1` or later. The steps below are the release procedure.
 
 > **Safety Rule:** No credentials, API tokens, PGP private keys, or signing keystores are stored in this repository. All publishing actions require explicit manual authentication or GitHub Actions Encrypted Secrets.
 
@@ -49,25 +49,25 @@ This single command executes:
 
 ### Completed Registry & Manifest Setup
 - **Organization Scope:** The **`@slatico`** organization scope has already been created on `npmjs.com`.
-- **Package Configuration:** All 7 publishable packages (`@slatico/core`, `@slatico/svg`, `@slatico/font`, `@slatico/react`, `@slatico/vue`, `@slatico/web`, `@slatico/react-native`) are configured with `"version": "0.1.0"`, `"homepage": "https://slatico.dev"`, `"publishConfig": { "access": "public" }`, complete `exports` maps, and strict `files` whitelists (`"private"` removed for public release).
+- **Package Configuration:** All 7 publishable packages (`@slatico/core`, `@slatico/svg`, `@slatico/font`, `@slatico/react`, `@slatico/vue`, `@slatico/web`, `@slatico/react-native`) are configured with `"version": "0.2.0"`, `"homepage": "https://slatico.dev"`, `"publishConfig": { "access": "public" }`, complete `exports` maps, and strict `files` whitelists (`"private"` removed for public release).
 - **Private Workspace Safeguards:** The monorepo root (`package.json`), website (`apps/website/package.json`), and example project (`examples/react-native/package.json`) retain `"private": true`.
 
-### Step-by-Step First Public Release (`v0.1.0`)
+### Step-by-Step Release (`v0.2.0`)
 1. Authenticate interactively on your local machine with an npm account that has publish access to the `@slatico` organization and 2FA enabled:
    ```bash
    npm login
    npm whoami
    npm org ls slatico
    ```
-2. Publish **Wave 1 (`@slatico/core`)** first using `pnpm publish` (which rewrites `"@slatico/core": "workspace:*"` to `"0.1.0"` in dependent tarballs):
+2. Publish **Wave 1 (`@slatico/core`)** first using `pnpm publish` (which rewrites `"@slatico/core": "workspace:*"` to `"0.2.0"` in dependent tarballs):
    ```bash
    pnpm --filter @slatico/core publish --access public --no-git-checks
    ```
-3. Verify `@slatico/core@0.1.0` is live on `registry.npmjs.org` before publishing dependent packages:
+3. Verify `@slatico/core@0.2.0` is live on `registry.npmjs.org` before publishing dependent packages:
    ```bash
-   npm view @slatico/core@0.1.0 version dist.tarball
+   npm view @slatico/core@0.2.0 version dist.tarball
    ```
-4. Publish **Wave 2** (all 6 packages that depend only on `@slatico/core@0.1.0`):
+4. Publish **Wave 2** (all 6 packages that depend only on `@slatico/core@0.2.0`):
    ```bash
    pnpm --filter @slatico/svg publish --access public --no-git-checks
    pnpm --filter @slatico/font publish --access public --no-git-checks
@@ -78,12 +78,12 @@ This single command executes:
    ```
 5. Verify each published package on the registry:
    ```bash
-   npm view @slatico/svg@0.1.0 version
-   npm view @slatico/font@0.1.0 version
-   npm view @slatico/react@0.1.0 version
-   npm view @slatico/vue@0.1.0 version
-   npm view @slatico/web@0.1.0 version
-   npm view @slatico/react-native@0.1.0 version
+   npm view @slatico/svg@0.2.0 version
+   npm view @slatico/font@0.2.0 version
+   npm view @slatico/react@0.2.0 version
+   npm view @slatico/vue@0.2.0 version
+   npm view @slatico/web@0.2.0 version
+   npm view @slatico/react-native@0.2.0 version
    ```
 
 ---
@@ -109,12 +109,12 @@ dart pub publish --dry-run
 
 ### Verified Namespace & Central Portal Setup
 - **Verified Maven Central Namespace:** **`dev.slatico`** (already verified on the Sonatype Central Publisher Portal at `https://central.sonatype.com`).
-- **Maven Coordinates:** `dev.slatico:slatico-android:0.1.0`
+- **Maven Coordinates:** `dev.slatico:slatico-android:0.2.0`
 - **Kotlin Package Namespace:** `com.infitus.slatico` (preserved for source compatibility).
 - **Configured Gradle Artifact Metadata (`packages/android/library/build.gradle.kts`):**
   - **Group ID:** `dev.slatico`
   - **Artifact ID:** `slatico-android`
-  - **Version:** `0.1.0`
+  - **Version:** `0.2.0`
   - **Artifacts Included:** Release `.aar`, `-sources.jar` (`withSourcesJar()`), `-javadoc.jar` (`withJavadocJar()`), `.pom`, `.module`, `.md5` / `.sha1` / `.sha256` / `.sha512` checksums, and `.asc` PGP signatures.
 
 ### Local Credential & PGP Setup (`~/.gradle/gradle.properties` — Never Commit)
@@ -158,7 +158,7 @@ git tag -a <version> -m "SlaticoIcons <version>" && git push origin refs/tags/<v
 Pushing the tag runs the repository's remote consumer verification. Consumers depend on it with:
 
 ```swift
-.package(url: "https://github.com/infitusofficial/slatico-swift.git", from: "0.1.0")
+.package(url: "https://github.com/infitusofficial/slatico-swift.git", from: "0.2.0")
 // SwiftPM package identity comes from the URL:
 .product(name: "SlaticoIcons", package: "slatico-swift")
 ```

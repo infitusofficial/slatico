@@ -1,6 +1,6 @@
 {
   "name": "@slatico/react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Official React icon components for Slatico with full support for all 7 styles and individual icon tree-shaking",
   "keywords": [
     "slatico",

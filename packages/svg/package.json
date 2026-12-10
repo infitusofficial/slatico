@@ -1,6 +1,6 @@
 {
   "name": "@slatico/svg",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Optimized raw SVG files, variant SVG sprites, and programmatic SVG helpers for Slatico icons across all 7 styles",
   "keywords": [
     "slatico",

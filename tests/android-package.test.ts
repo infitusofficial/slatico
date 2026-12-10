@@ -106,7 +106,7 @@ describe("com.infitus.slatico Android Native Library (Phase 3B)", () => {
     );
     expect(gradleProps).toContain("GROUP=dev.slatico");
     expect(gradleProps).toContain("POM_ARTIFACT_ID=slatico-android");
-    expect(gradleProps).toContain("VERSION_NAME=0.1.0");
+    expect(gradleProps).toContain("VERSION_NAME=0.2.0");
     expect(gradleProps).toContain("POM_URL=https://slatico.dev");
 
     const libGradle = await fs.readFile(

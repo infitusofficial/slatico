@@ -43,10 +43,10 @@ export default function SwiftDocsPage() {
           title="Package.swift"
           language="swift"
           code={`// Xcode: File → Add Package Dependencies… →
-// https://github.com/infitusofficial/slatico-swift.git (Up to Next Major from 0.1.0)
+// https://github.com/infitusofficial/slatico-swift.git (Up to Next Major from 0.2.0)
 
 dependencies: [
-    .package(url: "https://github.com/infitusofficial/slatico-swift.git", from: "0.1.0")
+    .package(url: "https://github.com/infitusofficial/slatico-swift.git", from: "0.2.0")
 ],
 targets: [
     .target(

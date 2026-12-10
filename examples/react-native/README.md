@@ -1,6 +1,6 @@
 # Slatico React Native Example (`@slatico/react-native-example`)
 
-Minimal production verification and showcase application for **`@slatico/react-native`** (`0.1.0`), built with **React Native `0.79.2`**, **React `19.0.0`**, and **`react-native-svg` `15.11.2`**.
+Minimal production verification and showcase application for **`@slatico/react-native`** (`0.2.0`), built with **React Native `0.79.2`**, **React `19.0.0`**, and **`react-native-svg` `15.11.2`**.
 
 ---
 

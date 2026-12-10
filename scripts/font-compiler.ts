@@ -461,7 +461,7 @@ export function generateSlaticoFontCss(
 ): { css: string; minCss: string } {
   const lines: string[] = [
     "/*!",
-    " * @slatico/font v0.1.0 — Slatico by Infitus Creative Studio",
+    " * @slatico/font v0.2.0 — Slatico by Infitus Creative Studio",
     " * Monochrome Icon Font Stylesheet (Thin, Light, Regular, Bold, Fill)",
     " * Note: Duotone and Color styles require SVG, React, Vue, Web Components, or React Native.",
     " * License: MIT (https://github.com/infitusofficial/slatico)",
@@ -537,7 +537,7 @@ export function generateSlaticoFontCss(
   const css = `${lines.join("\n").trimEnd()}\n`;
 
   const minCss =
-    "/*! @slatico/font v0.1.0 | MIT License | github.com/infitusofficial/slatico */" +
+    "/*! @slatico/font v0.2.0 | MIT License | github.com/infitusofficial/slatico */" +
     css
       .replace(/\/\*[\s\S]*?\*\//g, "")
       .replace(/\s+/g, " ")
@@ -577,7 +577,7 @@ export function buildJsonGlyphManifest(
 
   return {
     name: "@slatico/font",
-    version: "0.1.0",
+    version: "0.2.0",
     totalFamilies: families.length,
     totalStyles: FONT_MONOCHROME_STYLES.length,
     totalGlyphs: families.length * FONT_MONOCHROME_STYLES.length,

@@ -3,7 +3,7 @@ description: >-
   Slatico by Infitus Creative Studio — Modern 7-style Flutter icon system
   supporting Thin, Light, Regular, Bold, Fill (TTF IconData), Duotone, and
   Color (flutter_svg vectors) on a 24x24 optical grid.
-version: 0.1.0
+version: 0.2.0
 homepage: https://github.com/infitusofficial/slatico
 repository: https://github.com/infitusofficial/slatico/tree/main/packages/flutter
 issue_tracker: https://github.com/infitusofficial/slatico/issues

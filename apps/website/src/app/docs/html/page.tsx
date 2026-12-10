@@ -265,7 +265,7 @@ const spriteSheet = getSvgSprite("regular");`}
           language="html"
           code={`<!-- With a bundler (Vite, webpack, Next.js): import "@slatico/font/slatico.css"; -->
 <!-- Without a bundler, load the published stylesheet from a CDN: -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@slatico/font@0.1.0/dist/slatico.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@slatico/font@0.2.0/dist/slatico.min.css" />
 
 <!-- Decorative monochrome font icons (class="slatico slatico-<name>-<style>") -->
 <i class="slatico slatico-bell-regular" style="font-size: 24px; color: #010520;" aria-hidden="true"></i>

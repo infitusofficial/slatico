@@ -6,7 +6,7 @@
 - **Parent Brand:** Infitus Creative Studio
 - **Website & Docs:** [slatico.dev](https://slatico.dev) · [slatico.dev/docs](https://slatico.dev/docs)
 - **Repository:** [github.com/infitusofficial/slatico](https://github.com/infitusofficial/slatico)
-- **Current Release:** `0.1.0` — 1,798 icon families × 7 styles = 12,586 variants
+- **Current Release:** `0.2.0` — 1,798 icon families × 7 styles = 12,586 variants
 - **License:** MIT
 - **Bugs & Requests:** [GitHub Issues](https://github.com/infitusofficial/slatico/issues)
 
@@ -14,7 +14,7 @@
 
 ## Installation
 
-All packages are published at version `0.1.0`:
+All packages are published at version `0.2.0`:
 
 | Platform | Package | Install |
 | :------- | :------ | :------ |
@@ -26,8 +26,8 @@ All packages are published at version `0.1.0`:
 | React Native / Expo | [`@slatico/react-native`](https://www.npmjs.com/package/@slatico/react-native) | `npm install @slatico/react-native react-native-svg` |
 | Catalog & types | [`@slatico/core`](https://www.npmjs.com/package/@slatico/core) | installed automatically by the packages above |
 | Flutter | [`slatico_icons`](https://pub.dev/packages/slatico_icons) | `flutter pub add slatico_icons` |
-| Android (Views & Compose) | [`dev.slatico:slatico-android`](https://central.sonatype.com/artifact/dev.slatico/slatico-android) | `implementation("dev.slatico:slatico-android:0.1.0")` |
-| Apple (SwiftUI, UIKit, AppKit) | [`slatico-swift`](https://github.com/infitusofficial/slatico-swift) | `.package(url: "https://github.com/infitusofficial/slatico-swift.git", from: "0.1.0")` with `.product(name: "SlaticoIcons", package: "slatico-swift")` |
+| Android (Views & Compose) | [`dev.slatico:slatico-android`](https://central.sonatype.com/artifact/dev.slatico/slatico-android) | `implementation("dev.slatico:slatico-android:0.2.0")` |
+| Apple (SwiftUI, UIKit, AppKit) | [`slatico-swift`](https://github.com/infitusofficial/slatico-swift) | `.package(url: "https://github.com/infitusofficial/slatico-swift.git", from: "0.2.0")` with `.product(name: "SlaticoIcons", package: "slatico-swift")` |
 
 ```tsx
 import { BellIcon, ShieldDuotoneIcon } from "@slatico/react";
@@ -66,20 +66,20 @@ Every icon in the Slatico catalog is authored across all seven styles using cons
 
 ## Platform Packages
 
-All 10 platform packages are released at `0.1.0` (see [Installation](#installation) for registry links):
+All 10 platform packages are released at `0.2.0` (see [Installation](#installation) for registry links):
 
 | Target | Package / Location | Status | Description |
 | :----- | :----------------- | :----- | :---------- |
-| **Core Metadata & Catalog** | `@slatico/core` (`packages/core`) | **Released 0.1.0** | Style specifications, naming validators, and generated typed icon catalog. |
-| **SVG & Sprites Package** | `@slatico/svg` (`packages/svg`) | **Released 0.1.0** | Optimized individual SVG files (`dist/icons/*`), 7 variant SVG sprites (`dist/sprites/*`), stable symbol IDs, and programmatic SVG rendering. |
-| **React Components** | `@slatico/react` (`packages/react`) | **Released 0.1.0** | Tree-shakeable React components supporting all 7 variants, Duotone props, instance-scoped SVG IDs (`useId`), and subpath imports (`@slatico/react/icons/*`). |
-| **Vue 3 Components** | `@slatico/vue` (`packages/vue`) | **Released 0.1.0** | Typed Vue 3 components with SSR-safe instance-scoped SVG IDs (`useId`), Duotone props, and subpath imports (`@slatico/vue/icons/*`). |
-| **Native Web Components** | `@slatico/web` (`packages/web`) | **Released 0.1.0** | Framework-independent `<slatico-icon>` Shadow DOM Custom Element with selective icon registration (`@slatico/web/icons/*`). |
-| **React Native Components** | `@slatico/react-native` (`packages/react-native`) | **Released 0.1.0** | Native `react-native-svg` components supporting all 7 styles, Duotone and Color props, and subpath imports (`@slatico/react-native/icons/*`). |
-| **Web Icon Font** | `@slatico/font` (`packages/font`) | **Released 0.1.0** | WOFF2, WOFF, and TTF monochrome icon fonts, `slatico.css` / `slatico.min.css`, JSON glyph manifest, and stable Unicode PUA mappings across Thin, Light, Regular, Bold, and Fill (`5 × 1,798 = 8,990` glyphs). |
-| **Flutter Package** | `slatico_icons` (`packages/flutter`) | **Released 0.1.0** | Dart/Flutter package with `8,990` monochrome `IconData` constants (`SlaticoIcons`), `3,596` Duotone & Color SVG assets, `SlaticoIcon` widget, `SlaticoIconTheme`, tests, and showcase example app. |
-| **Android Native** | `dev.slatico:slatico-android` (`packages/android`) | **Released 0.1.0** | Native Android Library (`minSdk = 24`) with `12,586` `VectorDrawable` XML resources across all 7 styles, Kotlin `@DrawableRes` lookup (`SlaticoDrawables`), Jetpack Compose `SlaticoIcon` with dynamic two-color Duotone and Color support, and sample showcase app. |
-| **Apple Native (Swift)** | `SlaticoIcons` (`packages/swift`) | **Released 0.1.0** | Native Swift Package (`iOS 15+`, `macOS 12+`, `Mac Catalyst 15+`, `tvOS 15+`, `watchOS 8+`) supporting SwiftUI (`SlaticoIcon`), UIKit (`UIImage.slatico`), and AppKit (`NSImage.slatico`) with `12,586` `CGPath` vector definitions, bundled `.svg` resources, showcase target, and XCTest suite. |
+| **Core Metadata & Catalog** | `@slatico/core` (`packages/core`) | **Released 0.2.0** | Style specifications, naming validators, and generated typed icon catalog. |
+| **SVG & Sprites Package** | `@slatico/svg` (`packages/svg`) | **Released 0.2.0** | Optimized individual SVG files (`dist/icons/*`), 7 variant SVG sprites (`dist/sprites/*`), stable symbol IDs, and programmatic SVG rendering. |
+| **React Components** | `@slatico/react` (`packages/react`) | **Released 0.2.0** | Tree-shakeable React components supporting all 7 variants, Duotone props, instance-scoped SVG IDs (`useId`), and subpath imports (`@slatico/react/icons/*`). |
+| **Vue 3 Components** | `@slatico/vue` (`packages/vue`) | **Released 0.2.0** | Typed Vue 3 components with SSR-safe instance-scoped SVG IDs (`useId`), Duotone props, and subpath imports (`@slatico/vue/icons/*`). |
+| **Native Web Components** | `@slatico/web` (`packages/web`) | **Released 0.2.0** | Framework-independent `<slatico-icon>` Shadow DOM Custom Element with selective icon registration (`@slatico/web/icons/*`). |
+| **React Native Components** | `@slatico/react-native` (`packages/react-native`) | **Released 0.2.0** | Native `react-native-svg` components supporting all 7 styles, Duotone and Color props, and subpath imports (`@slatico/react-native/icons/*`). |
+| **Web Icon Font** | `@slatico/font` (`packages/font`) | **Released 0.2.0** | WOFF2, WOFF, and TTF monochrome icon fonts, `slatico.css` / `slatico.min.css`, JSON glyph manifest, and stable Unicode PUA mappings across Thin, Light, Regular, Bold, and Fill (`5 × 1,798 = 8,990` glyphs). |
+| **Flutter Package** | `slatico_icons` (`packages/flutter`) | **Released 0.2.0** | Dart/Flutter package with `8,990` monochrome `IconData` constants (`SlaticoIcons`), `3,596` Duotone & Color SVG assets, `SlaticoIcon` widget, `SlaticoIconTheme`, tests, and showcase example app. |
+| **Android Native** | `dev.slatico:slatico-android` (`packages/android`) | **Released 0.2.0** | Native Android Library (`minSdk = 24`) with `12,586` `VectorDrawable` XML resources across all 7 styles, Kotlin `@DrawableRes` lookup (`SlaticoDrawables`), Jetpack Compose `SlaticoIcon` with dynamic two-color Duotone and Color support, and sample showcase app. |
+| **Apple Native (Swift)** | `SlaticoIcons` (`packages/swift`) | **Released 0.2.0** | Native Swift Package (`iOS 15+`, `macOS 12+`, `Mac Catalyst 15+`, `tvOS 15+`, `watchOS 8+`) supporting SwiftUI (`SlaticoIcon`), UIKit (`UIImage.slatico`), and AppKit (`NSImage.slatico`) with `12,586` `CGPath` vector definitions, bundled `.svg` resources, showcase target, and XCTest suite. |
 | **Technical Website** | `@slatico/website` (`apps/website`) | **Live at [slatico.dev](https://slatico.dev)** | Next.js 16 App Router + React 19 + TypeScript + Tailwind CSS v4 technical landing page, live 7-style matrix, `<slatico-icon>` & SVG sprite showcase, and interactive `@slatico/font` showcase. |
 
 ---

@@ -19,7 +19,7 @@ plugins {
 }
 
 group = findProperty("GROUP")?.toString() ?: "dev.slatico"
-version = findProperty("VERSION_NAME")?.toString() ?: "0.1.0"
+version = findProperty("VERSION_NAME")?.toString() ?: "0.2.0"
 
 android {
     namespace = "com.infitus.slatico"

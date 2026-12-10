@@ -686,7 +686,7 @@ export async function discoverAndValidateIcons(
 
 export function buildCatalogMetadata(
   families: readonly DiscoveredIconFamily[],
-  version = "0.1.0"
+  version = "0.2.0"
 ): SlaticoCatalog {
   const tiersMap: Record<SlaticoTier, string[]> = {
     "tier-1": [],

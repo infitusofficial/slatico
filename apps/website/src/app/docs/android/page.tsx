@@ -44,7 +44,7 @@ export default function AndroidDocsPage() {
           language="kotlin"
           code={`// Maven Central dependency (requires mavenCentral() in your repositories):
 dependencies {
-    implementation("dev.slatico:slatico-android:0.1.0")
+    implementation("dev.slatico:slatico-android:0.2.0")
 }
 
 // Contributors only — local monorepo composite build in settings.gradle.kts:

@@ -1,6 +1,6 @@
 {
   "name": "@slatico/font",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Production-ready WOFF2, WOFF, and TTF monochrome icon fonts, CSS stylesheets, and Unicode PUA metadata for Slatico (Thin, Light, Regular, Bold, Fill)",
   "keywords": [
     "slatico",

@@ -12,7 +12,7 @@ Includes all **1,798 icon families** across all **7 official styles** (`Thin`, `
 
 ```kotlin
 dependencies {
-    implementation("dev.slatico:slatico-android:0.1.0")
+    implementation("dev.slatico:slatico-android:0.2.0")
 }
 ```
 

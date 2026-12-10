@@ -1,7 +1,7 @@
 name: slatico_icons_example
 description: Interactive showcase application for the slatico_icons Flutter package.
 publish_to: "none"
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: ">=3.3.0 <4.0.0"

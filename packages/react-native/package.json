@@ -1,6 +1,6 @@
 {
   "name": "@slatico/react-native",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Official React Native SVG icon components for Slatico across all 7 styles with individual icon tree-shaking",
   "keywords": [
     "slatico",

@@ -2,7 +2,7 @@
 
 /** Catalog totals for page copy; importing this never loads icon data. */
 export const CATALOG_SUMMARY = {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "totalFamilies": 1798,
   "totalVariants": 12586,
   "styleCount": 7,

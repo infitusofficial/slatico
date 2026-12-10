@@ -1,6 +1,6 @@
 # `@slatico/font`
 
-Production-ready monochrome icon fonts (`WOFF2`, `WOFF`, and `TTF`), CSS stylesheet, and deterministic Unicode Private Use Area (`U+E001`–`U+F8FF`) codepoint metadata for **Slatico by Infitus Creative Studio**.
+Production-ready monochrome icon fonts (`WOFF2`, `WOFF`, and `TTF`), CSS stylesheet, and deterministic Unicode Private Use Area (`U+E001`–`U+E706`) codepoint metadata for **Slatico by Infitus Creative Studio**.
 
 ## Included Styles (`8,990` Glyphs Total)
 
@@ -48,7 +48,7 @@ Render any monochrome icon using the `slatico` base class and `slatico-<name>-<s
 
 ## Bundle Size & Production Guidance
 
-Measured on the `0.1.0` build (5 styles × 1,798 icons):
+Measured on the `0.2.0` build (5 styles × 1,798 icons):
 
 | Asset | Size |
 | :--- | :--- |

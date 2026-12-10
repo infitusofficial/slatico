@@ -8,7 +8,7 @@ export const ICON_NAMES = ["access-denied", "access-granted", "account-settings"
 export type SlaticoIconName = (typeof ICON_NAMES)[number];
 
 export const ICON_CATALOG: SlaticoCatalog = {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "masterViewBox": "0 0 24 24",
   "styles": [
     "thin",

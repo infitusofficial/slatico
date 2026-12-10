@@ -46,7 +46,7 @@ export default function FlutterDocsPage() {
           language="yaml"
           code={`# 1. Install from pub.dev:
 dependencies:
-  slatico_icons: ^0.1.0
+  slatico_icons: ^0.2.0
 
 # Or via Flutter CLI:
 # flutter pub add slatico_icons

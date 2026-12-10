@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   bundle:
-    name: Build & Sign Android Maven Central Bundle (dev.slatico:slatico-android:0.1.0)
+    name: Build & Sign Android Maven Central Bundle (dev.slatico:slatico-android:0.2.0)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -50,7 +50,7 @@ jobs:
       - name: Verify Signed ZIP Bundle & All Five Required .asc Signatures
         working-directory: packages/android
         run: |
-          BUNDLE_ZIP="library/build/distributions/slatico-android-0.1.0-central-portal-bundle.zip"
+          BUNDLE_ZIP="library/build/distributions/slatico-android-0.2.0-central-portal-bundle.zip"
           if [ ! -s "${BUNDLE_ZIP}" ]; then
             echo "::error::Expected bundle ZIP not found or empty at ${BUNDLE_ZIP}"
             exit 1
@@ -60,7 +60,7 @@ jobs:
           ZIP_ENTRIES="$(unzip -Z1 "${BUNDLE_ZIP}")"
           echo "${ZIP_ENTRIES}"
 
-          BASE_PATH="dev/slatico/slatico-android/0.1.0/slatico-android-0.1.0"
+          BASE_PATH="dev/slatico/slatico-android/0.2.0/slatico-android-0.2.0"
           REQUIRED_SIGNATURES=(
             "${BASE_PATH}.aar.asc"
             "${BASE_PATH}-sources.jar.asc"
@@ -98,7 +98,7 @@ jobs:
       - name: Upload Signed Central Portal Bundle ZIP
         uses: actions/upload-artifact@v7
         with:
-          name: slatico-android-0.1.0-central-portal-bundle
-          path: packages/android/library/build/distributions/slatico-android-0.1.0-central-portal-bundle.zip
+          name: slatico-android-0.2.0-central-portal-bundle
+          path: packages/android/library/build/distributions/slatico-android-0.2.0-central-portal-bundle.zip
           if-no-files-found: error
           retention-days: 30
